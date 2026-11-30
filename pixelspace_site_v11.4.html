@@ -1,0 +1,2576 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PixelSpace — социальная сеть для геймеров: аккаунты, профили и чат.">
+<title>PixelSpace</title>
+<style>
+:root{--bg:#171830;--bg2:#1e2040;--bg3:#12132a;--input:#262850;--hover:#2a2c56;--line:#ffffff1a;--text:#e6e6fa;--white:#ffffff;--muted:#a3a6cc;--accent:#8d7cff;--accent-h:#7766f0;--accent2:#5ed6c1;--danger:#ff6b81}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:"gg sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto auto 1fr auto}
+#fatal,#sanctionBar{grid-column:1/-1}
+#fatal{grid-row:1}#sanctionBar{grid-row:2}
+header{grid-column:1;grid-row:3;position:sticky;top:0;height:100vh;align-self:start;background:var(--bg2);border-right:1px solid var(--bg3);z-index:5}
+.nav{height:100%;display:flex;flex-direction:column}
+.logo{padding:16px 16px;font-size:18px;font-weight:800;color:var(--white);border-bottom:1px solid var(--bg3);box-shadow:0 1px 0 #0002}
+.logo::first-letter{color:var(--accent)}
+nav{flex:1;display:flex;flex-direction:column;gap:2px;padding:10px 8px;overflow:auto}
+nav button{width:100%;text-align:left;border:0;border-radius:4px;padding:10px 12px;background:none;color:var(--muted);font-size:15px;font-weight:500;cursor:pointer;font-family:inherit}
+nav button:hover{background:var(--hover);color:var(--text)}
+nav button.active{background:#404249;color:var(--white)}
+#logoutBtn{margin-top:auto;color:#f87b7e}
+.user-panel{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#232428;border-top:1px solid var(--bg3)}
+.user-panel .up-av{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;flex:0 0 auto}
+.user-panel strong{display:block;color:var(--white);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
+.user-panel span{display:block;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
+.btn{border:0;border-radius:4px;padding:9px 16px;background:#4e5058;color:var(--white);font-size:14px;font-weight:500;cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--accent)}
+.btn.primary:hover{background:var(--accent-h);filter:none}
+.btn:hover{filter:brightness(1.1)}
+button:disabled{opacity:.55;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #00a8fc;outline-offset:2px}
+.btn.danger{background:var(--danger);color:#fff}
+.link-btn{background:none;border:0;padding:0;color:#00a8fc;font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.link-btn:hover{text-decoration:underline}
+main{grid-column:2;grid-row:3;min-width:0;padding:24px 28px 60px}
+.page{display:none;animation:show .18s ease;max-width:980px}.page.active{display:block}
+.apanel{display:none}.apanel.active{display:block}
+@keyframes show{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hero,.card{background:var(--bg2);border:0;border-radius:8px;padding:24px;box-shadow:0 1px 0 #0003}
+.hero{text-align:left;padding:36px 28px;border-left:4px solid var(--accent)}
+h1{font-size:clamp(22px,4vw,30px);margin:0 0 10px;color:var(--white)}
+h2{margin-top:0;color:var(--white)}
+p{color:var(--muted);line-height:1.55}
+.accent{color:#949cf7;font-weight:700;letter-spacing:.5px}
+.actions{display:flex;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin-top:20px}
+form{display:grid;gap:14px;max-width:480px}
+label{display:grid;gap:7px;color:#b5bac1;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+input,textarea,select{width:100%;padding:11px 12px;border:0;border-radius:4px;background:var(--bg3);color:var(--text);font:inherit;font-size:15px;outline:none;text-transform:none;letter-spacing:0;font-weight:400}
+textarea{min-height:52px;resize:vertical}
+.note{font-size:13px;background:var(--bg3);padding:10px 12px;border-radius:4px;color:var(--text);border-left:3px solid var(--accent);margin-bottom:12px}
+.fatal{background:var(--danger);color:#fff;padding:10px 16px;text-align:center;font-size:14px}
+.msg{min-height:18px;font-size:14px;line-height:1.4}
+.msg.err{color:#fa777c}
+.msg.ok{color:#3ba55d}
+.hint{font-size:12px;color:var(--muted);margin:0}
+.profile-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.avatar{width:80px;height:80px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:34px;overflow:hidden;flex:0 0 auto}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.handle{color:var(--muted);font-size:16px;margin:0 0 6px}
+.avatar-tools{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 6px;align-items:flex-end}
+.avatar-tools input{max-width:100%;padding:9px;font-size:13px}
+.profile-data{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0}
+.stat{background:var(--bg3);padding:14px;border-radius:8px}
+.stat small{display:block;color:var(--muted);margin-bottom:6px;text-transform:uppercase;font-size:11px;font-weight:700}
+footer{grid-column:1/-1;grid-row:4;text-align:center;color:#6d6f78;font-size:12px;padding:18px}
+.hidden{display:none!important}
+.chat-messages{display:flex;flex-direction:column;gap:2px;height:min(62vh,620px);overflow:auto;margin:14px 0;padding:8px 0;scrollbar-width:thin;scrollbar-color:#1a1b1e transparent}
+.chat-message{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;padding:6px 12px;border-radius:4px;overflow-wrap:anywhere}
+.chat-message:hover{background:#2e3035}
+.chat-message::before{content:attr(data-i);grid-column:1;grid-row:1/4;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px}
+.chat-message.mine::before{background:var(--accent2)}
+.chat-message>*{grid-column:2}
+.chat-message strong{display:block;font-size:15px;color:var(--white);margin:0}
+.chat-message p{margin:0;color:var(--text);white-space:pre-wrap;line-height:1.4}
+.chat-message time{display:block;margin-top:2px;color:var(--muted);font-size:11px}
+.chat-empty{text-align:center;margin:15px 0}
+.chat-message .row{display:flex;align-items:baseline;gap:10px}
+.chat-message .del,.chat-message .rep{margin-left:auto;opacity:0;background:none;border:0;color:var(--muted);font-size:12px;cursor:pointer;padding:0;font-family:inherit}
+.chat-message .del:hover{color:#fa777c;text-decoration:underline}
+.chat-message .rep:hover{color:var(--white);text-decoration:underline}
+.chat-message .msg-tools{margin-left:auto;opacity:0}
+.chat-message .msg-tools .del,.chat-message .msg-tools .rep{opacity:1;margin-left:0}
+.chat-message:hover .del,.chat-message:hover .rep,.chat-message:hover .msg-tools,.chat-message:focus-within .del,.chat-message:focus-within .rep,.chat-message:focus-within .msg-tools{opacity:1}
+@media(hover:none){.chat-message .del,.chat-message .rep,.chat-message .msg-tools{opacity:1}}
+#chatForm,#dmForm,#srvForm{max-width:none;gap:6px}
+#chatForm label,#dmForm label,#srvForm label{font-size:0;gap:0}
+#chatForm textarea,#dmForm textarea,#srvForm textarea{background:var(--input);min-height:48px;padding:13px 14px;border-radius:8px}
+#chatForm .btn,#dmForm .btn,#srvForm .btn{justify-self:end}
+.section-title{margin:24px 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.people{display:grid;gap:8px;margin:10px 0}
+.person{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--bg3);padding:10px 14px;border-radius:8px}
+.person .who strong{display:block;overflow-wrap:anywhere;color:var(--white)}
+.person .who span{color:var(--muted);font-size:13px}
+.person .btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn.small{padding:6px 12px;font-size:13px}
+.search-row{display:flex;gap:10px;max-width:480px}
+.search-row input{flex:1}
+select{cursor:pointer}
+.modal-back{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:20px;z-index:50}
+.modal{background:var(--bg);border-radius:8px;padding:24px;max-width:460px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 8px 30px #0008}
+.modal form{max-width:none}
+.reports-list{display:grid;gap:10px;margin:14px 0}
+.report{background:var(--bg3);border-radius:8px;padding:14px;display:grid;gap:8px;overflow-wrap:anywhere}
+.report .quote{background:var(--bg2);border-left:4px solid var(--accent);padding:8px 10px;border-radius:4px;color:var(--text);white-space:pre-wrap;margin:0}
+.report .meta{color:var(--muted);font-size:12px}
+.report .btns{display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:var(--accent);color:#fff;margin-left:6px}
+.sanction-bar{max-width:none;margin:0;padding:8px 16px 0}
+.sanction-item{background:#4a3a24;color:#ffe2b3;padding:10px 14px;border-radius:4px;font-size:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px;overflow-wrap:anywhere}
+.sanction-item.mute{background:#4a2326;color:#ffd0d3}
+.danger-zone{margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+/* админ-панель */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:14px 0 18px;flex-wrap:wrap}
+.tab{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:10px 14px;cursor:pointer;font-size:14px;font-weight:600;font-family:inherit}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--white);border-bottom-color:var(--accent)}
+.apanel h1{font-size:20px}
+.apanel .card{background:none;box-shadow:none;padding:0}
+/* сервер: три колонки */
+.srv-shell{display:grid;grid-template-columns:230px minmax(0,1fr) 210px;background:var(--bg);border-radius:8px;overflow:hidden;min-height:70vh;box-shadow:0 1px 0 #0003}
+.srv-side{background:var(--bg2);padding:14px 10px;min-width:0}
+.srv-side h1{font-size:18px;margin:10px 4px 4px}
+.srv-side p{margin:0 4px 10px;font-size:13px}
+.srv-side .note{margin:8px 4px}
+.srv-main{padding:14px 18px;min-width:0}
+.srv-members{background:var(--bg2);padding:14px 10px;min-width:0}
+.chan-list{display:flex;flex-direction:column;gap:2px;margin:6px 0}
+.chan-list .btn{background:none;text-align:left;color:var(--muted);padding:7px 10px;font-weight:500}
+.chan-list .btn:hover{background:var(--hover);color:var(--text);filter:none}
+.chan-list .btn.primary{background:#404249;color:var(--white)}
+.chan-list .btn.danger{background:none;color:#f87b7e}
+#srvActions,#channelAdminBar{flex-direction:row;flex-wrap:wrap}
+.msg-tools{display:flex;gap:10px;flex:0 0 auto}
+.srv-members .person{background:none;padding:6px 8px}
+.srv-members .person:hover{background:var(--hover)}
+@media(max-width:900px){.srv-shell{grid-template-columns:1fr}.srv-members{order:3}}
+@media(max-width:760px){
+  body{grid-template-columns:1fr}
+  header{grid-column:1;position:static;height:auto;border-right:0;border-bottom:1px solid var(--bg3)}
+  .nav{height:auto}
+  nav{flex-direction:row;overflow-x:auto;padding:6px 8px}
+  nav button{width:auto;white-space:nowrap}
+  #logoutBtn{margin-top:0}
+  .user-panel{display:none}
+  main{grid-column:1;grid-row:4;padding:16px}
+  footer{grid-row:5}
+  .hero{padding:26px 18px}.card{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){.page{animation:none}}
+
+/* v11.3: фиолетовая тема, больше глубины */
+body{background:radial-gradient(circle at 12% 0,#2c2560 0,transparent 38%),radial-gradient(circle at 95% 90%,#1f3a5f55 0,transparent 40%),var(--bg);background-attachment:fixed}
+header{background:linear-gradient(180deg,#1b1c3a,#14152e);border-right:1px solid #ffffff12}
+.logo{font-size:20px;background:linear-gradient(90deg,#c4b8ff,#8d7cff 50%,#5ed6c1);-webkit-background-clip:text;background-clip:text;color:transparent;border-bottom:1px solid #ffffff12}
+.logo::first-letter{color:inherit}
+nav button{border-radius:10px;transition:background .15s,color .15s,transform .15s}
+nav button:hover{background:#ffffff0f;color:#fff;transform:translateX(2px)}
+nav button.active{background:linear-gradient(90deg,#8d7cff44,#8d7cff1a);color:#fff;box-shadow:inset 3px 0 0 var(--accent)}
+#logoutBtn{color:#ff9aa8}
+.user-panel{background:#0f1026;border-top:1px solid #ffffff12}
+.user-panel .up-av,.chat-message::before,.avatar{background:linear-gradient(135deg,#9c8cff,#5ed6c1)}
+.chat-message.mine::before{background:linear-gradient(135deg,#5ed6c1,#3aa6e0)}
+.hero,.card,.srv-shell{background:linear-gradient(145deg,#25274d,#1a1b36);border:1px solid #ffffff14;border-radius:18px;box-shadow:0 18px 50px #0004}
+.hero{border-left:1px solid #ffffff14;background:linear-gradient(135deg,#34296f 0,#1f2145 55%,#1a2d4a 100%);padding:44px 32px}
+.hero h1{font-size:clamp(28px,5vw,42px)}
+.accent{color:#c4b8ff}
+.btn{border-radius:10px;background:#2f3260;transition:filter .15s,transform .1s,box-shadow .15s}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(135deg,#9c8cff,#7160f2);box-shadow:0 6px 18px #7160f255}
+.btn.primary:hover{background:linear-gradient(135deg,#a89bff,#7f6ff5);filter:none}
+.btn.danger{background:#4d2438;color:#ffb3c0;box-shadow:none}
+input,textarea,select{background:#12132b;border:1px solid #ffffff1c;border-radius:10px}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8d7cff33}
+.note{background:#2a2757;border-left-color:var(--accent);color:#e2dcff;border-radius:10px}
+.person,.report,.stat{background:#12132b;border:1px solid #ffffff0f;border-radius:12px}
+.person:hover{border-color:#8d7cff55}
+.chat-message{border-radius:10px}
+.chat-message:hover{background:#ffffff0a}
+.chat-messages{scrollbar-color:#3a3c70 transparent}
+#chatForm textarea,#dmForm textarea,#srvForm textarea{background:#262850;border-radius:12px}
+.badge{background:linear-gradient(135deg,#9c8cff,#7160f2)}
+.tabs{border-bottom-color:#ffffff1a}
+.tab.active{border-bottom-color:var(--accent);color:#fff}
+.link-btn{color:#b8adff}
+.report .quote{background:#1a1b38;border-left-color:var(--accent)}
+.srv-side,.srv-members{background:#16172f}
+.chan-list .btn{border-radius:8px}
+.chan-list .btn:hover{background:#ffffff0f}
+.chan-list .btn.primary{background:#8d7cff33;color:#fff;box-shadow:none}
+.srv-members .person{background:none;border-color:transparent}
+.srv-members .person:hover{background:#ffffff0a}
+.modal{background:linear-gradient(145deg,#25274d,#1a1b36);border:1px solid #ffffff1c;border-radius:18px}
+.sanction-item{background:#4a3a24;border-radius:10px}.sanction-item.mute{background:#4d2438;color:#ffd0da}
+.msg.ok{color:#5ed6c1}.msg.err{color:#ff9eaa}
+.section-title{color:#b8adff}
+
+/* v11.4: полоса серверов */
+body{grid-template-columns:auto minmax(0,1fr)}
+header{display:flex}
+.nav{flex:0 0 240px;width:240px}
+.rail{flex:0 0 72px;width:72px;background:#0f1026;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 0;overflow-y:auto;border-right:1px solid #ffffff0d;scrollbar-width:none}
+.rail-btn{position:relative;flex:0 0 auto;width:48px;height:48px;border-radius:50%;border:0;background:#2a2c56;color:#fff;font-weight:700;font-size:18px;cursor:pointer;font-family:inherit;transition:border-radius .15s,background .15s}
+.rail-btn:hover{border-radius:16px;background:var(--accent)}
+.rail-btn.active{border-radius:16px;background:linear-gradient(135deg,#9c8cff,#7160f2)}
+.rail-btn.active::before{content:"";position:absolute;left:-12px;top:12px;width:4px;height:24px;border-radius:0 4px 4px 0;background:#fff}
+.rail-btn.unread::after{content:"";position:absolute;right:-2px;bottom:-2px;width:15px;height:15px;border-radius:50%;background:#ff6b81;border:3px solid #0f1026}
+.rail-btn.add{background:#1e2040;color:#5ed6c1;font-size:24px}
+.rail-btn.add:hover{background:#5ed6c1;color:#0f1026}
+@media(max-width:760px){
+  body{grid-template-columns:1fr}
+  header{flex-direction:column}
+  .nav{flex:none;width:auto}
+  .rail{flex:none;width:auto;flex-direction:row;padding:8px 10px;border-right:0;border-bottom:1px solid #ffffff0d;overflow-x:auto;overflow-y:hidden}
+  .rail-btn.active::before{left:12px;top:-8px;width:24px;height:4px;border-radius:0 0 4px 4px}
+}
+</style>
+</head>
+<body>
+<div id="fatal" class="fatal hidden">Не удалось загрузить Supabase. Проверь интернет и обнови страницу.</div>
+<div id="sanctionBar" class="sanction-bar hidden" aria-live="polite"></div>
+<header><div id="rail" class="rail hidden" aria-label="Мои серверы"></div><div class="nav">
+  <div class="logo">✦ PixelSpace</div>
+  <nav aria-label="Главное меню">
+    <button data-page="home" class="active" aria-current="page">🏠 Главная</button>
+    <button data-page="login" data-auth="out">🔑 Вход</button>
+    <button data-page="register" data-auth="out">✨ Регистрация</button>
+    <button data-page="profile" data-auth="in" class="hidden">👤 Профиль</button>
+    <button data-page="friends" id="friendsNav" data-auth="in" class="hidden">👥 Друзья</button>
+    <button data-page="servers" data-auth="in" class="hidden">🏰 Серверы</button>
+    <button data-page="chat">💬 Чат</button>
+    <button data-page="admin" data-staff="owner,admin,moderator" class="hidden">🛠️ Админ-панель</button>
+    <button id="logoutBtn" data-auth="in" class="hidden" type="button">🚪 Выйти</button>
+  </nav>
+  <div id="userPanel" class="user-panel hidden"><div class="up-av" id="upAv"></div><div><strong id="upName"></strong><span id="upSub"></span></div></div>
+</div></header>
+<main>
+
+  <!-- Главная -->
+  <section id="home" class="page active">
+    <div class="hero">
+      <div class="accent">YOUR WORLD. YOUR SPACE.</div>
+      <h1>Добро пожаловать в <span class="accent">PixelSpace</span> 👋</h1>
+      <p>Социальная сеть для геймеров. Создай аккаунт и настрой свой профиль.</p>
+      <div class="actions">
+        <button class="btn primary" data-auth="out" onclick="go('register')">Создать аккаунт</button>
+        <button class="btn" data-auth="out" onclick="go('login')">Войти</button>
+        <button class="btn primary hidden" data-auth="in" onclick="go('profile')">Открыть профиль</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Регистрация -->
+  <section id="register" class="page">
+    <div class="card">
+      <h1>Регистрация ✨</h1>
+      <p>Создай аккаунт: почта, пароль и уникальное имя.</p>
+      <form id="registerForm" novalidate>
+        <label>Username (уникальное имя)
+          <input id="regUsername" maxlength="24" autocomplete="username" autocapitalize="off" placeholder="Например, Player_123" required>
+        </label>
+        <p class="hint">3–24 символа: латинские буквы, цифры и _. Регистр не важен: Alex и alex — это одно имя.</p>
+        <label>Отображаемое имя (необязательно)
+          <input id="regDisplay" maxlength="32" autocomplete="nickname" placeholder="Как тебя показывать другим">
+        </label>
+        <label>Электронная почта
+          <input id="regEmail" type="email" autocomplete="email" required>
+        </label>
+        <label>Пароль (минимум 8 символов)
+          <input id="regPassword" type="password" minlength="8" autocomplete="new-password" required>
+        </label>
+        <div class="msg" id="registerMsg" aria-live="polite"></div>
+        <button class="btn primary" type="submit">Создать аккаунт</button>
+      </form>
+      <p>Уже есть аккаунт? <button class="link-btn" type="button" onclick="go('login')">Войти</button></p>
+    </div>
+  </section>
+
+  <!-- Вход -->
+  <section id="login" class="page">
+    <div class="card">
+      <h1>Вход 🔑</h1>
+      <form id="loginForm" novalidate>
+        <label>Электронная почта
+          <input id="loginEmail" type="email" autocomplete="email" required>
+        </label>
+        <label>Пароль
+          <input id="loginPassword" type="password" autocomplete="current-password" required>
+        </label>
+        <div class="msg" id="loginMsg" aria-live="polite"></div>
+        <button class="btn primary" type="submit">Войти</button>
+      </form>
+      <p><button class="link-btn" type="button" onclick="go('forgot')">Забыл пароль?</button> · <button class="link-btn" type="button" onclick="go('register')">Создать аккаунт</button></p>
+      <p class="hint">Аккаунт заблокирован или тебя заглушили? <button class="link-btn" type="button" onclick="go('appeal')">Подать апелляцию</button></p>
+    </div>
+  </section>
+
+  <!-- Восстановление доступа -->
+  <section id="forgot" class="page">
+    <div class="card">
+      <h1>Восстановление доступа</h1>
+      <p>Укажи почту аккаунта — мы отправим письмо со ссылкой для нового пароля.</p>
+      <form id="forgotForm" novalidate>
+        <label>Электронная почта
+          <input id="forgotEmail" type="email" autocomplete="email" required>
+        </label>
+        <div class="msg" id="forgotMsg" aria-live="polite"></div>
+        <button class="btn primary" type="submit">Отправить письмо</button>
+      </form>
+      <p><button class="link-btn" type="button" onclick="go('login')">Назад ко входу</button></p>
+    </div>
+  </section>
+
+  <!-- Новый пароль (после перехода по ссылке из письма) -->
+  <section id="reset" class="page">
+    <div class="card">
+      <h1>Новый пароль</h1>
+      <form id="resetForm" novalidate>
+        <label>Новый пароль (минимум 8 символов)
+          <input id="resetPassword" type="password" minlength="8" autocomplete="new-password" required>
+        </label>
+        <div class="msg" id="resetMsg" aria-live="polite"></div>
+        <button class="btn primary" type="submit">Сохранить пароль</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Профиль -->
+  <section id="profile" class="page">
+    <div class="card">
+      <div id="profileOut">
+        <h1>Твой профиль</h1>
+        <p>Войди в аккаунт, чтобы увидеть профиль.</p>
+        <div class="actions" style="justify-content:flex-start">
+          <button class="btn primary" onclick="go('login')">Войти</button>
+          <button class="btn" onclick="go('register')">Создать аккаунт</button>
+        </div>
+      </div>
+      <div id="profileLoading" class="hidden"><p id="profileLoadingText">Загружаю профиль…</p></div>
+      <div id="profileIn" class="hidden">
+        <div class="profile-top">
+          <div class="avatar"><span id="avatarEmoji">👾</span><img id="avatarImage" class="hidden" alt="Аватар профиля"></div>
+          <div>
+            <div class="accent">ЛИЧНЫЙ ПРОФИЛЬ</div>
+            <h1 id="profileName">Игрок</h1>
+            <p class="handle" id="profileHandle"></p>
+            <p id="profileBio"></p>
+          </div>
+        </div>
+        <div class="profile-data">
+          <div class="stat"><small>Статус</small><strong>Новичок 🚀</strong></div>
+          <div class="stat"><small>Почта</small><strong id="profileEmail" style="overflow-wrap:anywhere"></strong></div>
+        </div>
+        <div class="avatar-tools">
+          <label style="display:block">Изменить аватар
+            <input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+          </label>
+          <button class="btn" type="button" id="removeAvatarBtn">Убрать аватар</button>
+        </div>
+        <div class="msg" id="avatarMsg" aria-live="polite"></div>
+        <h2>Изменить профиль</h2>
+        <form id="editForm" novalidate>
+          <label>Username
+            <input id="editUsername" maxlength="24" autocapitalize="off" required>
+          </label>
+          <label>Отображаемое имя
+            <input id="editDisplay" maxlength="32">
+          </label>
+          <label>О себе
+            <textarea id="editBio" maxlength="160"></textarea>
+          </label>
+          <div class="msg" id="editMsg" aria-live="polite"></div>
+          <button class="btn primary" type="submit">Сохранить изменения</button>
+        </form>
+        <div class="danger-zone">
+          <h2>Удаление аккаунта</h2>
+          <p>Аккаунт, профиль, аватар, друзья и личные переписки удаляются навсегда. Твои сообщения из общего чата остаются в архиве модерации, а жалобы на тебя и от тебя сохраняются. Серверы, которыми ты владеешь, удаляются вместе с каналами и сообщениями (копии сообщений остаются в архиве). Это нельзя отменить. Пока действует мут или бан, удалить аккаунт нельзя.</p>
+          <form id="deleteForm" novalidate>
+            <label>Чтобы подтвердить, введи свой username
+              <input id="deleteConfirm" maxlength="24" autocapitalize="off" autocomplete="off">
+            </label>
+            <div class="msg" id="deleteMsg" aria-live="polite"></div>
+            <button class="btn danger" type="submit">Удалить аккаунт навсегда</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Общий чат (Supabase Realtime) -->
+  <section id="chat" class="page">
+    <div class="card">
+      <div id="chatOut">
+        <h1>Общий чат 💬</h1>
+        <p>Чтобы читать чат и писать в него, войди в аккаунт.</p>
+        <div class="actions" style="justify-content:flex-start">
+          <button class="btn primary" type="button" onclick="go('login')">Войти</button>
+          <button class="btn" type="button" onclick="go('register')">Создать аккаунт</button>
+        </div>
+      </div>
+      <div id="chatIn" class="hidden">
+        <h1>Общий чат 💬</h1>
+        <div class="msg" id="chatStatus" aria-live="polite"></div>
+        <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+        <form id="chatForm" novalidate>
+          <label>Твоё сообщение
+            <textarea id="chatInput" maxlength="500" placeholder="Напиши что-нибудь..." required></textarea>
+          </label>
+          <p class="hint">Ctrl+Enter — отправить. До 500 символов. Удалённые сообщения сохраняются в архиве для модерации.</p>
+          <div class="msg" id="chatMsg" aria-live="polite"></div>
+          <button class="btn primary" type="submit" id="chatSendBtn">Отправить</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <!-- Друзья -->
+  <section id="friends" class="page">
+    <div class="card">
+      <div id="friendsOut">
+        <h1>Друзья 👥</h1>
+        <p>Войди в аккаунт, чтобы искать друзей и писать им.</p>
+        <div class="actions" style="justify-content:flex-start">
+          <button class="btn primary" type="button" onclick="go('login')">Войти</button>
+          <button class="btn" type="button" onclick="go('register')">Создать аккаунт</button>
+        </div>
+      </div>
+      <div id="friendsIn" class="hidden">
+        <h1>Друзья 👥</h1>
+        <form id="searchForm" class="search-row" novalidate>
+          <input id="searchInput" maxlength="24" autocapitalize="off" autocomplete="off" placeholder="Найти по username" aria-label="Username для поиска">
+          <button class="btn primary" type="submit">Найти</button>
+        </form>
+        <div class="msg" id="friendsMsg" aria-live="polite"></div>
+        <div id="searchResults" class="people"></div>
+        <h2 class="section-title">Входящие заявки</h2>
+        <div id="incomingList" class="people"></div>
+        <h2 class="section-title">Мои друзья</h2>
+        <div id="friendsList" class="people"></div>
+        <h2 class="section-title">Отправленные заявки</h2>
+        <div id="outgoingList" class="people"></div>
+        <h2 class="section-title">Заблокированные</h2>
+        <div id="blockedList" class="people"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Личные сообщения -->
+  <section id="dm" class="page">
+    <div class="card">
+      <button class="link-btn" type="button" onclick="go('friends')">← К друзьям</button>
+      <h1 id="dmTitle" style="margin-top:12px">Личные сообщения</h1>
+      <div class="msg" id="dmStatus" aria-live="polite"></div>
+      <div id="dmMessages" class="chat-messages" aria-live="polite"></div>
+      <form id="dmForm" novalidate>
+        <label>Сообщение
+          <textarea id="dmInput" maxlength="500" placeholder="Напиши что-нибудь..." required></textarea>
+        </label>
+        <p class="hint">Ctrl+Enter — отправить. Другие пользователи сайта эти сообщения не увидят.</p>
+        <div class="msg" id="dmMsg" aria-live="polite"></div>
+        <button class="btn primary" type="submit" id="dmSendBtn">Отправить</button>
+      </form>
+    </div>
+  </section>
+
+
+  <!-- Серверы -->
+  <section id="servers" class="page">
+    <div class="card">
+      <h1>Серверы 🏰</h1>
+      <p>Свои сообщества с каналами. Вступить можно по коду приглашения.</p>
+      <div class="msg" id="serversMsg" aria-live="polite"></div>
+      <h2 class="section-title">Мои серверы</h2>
+      <div id="serversList" class="people"></div>
+      <h2 class="section-title">Создать сервер</h2>
+      <form id="createServerForm" novalidate>
+        <label>Название (3–32 символа)
+          <input id="serverName" maxlength="32" autocomplete="off">
+        </label>
+        <label>Описание (необязательно, до 120)
+          <input id="serverDesc" maxlength="120" autocomplete="off">
+        </label>
+        <p class="hint">Можно владеть до 5 серверов и состоять до 20.</p>
+        <div class="msg" id="createServerMsg" aria-live="polite"></div>
+        <button class="btn primary" type="submit">Создать</button>
+      </form>
+      <h2 class="section-title">Вступить по коду</h2>
+      <form id="joinForm" class="search-row" novalidate>
+        <input id="joinCode" maxlength="8" autocapitalize="off" autocomplete="off" placeholder="Код из 8 символов" aria-label="Код приглашения">
+        <button class="btn primary" type="submit">Вступить</button>
+      </form>
+      <div class="msg" id="joinMsg" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Один сервер -->
+  <section id="server" class="page">
+    <div class="srv-shell">
+      <aside class="srv-side" aria-label="Каналы">
+        <button class="link-btn" type="button" onclick="go('servers')">← Все серверы</button>
+        <h1 id="srvTitle">Сервер</h1>
+        <p id="srvDesc"></p>
+        <div class="note">Код приглашения: <strong id="srvInvite" style="user-select:all"></strong> <span id="srvInviteTools"></span></div>
+        <div class="chan-list" id="srvActions"></div>
+        <div class="msg" id="srvMsg" aria-live="polite"></div>
+        <h2 class="section-title">Текстовые каналы</h2>
+        <div class="chan-list" id="channelList"></div>
+        <form id="channelForm" class="hidden" novalidate>
+          <label>Новый канал (латиница, цифры, дефис; 2–24)
+            <input id="channelName" maxlength="24" autocapitalize="off" autocomplete="off">
+          </label>
+          <label>Тема (необязательно)
+            <input id="channelTopic" maxlength="100" autocomplete="off">
+          </label>
+          <div class="msg" id="channelMsg" aria-live="polite"></div>
+          <button class="btn" type="submit">Создать канал</button>
+        </form>
+      </aside>
+      <div class="srv-main">
+        <h2 id="channelTitle" style="margin-bottom:6px"></h2>
+        <div class="chan-list" id="channelAdminBar"></div>
+        <div class="msg" id="srvChatStatus" aria-live="polite"></div>
+        <div id="srvMessages" class="chat-messages" aria-live="polite"></div>
+        <form id="srvForm" novalidate>
+          <label>Сообщение
+            <textarea id="srvInput" maxlength="500" placeholder="Написать в канал…" required></textarea>
+          </label>
+          <p class="hint">Ctrl+Enter — отправить. До 500 символов. Удалённые сообщения сохраняются в архиве для модерации.</p>
+          <div class="msg" id="srvChatMsg" aria-live="polite"></div>
+          <button class="btn primary" type="submit" id="srvSendBtn">Отправить</button>
+        </form>
+      </div>
+      <aside class="srv-members" aria-label="Участники">
+        <h2 class="section-title" style="margin-top:6px">Участники</h2>
+        <div id="memberList" class="people"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Админ-панель: сводка, жалобы, апелляции, архив (персонал) -->
+  <section id="adminpage" class="page">
+    <div class="card">
+      <h1>Админ-панель 🛠️</h1>
+      <div class="tabs" role="tablist" aria-label="Разделы админ-панели">
+        <button class="tab active" type="button" data-go="admin">Сводка</button>
+        <button class="tab" type="button" data-go="reports">Жалобы</button>
+        <button class="tab" type="button" data-go="appeals">Апелляции</button>
+        <button class="tab hidden" type="button" data-go="archive" data-staff="owner">Архив</button>
+      </div>
+  <div id="admin" class="apanel active">
+    <div class="card">
+      <h1>Сводка</h1>
+      <div class="msg" id="adminMsg" aria-live="polite"></div>
+      <div id="adminStats" class="people"></div>
+      <h2 class="section-title">Найти игрока</h2>
+      <form id="adminFindForm" class="actions" style="justify-content:flex-start">
+        <label style="max-width:260px">Username
+          <input id="adminFindInput" type="text" maxlength="24" autocomplete="off">
+        </label>
+        <button class="btn" type="submit">Найти</button>
+      </form>
+      <div class="msg" id="adminFindMsg" aria-live="polite"></div>
+      <div id="adminUser" class="people"></div>
+      <div id="adminStaffBox" class="hidden" data-staff="owner">
+        <h2 class="section-title">Персонал</h2>
+        <p>Назначить или снять роль можно только владельцу. Роль владельца изменить нельзя.</p>
+        <form id="adminRoleForm" class="actions" style="justify-content:flex-start">
+          <label style="max-width:220px">Username
+            <input id="adminRoleUser" type="text" maxlength="24" autocomplete="off">
+          </label>
+          <label style="max-width:200px">Роль
+            <select id="adminRoleSel">
+              <option value="moderator">Модератор</option>
+              <option value="admin">Админ</option>
+              <option value="none">Снять роль</option>
+            </select>
+          </label>
+          <button class="btn" type="submit">Применить</button>
+        </form>
+        <div class="msg" id="adminRoleMsg" aria-live="polite"></div>
+        <div id="adminStaffList" class="people"></div>
+      </div>
+    </div>
+  </div>
+  <div id="reports" class="apanel">
+    <div class="card">
+      <h1>Жалобы 🚩</h1>
+      <p>Эту страницу видит только персонал. Текст сообщения сохраняется в жалобе, даже если его потом удалят.</p>
+      <label style="max-width:260px">Показать
+        <select id="reportFilter">
+          <option value="open">Новые</option>
+          <option value="in_progress">В работе</option>
+          <option value="closed">Закрытые</option>
+          <option value="all">Все</option>
+        </select>
+      </label>
+      <div class="msg" id="reportsMsg" aria-live="polite"></div>
+      <div id="reportsList" class="reports-list"></div>
+      <div class="actions" style="justify-content:flex-start">
+        <button class="btn" type="button" id="reportsRefresh">Обновить</button>
+      </div>
+      <h2 class="section-title">Действующие санкции</h2>
+      <div class="msg" id="sanctionsMsg" aria-live="polite"></div>
+      <div id="sanctionsList" class="people"></div>
+    </div>
+  </div>
+  <div id="appeals" class="apanel">
+    <div class="card">
+      <h1>Апелляции 🕊️</h1>
+      <p>Принятая апелляция сразу снимает наказание. Апелляции на баны решают владелец и админы.</p>
+      <label style="max-width:260px">Показать
+        <select id="appealFilter">
+          <option value="open">Новые</option>
+          <option value="closed">Решённые</option>
+          <option value="all">Все</option>
+        </select>
+      </label>
+      <div class="msg" id="appealsMsg" aria-live="polite"></div>
+      <div id="appealsList" class="reports-list"></div>
+      <div class="actions" style="justify-content:flex-start">
+        <button class="btn" type="button" id="appealsRefresh">Обновить</button>
+      </div>
+    </div>
+  </div>
+  <div id="archive" class="apanel">
+    <div class="card">
+      <h1>Архив сообщений 🗄️</h1>
+      <p>Удалённые сообщения чата. Эту страницу видит только владелец.</p>
+      <div class="msg" id="archiveMsg" aria-live="polite"></div>
+      <div id="archiveList" class="chat-messages"></div>
+      <h2 class="section-title">Удалённые сообщения серверов</h2>
+      <div class="msg" id="archiveServerMsg" aria-live="polite"></div>
+      <div id="archiveServerList" class="chat-messages"></div>
+      <div class="actions" style="justify-content:flex-start">
+        <button class="btn" type="button" id="archiveRefresh">Обновить</button>
+      </div>
+    </div>
+  </div>
+    </div>
+  </section>
+
+  <!-- Апелляция: открыта всем, забаненный войти не может -->
+  <section id="appeal" class="page">
+    <div class="card">
+      <h1>Апелляция 🕊️</h1>
+      <p>Если тебя заглушили или заблокировали по ошибке, расскажи, что произошло. Апелляцию можно подать на действующий мут или бан. Войти в аккаунт для этого не нужно.</p>
+      <form id="appealForm" novalidate>
+        <label>Твой username
+          <input id="appealUsername" maxlength="24" autocapitalize="off" autocomplete="off">
+        </label>
+        <label>Что произошло?
+          <textarea id="appealText" maxlength="1000" placeholder="От 20 до 1000 символов"></textarea>
+        </label>
+        <p class="hint">Одна апелляция за раз. Если её отклонили, новую на то же наказание можно подать через сутки.</p>
+        <div class="msg" id="appealMsg" aria-live="polite"></div>
+        <button class="btn primary" type="submit">Отправить апелляцию</button>
+      </form>
+      <div id="appealResult" class="note hidden" style="margin-top:16px">
+        Твой код для проверки решения: <strong id="appealCode" style="font-size:18px;user-select:all"></strong><br>
+        Сохрани его: без кода узнать ответ нельзя, и восстановить его тоже нельзя.
+      </div>
+      <h2 class="section-title">Узнать решение</h2>
+      <form id="checkForm" novalidate>
+        <label>Username
+          <input id="checkUsername" maxlength="24" autocapitalize="off" autocomplete="off">
+        </label>
+        <label>Код апелляции
+          <input id="checkCode" maxlength="40" autocapitalize="off" autocomplete="off">
+        </label>
+        <div class="msg" id="checkMsg" aria-live="polite"></div>
+        <div id="checkReply" class="note hidden"></div>
+        <button class="btn" type="submit">Проверить</button>
+      </form>
+    </div>
+  </section>
+
+
+
+</main>
+
+<div id="reportModal" class="modal-back hidden">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+    <h2 id="reportTitle">Пожаловаться</h2>
+    <div id="reportQuote" class="note hidden"></div>
+    <form id="reportForm" novalidate>
+      <label>Причина
+        <select id="reportReason">
+          <option value="spam">Спам</option>
+          <option value="abuse">Оскорбления или травля</option>
+          <option value="inappropriate">Неприемлемое содержимое</option>
+          <option value="scam">Обман или мошенничество</option>
+          <option value="other">Другое</option>
+        </select>
+      </label>
+      <label>Подробности (необязательно)
+        <textarea id="reportDetails" maxlength="300" placeholder="Что произошло?"></textarea>
+      </label>
+      <p class="hint">Жалобу увидят только владелец и модераторы. Ложные жалобы могут привести к санкциям.</p>
+      <div class="msg" id="reportMsg" aria-live="polite"></div>
+      <div class="actions" style="justify-content:flex-start;margin-top:0">
+        <button class="btn primary" type="submit" id="reportSubmit">Отправить</button>
+        <button class="btn" type="button" id="reportCancel">Закрыть</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div id="appealModal" class="modal-back hidden">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="appealTitle">
+    <h2 id="appealTitle">Апелляция</h2>
+    <div id="appealQuote" class="note"></div>
+    <label>Ответ игроку (увидит он)
+      <textarea id="appealReply" maxlength="500" placeholder="От 3 до 500 символов"></textarea>
+    </label>
+    <div class="msg" id="appealDecisionMsg" aria-live="polite"></div>
+    <div class="actions" style="justify-content:flex-start;margin-top:0">
+      <button class="btn primary" type="button" id="appealAccept">Принять и снять наказание</button>
+      <button class="btn danger" type="button" id="appealReject">Отклонить</button>
+      <button class="btn" type="button" id="appealClose">Закрыть</button>
+    </div>
+  </div>
+</div>
+<div id="sanctionModal" class="modal-back hidden">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sanctionTitle">
+    <h2 id="sanctionTitle">Наказать</h2>
+    <form id="sanctionForm" novalidate>
+      <label>Наказание
+        <select id="sanctionKind"></select>
+      </label>
+      <label id="sanctionDurationLabel">Срок
+        <select id="sanctionDuration"></select>
+      </label>
+      <label>Причина (увидит игрок)
+        <input id="sanctionReason" maxlength="200">
+      </label>
+      <label id="sanctionResolveLabel" style="display:flex;gap:10px;align-items:center">
+        <input id="sanctionResolve" type="checkbox" checked style="width:auto"> Отметить жалобу как решённую
+      </label>
+      <p class="hint">Предупреждение игрок увидит при следующем заходе. Мут запрещает писать в чаты. Бан закрывает вход в аккаунт. Бан снимают только владелец и админы.</p>
+      <div class="msg" id="sanctionMsg" aria-live="polite"></div>
+      <div class="actions" style="justify-content:flex-start;margin-top:0">
+        <button class="btn danger" type="submit">Применить</button>
+        <button class="btn" type="button" id="sanctionCancel">Отмена</button>
+      </div>
+    </form>
+  </div>
+</div>
+<footer>PixelSpace · Your world. Your space.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+
+/* ---------- Настройки Supabase ----------
+   Publishable key можно держать в коде сайта: его безопасность обеспечивает RLS в базе.
+   Секретные ключи (secret / service_role) сюда класть НЕЛЬЗЯ. */
+const SUPABASE_URL = "https://nmghjyckqjalhcvyzkeb.supabase.co";
+const SUPABASE_KEY = "sb_publishable_v6G2oShc51_a9ggwARLI4Q_hZNUEgHX";
+const AVATAR_BASE = SUPABASE_URL + "/storage/v1/object/public/avatars/";
+const USERNAME_RE = /^[A-Za-z0-9_]{3,24}$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const pages = ["home","register","login","forgot","reset","profile","chat","archive","friends","dm","reports","appeal","appeals","servers","server","admin"];
+const ADMIN_ROLES = ["owner","admin","moderator"];
+const ADMIN_TABS = ["admin","reports","appeals","archive"];
+const REPORT_ROLES = ["owner","admin","moderator"]; // кто видит страницу жалоб; настоящая защита — RLS в базе
+// Ссылка, на которую вернётся пользователь из письма (работает только на http/https)
+const REDIRECT_URL = location.protocol.startsWith("http") ? location.origin + location.pathname : undefined;
+
+let sb = null;          // клиент Supabase
+let session = null;     // текущая сессия
+let profile = null;     // строка из таблицы profiles
+let profileState = "idle"; // idle | loading | ready | error
+let staffRole = null;      // роль сотрудника (например, owner); настоящая защита — RLS в базе
+// Сотрудник обновил страницу на закрытой странице: роль ещё не загружена, вернёмся туда после загрузки
+let pendingStaffPage = ["#archive","#reports","#appeals","#admin"].includes(location.hash) ? location.hash.slice(1) : null;
+
+try { if (window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (e) { sb = null; }
+if (!sb) document.getElementById("fatal").classList.remove("hidden");
+
+const $ = id => document.getElementById(id);
+function say(el, text, kind){ el.textContent = text || ""; el.className = "msg" + (text ? (kind === "ok" ? " ok" : " err") : ""); }
+
+/* ---------- Понятные тексты ошибок ---------- */
+function friendlyError(err){
+  const m = String((err && err.message) || "").toLowerCase();
+  const code = String((err && (err.code || err.error_code)) || "");
+  if (m.includes("invalid login credentials")) return "Неверная почта или пароль.";
+  if (m.includes("email not confirmed")) return "Сначала подтверди почту: перейди по ссылке из письма.";
+  if (m.includes("already registered") || code === "user_already_exists") return "Эта почта уже зарегистрирована.";
+  if (m.includes("database error saving new user")) return "Не удалось создать аккаунт. Имя может быть занято, или регистрация с этой почтой ограничена.";
+  if (m.includes("too_many_servers")) return "Можно владеть не более чем 5 серверами.";
+  if (m.includes("too_many_memberships")) return "Ты уже состоишь в 20 серверах. Выйди из какого-нибудь.";
+  if (m.includes("server_full")) return "На этом сервере уже 100 участников.";
+  if (m.includes("too_many_channels")) return "На сервере уже 10 каналов.";
+  if (m.includes("last_channel")) return "Последний канал удалить нельзя.";
+  if (m.includes("bad_invite")) return "Код приглашения не найден. Проверь его или попроси новый.";
+  if (m.includes("bad_channel")) return "Этого канала больше нет.";
+  if (m.includes("member_forbidden")) return "Эту роль нельзя изменить.";
+  if (m.includes("channels_server_id_name_key")) return "Канал с таким названием уже есть.";
+  if (m.includes("servers_invite_code_idx")) return "Этот код уже занят. Попробуй ещё раз.";
+  if (m.includes("channels_name_check")) return "Название канала: 2–24 символа, маленькие латинские буквы, цифры и дефис.";
+  if (m.includes("channels_topic_check")) return "Тема канала — до 100 символов.";
+  if (m.includes("servers_name_check")) return "Название сервера — от 3 до 32 символов.";
+  if (m.includes("servers_description_check")) return "Описание сервера — до 120 символов.";
+  if (m.includes("muted or banned cannot")) return "Модерация ограничила тебе отправку сообщений.";
+  if (m.includes("banned cannot")) return "Твой аккаунт ограничен модерацией.";
+  if (code === "user_banned" || m.includes("user is banned")) return "Аккаунт заблокирован модерацией.";
+  if (m.includes("appeal_not_allowed")) return "Апелляцию можно подать только на действующий мут или бан. Проверь username.";
+  if (m.includes("appeal_exists")) return "У тебя уже есть апелляция на рассмотрении.";
+  if (m.includes("appeal_too_soon")) return "Апелляцию на это наказание уже подавали сегодня. Попробуй через сутки.";
+  if (m.includes("appeal_forbidden")) return "Это решение могут принять только владелец и админы.";
+  if (m.includes("appeal_bad")) return "Проверь данные: апелляция — от 20 до 1000 символов, ответ игроку — от 3 до 500.";
+  if (m.includes("sanction_active")) return "Пока действует мут или бан, удалить аккаунт нельзя.";
+  if (m.includes("sanction_forbidden")) return "Твоя роль не позволяет это действие.";
+  if (m.includes("sanction_target_staff")) return "Нельзя наказать сотрудника.";
+  if (m.includes("sanction_bad")) return "Проверь причину и срок наказания.";
+  if (m.includes("too_many_reports")) return "Ты отправил слишком много жалоб за сутки. Попробуй завтра.";
+  if (m.includes("bad_report")) return "Не удалось отправить жалобу: сообщение или пользователь не найден.";
+  if (m.includes("reports_not_self")) return "Нельзя пожаловаться на самого себя.";
+  if (m.includes("reports_unique_item")) return "Ты уже отправлял жалобу на это сообщение.";
+  if (m.includes("reports_unique_user_open")) return "Твоя жалоба на этого пользователя уже рассматривается.";
+  if (m.includes("reports_details_check")) return "Описание — не длиннее 300 символов.";
+  if (m.includes("admin_forbidden")) return "Это действие доступно только владельцу или админам.";
+  if (m.includes("admin_bad_role")) return "Такой роли нет.";
+  if (m.includes("admin_no_user")) return "Игрок с таким username не найден.";
+  if (m.includes("admin_owner_locked")) return "Роль владельца изменить нельзя.";
+  if (m.includes("owner_cannot_delete")) return "Владелец не может удалить свой аккаунт.";
+  if (m.includes("not_signed_in")) return "Сначала войди в аккаунт.";
+  if (m.includes("friendships_pair_key")) return "Заявка уже отправлена, или вы уже друзья.";
+  if (code === "42501" || m.includes("row-level security")) return "Это действие сейчас недоступно.";
+  if (code === "23505" || m.includes("duplicate key")) return "Это имя уже занято.";
+  if (m.includes("too_fast")) return "Не так быстро! Подожди секунду.";
+  if (m.includes("messages_content_len") || m.includes("dm_content_len")) return "Сообщение должно быть от 1 до 500 символов.";
+  if (code === "23514" || m.includes("violates check constraint")) return "Проверь данные: username — 3–24 символа (латиница, цифры, _), имя — до 32, о себе — до 160.";
+  if (m.includes("password should be") || code === "weak_password") return "Пароль слишком простой. Используй минимум 8 символов.";
+  if (m.includes("auth session missing")) return "Ссылка устарела. Запроси письмо для сброса пароля заново.";
+  if (m.includes("same password") || code === "same_password") return "Новый пароль должен отличаться от старого.";
+  if (m.includes("rate limit") || code === "over_email_send_rate_limit" || code === "over_request_rate_limit") return "Слишком много попыток. Подожди немного и повтори.";
+  if (m.includes("failed to fetch") || m.includes("network")) return "Нет связи с сервером. Проверь интернет.";
+  return "Что-то пошло не так. Попробуй ещё раз.";
+}
+
+/* ---------- Запуск действия формы с защитой от двойного нажатия ---------- */
+async function run(form, msgEl, fn){
+  const btn = form.querySelector("button[type=submit]");
+  if (btn.disabled) return;
+  if (!sb) { say(msgEl, "Не удалось загрузить Supabase. Обнови страницу."); return; }
+  btn.disabled = true; say(msgEl, "");
+  try { await fn(); } catch (err) { say(msgEl, friendlyError(err)); }
+  finally { btn.disabled = false; }
+}
+
+/* ---------- Навигация через hash ---------- */
+function currentPage(){ const h = location.hash.slice(1); return pages.includes(h) ? h : "home"; }
+function show(id){
+  if (!pages.includes(id)) id = "home";
+  if (session && ["login","register","forgot"].includes(id)) { id = "profile"; history.replaceState(null, "", "#profile"); }
+  if (id === "archive" && staffRole !== "owner") { id = "home"; history.replaceState(null, "", "#home"); }
+  if (id === "reports" && !REPORT_ROLES.includes(staffRole)) { id = "home"; history.replaceState(null, "", "#home"); }
+  if (id === "appeals" && !REPORT_ROLES.includes(staffRole)) { id = "home"; history.replaceState(null, "", "#home"); }
+  if (id === "admin" && !ADMIN_ROLES.includes(staffRole)) { id = "home"; history.replaceState(null, "", "#home"); }
+  if (!session && ["friends","dm","servers","server"].includes(id)) { id = "login"; history.replaceState(null, "", "#login"); }
+  if (id === "dm" && !dmPeer) { id = "friends"; history.replaceState(null, "", "#friends"); }
+  if (id === "server" && !curServer) { id = "servers"; history.replaceState(null, "", "#servers"); }
+  pages.forEach(p => $(p).classList.toggle("active", p === id));
+  $("adminpage").classList.toggle("active", ADMIN_TABS.includes(id));
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.go === id));
+  document.querySelectorAll("nav button[data-page]").forEach(b => {
+    const active = b.dataset.page === id || (b.dataset.page === "admin" && ADMIN_TABS.includes(id));
+    b.classList.toggle("active", active);
+    if (active) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+  });
+  if (id === "profile") renderProfile();
+  if (id === "chat") renderChatArea(true);
+  if (id === "archive") { loadArchive(); loadServerArchive(); }
+  if (id === "reports") loadReports();
+  if (id === "chat" || id === "dm") loadMySanctions();
+  if (id === "appeals") loadAppeals();
+  if (id === "admin") loadAdmin();
+  if (id === "appeal" && profile) $("appealUsername").value = profile.username;
+  if (id === "friends") loadFriends();
+  if (id === "servers") loadServers();
+  if (id === "server") { loadServerData(); if (curServer) markServerRead(curServer.id); }
+  renderRail();
+  if (id === "dm") renderDm();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function go(id){ if (location.hash === "#" + id) show(id); else location.hash = id; }
+window.addEventListener("hashchange", () => show(currentPage()));
+document.querySelectorAll("nav button[data-page]").forEach(b => b.addEventListener("click", () => go(b.dataset.page)));
+
+function updateNav(){
+  document.querySelectorAll("[data-auth]").forEach(el => {
+    const hide = (el.dataset.auth === "in" && !session) || (el.dataset.auth === "out" && !!session);
+    el.classList.toggle("hidden", hide);
+  });
+  document.querySelectorAll("[data-staff]").forEach(el => {
+    el.classList.toggle("hidden", !(session && staffRole && el.dataset.staff.split(",").includes(staffRole)));
+  });
+  const up = $("userPanel");
+  if (up) {
+    up.classList.toggle("hidden", !(session && profile));
+    if (session && profile) {
+      const nm = profile.display_name || profile.username;
+      $("upName").textContent = nm;
+      $("upAv").textContent = nm.charAt(0).toUpperCase();
+      const role = { owner: "владелец", admin: "админ", moderator: "модератор" }[staffRole];
+      $("upSub").textContent = "@" + profile.username + (role ? " · " + role : "");
+    }
+  }
+}
+
+/* ---------- Состояние авторизации ---------- */
+async function loadProfile(){
+  if (!sb || !session) { profile = null; profileState = "idle"; staffRole = null; updateNav(); return; }
+  profileState = "loading";
+  const { data, error } = await sb.from("profiles")
+    .select("id,username,display_name,bio,avatar_url")
+    .eq("id", session.user.id).maybeSingle();
+  if (error || !data) { profile = null; profileState = "error"; }
+  else { profile = data; profileState = "ready"; }
+  // Роль видит только сам пользователь (RLS); нужна, чтобы показать кнопку «Архив»
+  const st = await sb.from("staff").select("role").eq("user_id", session.user.id).maybeSingle();
+  staffRole = st.data ? st.data.role : null;
+  updateNav();
+}
+
+if (sb) {
+  sb.auth.onAuthStateChange((event, s) => {
+    session = s;
+    updateNav();
+    // Внутри этого колбэка нельзя ждать запросы к Supabase, поэтому выносим работу в setTimeout
+    setTimeout(async () => {
+      if (event === "PASSWORD_RECOVERY") { go("reset"); return; }
+      // Повторные события для уже загруженного пользователя (возврат на вкладку, обновление токена)
+      // ничего не перезагружают, иначе у человека сбросилась бы недописанная форма профиля
+      if (session && profile && profile.id === session.user.id && ["SIGNED_IN","TOKEN_REFRESHED","USER_UPDATED"].includes(event)) return;
+      await loadProfile();
+      if (session) { startChat(); startDmChannel(); startServerRt(); loadServers().then(loadServerUnread); loadMySanctions(); } else { stopChat(); stopDm(); stopServers(); mySanctions = []; renderSanctionBar(); }
+      if (pendingStaffPage) {
+        const p = pendingStaffPage; pendingStaffPage = null;
+        if (p === "archive" ? staffRole === "owner" : REPORT_ROLES.includes(staffRole)) { go(p); return; }
+      }
+      const cur = currentPage();
+      if (event === "SIGNED_OUT") { go("home"); return; }
+      if (session && ["login","register","forgot"].includes(cur)) { go("profile"); return; }
+      if (cur === "profile") renderProfile();
+    }, 0);
+  });
+}
+
+/* ---------- Регистрация ---------- */
+$("registerForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = $("registerMsg");
+  run(e.target, msg, async () => {
+    const username = $("regUsername").value.trim();
+    const display = $("regDisplay").value.trim();
+    const email = $("regEmail").value.trim();
+    const password = $("regPassword").value;
+    if (!USERNAME_RE.test(username)) return say(msg, "Username: 3–24 символа, только латиница, цифры и _.");
+    if (display.length > 32) return say(msg, "Отображаемое имя — не длиннее 32 символов.");
+    if (!EMAIL_RE.test(email)) return say(msg, "Проверь адрес почты.");
+    if (password.length < 8) return say(msg, "Пароль — минимум 8 символов.");
+    const { data, error } = await sb.auth.signUp({
+      email, password,
+      options: { data: { username, display_name: display || username }, emailRedirectTo: REDIRECT_URL }
+    });
+    if (error) throw error;
+    // Если почта уже занята, Supabase не выдаёт ошибку, а возвращает пользователя без identities
+    if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+      return say(msg, "Эта почта уже зарегистрирована.");
+    }
+    e.target.reset();
+    if (data.session) { go("profile"); }
+    else { say(msg, "Готово! Мы отправили письмо — подтверди почту и войди в аккаунт.", "ok"); }
+  });
+});
+
+/* ---------- Вход ---------- */
+$("loginForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = $("loginMsg");
+  run(e.target, msg, async () => {
+    const email = $("loginEmail").value.trim();
+    const password = $("loginPassword").value;
+    if (!EMAIL_RE.test(email) || !password) return say(msg, "Введи почту и пароль.");
+    const { error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    e.target.reset();
+    // Дальше переход на профиль сделает onAuthStateChange
+  });
+});
+
+/* ---------- Выход ---------- */
+$("logoutBtn").addEventListener("click", async () => {
+  if (!sb) return;
+  await sb.auth.signOut();
+});
+
+/* ---------- Восстановление доступа ---------- */
+$("forgotForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = $("forgotMsg");
+  run(e.target, msg, async () => {
+    const email = $("forgotEmail").value.trim();
+    if (!EMAIL_RE.test(email)) return say(msg, "Проверь адрес почты.");
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: REDIRECT_URL });
+    if (error) throw error;
+    // Одинаковый ответ всегда: так нельзя выяснить, какие почты зарегистрированы
+    say(msg, "Если такой аккаунт есть, мы отправили письмо со ссылкой.", "ok");
+  });
+});
+$("resetForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = $("resetMsg");
+  run(e.target, msg, async () => {
+    const password = $("resetPassword").value;
+    if (password.length < 8) return say(msg, "Пароль — минимум 8 символов.");
+    const { error } = await sb.auth.updateUser({ password });
+    if (error) throw error;
+    e.target.reset();
+    go("profile");
+  });
+});
+
+/* ---------- Профиль ---------- */
+function safeAvatarUrl(url){ return typeof url === "string" && url.startsWith(AVATAR_BASE) ? url : null; }
+
+function renderProfile(){
+  const loggedIn = !!session;
+  $("profileOut").classList.toggle("hidden", loggedIn);
+  if (!loggedIn) { $("profileLoading").classList.add("hidden"); $("profileIn").classList.add("hidden"); return; }
+  if (!profile) {
+    $("profileLoading").classList.remove("hidden");
+    $("profileIn").classList.add("hidden");
+    $("profileLoadingText").textContent = profileState === "error" ? "Не удалось загрузить профиль. Обнови страницу." : "Загружаю профиль…";
+    return;
+  }
+  $("profileLoading").classList.add("hidden");
+  $("profileIn").classList.remove("hidden");
+  $("profileName").textContent = profile.display_name || profile.username;
+  $("profileHandle").textContent = "@" + profile.username;
+  $("profileBio").textContent = profile.bio || "Пока ничего не рассказано о себе.";
+  $("profileEmail").textContent = session.user.email || "";
+  $("editUsername").value = profile.username;
+  $("editDisplay").value = profile.display_name || "";
+  $("editBio").value = profile.bio || "";
+  const url = safeAvatarUrl(profile.avatar_url);
+  if (url) { $("avatarImage").src = url; $("avatarImage").classList.remove("hidden"); $("avatarEmoji").classList.add("hidden"); }
+  else { $("avatarImage").removeAttribute("src"); $("avatarImage").classList.add("hidden"); $("avatarEmoji").classList.remove("hidden"); }
+}
+
+$("editForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = $("editMsg");
+  run(e.target, msg, async () => {
+    if (!session || !profile) return;
+    const username = $("editUsername").value.trim();
+    const display = $("editDisplay").value.trim();
+    const bio = $("editBio").value.trim();
+    if (!USERNAME_RE.test(username)) return say(msg, "Username: 3–24 символа, только латиница, цифры и _.");
+    if (display.length > 32) return say(msg, "Отображаемое имя — не длиннее 32 символов.");
+    if (bio.length > 160) return say(msg, "Поле «О себе» — не длиннее 160 символов.");
+    const { data, error } = await sb.from("profiles")
+      .update({ username, display_name: display || username, bio })
+      .eq("id", session.user.id)
+      .select("id,username,display_name,bio,avatar_url").single();
+    if (error) throw error;
+    profile = data;
+    renderProfile();
+    say(msg, "Сохранено ✓", "ok");
+    setTimeout(() => { if ($("editMsg").classList.contains("ok")) say($("editMsg"), ""); }, 2500);
+  });
+});
+
+/* ---------- Аватар (Supabase Storage, папка с id пользователя) ---------- */
+function loadImage(file){
+  return new Promise((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(objectUrl); resolve(img); };
+    img.onerror = () => { URL.revokeObjectURL(objectUrl); reject(new Error("bad image")); };
+    img.src = objectUrl;
+  });
+}
+$("avatarFile").addEventListener("change", async e => {
+  const file = e.target.files && e.target.files[0];
+  e.target.value = "";
+  const msg = $("avatarMsg");
+  if (!file) return;
+  if (!sb || !session || !profile) return say(msg, "Сначала войди в аккаунт.");
+  if (!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type)) return say(msg, "Выбери изображение JPG, PNG, WEBP или GIF.");
+  if (file.size > 5 * 1024 * 1024) return say(msg, "Файл слишком большой. Максимум — 5 МБ.");
+  say(msg, "Загружаю…", "ok");
+  try {
+    const img = await loadImage(file);
+    // Квадратная обрезка по центру, 256×256. Фон заливаем, чтобы у прозрачных PNG не было чёрного.
+    const side = Math.min(img.naturalWidth, img.naturalHeight);
+    const sx = (img.naturalWidth - side) / 2, sy = (img.naturalHeight - side) / 2;
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 256;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#242743";
+    ctx.fillRect(0, 0, 256, 256);
+    ctx.drawImage(img, sx, sy, side, side, 0, 0, 256, 256);
+    const blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", 0.85));
+    if (!blob) throw new Error("bad image");
+    const path = session.user.id + "/avatar.jpg";
+    const up = await sb.storage.from("avatars").upload(path, blob, { upsert: true, contentType: "image/jpeg", cacheControl: "3600" });
+    if (up.error) throw up.error;
+    const pub = sb.storage.from("avatars").getPublicUrl(path);
+    const url = pub.data.publicUrl + "?v=" + Date.now(); // v — чтобы браузер не показывал старую картинку
+    const upd = await sb.from("profiles").update({ avatar_url: url }).eq("id", session.user.id);
+    if (upd.error) throw upd.error;
+    profile.avatar_url = url;
+    renderProfile();
+    say(msg, "Аватар обновлён ✓", "ok");
+  } catch (err) {
+    say(msg, err && err.message === "bad image" ? "Не удалось прочитать изображение. Попробуй другой файл." : friendlyError(err));
+  }
+});
+$("removeAvatarBtn").addEventListener("click", async () => {
+  const msg = $("avatarMsg");
+  if (!sb || !session || !profile || !profile.avatar_url) return;
+  try {
+    await sb.storage.from("avatars").remove([session.user.id + "/avatar.jpg"]);
+    const upd = await sb.from("profiles").update({ avatar_url: null }).eq("id", session.user.id);
+    if (upd.error) throw upd.error;
+    profile.avatar_url = null;
+    renderProfile();
+    say(msg, "Аватар убран.", "ok");
+  } catch (err) { say(msg, friendlyError(err)); }
+});
+
+/* ---------- Общий чат (Supabase Realtime) ---------- */
+const CHAT_LIMIT = 100;
+let chatMessages = [];          // последние сообщения
+let chatChannel = null;         // Realtime-канал
+let chatStarting = false;       // защита от двойного запуска
+const authorCache = new Map();  // user_id -> { username, display_name }
+
+function authorName(userId){
+  const a = authorCache.get(userId);
+  return a ? (a.display_name || a.username) : "Игрок";
+}
+async function fetchAuthors(ids){
+  const missing = [...new Set(ids)].filter(id => id && !authorCache.has(id));
+  if (!missing.length || !sb) return;
+  const { data } = await sb.from("profiles").select("id,username,display_name").in("id", missing);
+  (data || []).forEach(p => authorCache.set(p.id, p));
+}
+
+function renderChatArea(forceScroll){
+  const loggedIn = !!session;
+  $("chatOut").classList.toggle("hidden", loggedIn);
+  $("chatIn").classList.toggle("hidden", !loggedIn);
+  if (!loggedIn) return;
+  if (profile) authorCache.set(profile.id, profile); // свежие данные о себе
+  const area = $("chatMessages");
+  const nearBottom = area.scrollHeight - area.scrollTop - area.clientHeight < 80;
+  area.replaceChildren();
+  if (chatMessages.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "chat-empty";
+    empty.textContent = "Пока сообщений нет. Начни разговор!";
+    area.appendChild(empty);
+    return;
+  }
+  chatMessages.forEach(m => {
+    const mine = m.user_id === session.user.id;
+    const item = document.createElement("article");
+    item.className = "chat-message" + (mine ? " mine" : "");
+    const head = document.createElement("div");
+    head.className = "row";
+    const author = document.createElement("strong");
+    author.textContent = authorName(m.user_id);
+    item.dataset.i = author.textContent.charAt(0).toUpperCase();
+    head.appendChild(author);
+    if (mine) {
+      const del = document.createElement("button");
+      del.type = "button"; del.className = "del"; del.textContent = "Удалить";
+      del.addEventListener("click", () => deleteMessage(m.id));
+      head.appendChild(del);
+    } else {
+      head.appendChild(reportLink(() => openReport({ source: "chat", source_id: m.id, target_user: m.user_id, quote: m.content })));
+    }
+    const body = document.createElement("p");
+    body.textContent = m.content;
+    const time = document.createElement("time");
+    time.textContent = new Date(m.created_at).toLocaleString("ru-RU", { dateStyle: "short", timeStyle: "short" });
+    item.append(head, body, time);
+    area.appendChild(item);
+  });
+  if (forceScroll || nearBottom) area.scrollTop = area.scrollHeight;
+}
+
+async function startChat(){
+  if (!sb || !session || chatChannel || chatStarting) return;
+  chatStarting = true;
+  try {
+    say($("chatStatus"), "Загружаю чат…", "ok");
+    const { data, error } = await sb.from("messages")
+      .select("id,user_id,content,created_at")
+      .order("created_at", { ascending: false }).limit(CHAT_LIMIT);
+    if (error) { say($("chatStatus"), "Не удалось загрузить чат. Обнови страницу."); return; }
+    chatMessages = (data || []).reverse();
+    await fetchAuthors(chatMessages.map(m => m.user_id));
+    if (!session) return; // пока грузили, пользователь вышел
+    say($("chatStatus"), "");
+    renderChatArea(true);
+    chatChannel = sb.channel("public-chat")
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, async payload => {
+        const m = payload.new;
+        if (!m || chatMessages.some(x => x.id === m.id)) return;
+        await fetchAuthors([m.user_id]);
+        if (chatMessages.some(x => x.id === m.id)) return;
+        chatMessages.push(m);
+        chatMessages = chatMessages.slice(-CHAT_LIMIT);
+        renderChatArea(false);
+      })
+      .on("postgres_changes", { event: "DELETE", schema: "public", table: "messages" }, payload => {
+        const id = payload.old && payload.old.id;
+        if (id == null) return;
+        chatMessages = chatMessages.filter(x => x.id !== id);
+        renderChatArea(false);
+      })
+      .subscribe(status => {
+        if (status === "SUBSCRIBED") say($("chatStatus"), "");
+        else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") say($("chatStatus"), "Связь с чатом потеряна. Обнови страницу.");
+      });
+  } finally { chatStarting = false; }
+}
+function stopChat(){
+  if (chatChannel && sb) sb.removeChannel(chatChannel);
+  chatChannel = null; chatMessages = []; authorCache.clear();
+}
+
+async function sendMessage(){
+  const input = $("chatInput"), msg = $("chatMsg"), btn = $("chatSendBtn");
+  if (btn.disabled) return;
+  const text = input.value.trim();
+  if (!sb || !session) return say(msg, "Войди в аккаунт, чтобы писать в чат.");
+  const mutedNow = activeMute();
+  if (mutedNow) return say(msg, muteText(mutedNow));
+  if (!text) return say(msg, "Напиши сообщение перед отправкой.");
+  if (text.length > 500) return say(msg, "Сообщение — не длиннее 500 символов.");
+  btn.disabled = true; say(msg, "");
+  try {
+    // Автора подставляет база данных (user_id = auth.uid()), с сайта его подделать нельзя
+    const { data, error } = await sb.from("messages").insert({ content: text })
+      .select("id,user_id,content,created_at").single();
+    if (error) throw error;
+    input.value = "";
+    if (!chatMessages.some(x => x.id === data.id)) {
+      chatMessages.push(data);
+      chatMessages = chatMessages.slice(-CHAT_LIMIT);
+    }
+    renderChatArea(true);
+  } catch (err) { say(msg, friendlyError(err)); }
+  finally { btn.disabled = false; }
+}
+async function deleteMessage(id){
+  if (!sb || !session) return;
+  const { error } = await sb.from("messages").delete().eq("id", id);
+  if (error) { say($("chatMsg"), friendlyError(error)); return; }
+  chatMessages = chatMessages.filter(x => x.id !== id);
+  renderChatArea(false);
+}
+$("chatForm").addEventListener("submit", e => { e.preventDefault(); sendMessage(); });
+$("chatInput").addEventListener("keydown", e => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); sendMessage(); }
+});
+
+/* ---------- Друзья ---------- */
+let friendRows = [];            // все мои записи дружбы (заявки и друзья)
+let blockedRows = [];           // кого я заблокировал
+let lastSearch = [];            // результаты последнего поиска
+const unreadFrom = new Set();   // от кого есть новые личные сообщения
+
+function myId(){ return session.user.id; }
+function otherId(f){ return f.requester === myId() ? f.addressee : f.requester; }
+function handleOf(id){ const a = authorCache.get(id); return a ? "@" + a.username : ""; }
+function updateUnread(){ $("friendsNav").textContent = unreadFrom.size ? "Друзья ●" : "Друзья"; }
+
+function mkBtn(text, cls, onClick){
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "btn small " + (cls || ""); b.textContent = text;
+  b.addEventListener("click", onClick);
+  return b;
+}
+function personRow(id, buttons, note){
+  const row = document.createElement("div");
+  row.className = "person";
+  const who = document.createElement("div");
+  who.className = "who";
+  const name = document.createElement("strong");
+  name.textContent = authorName(id) + (unreadFrom.has(id) ? " ●" : "");
+  const sub = document.createElement("span");
+  sub.textContent = [handleOf(id), note].filter(Boolean).join(" · ");
+  who.append(name, sub);
+  const btns = document.createElement("div");
+  btns.className = "btns";
+  buttons.forEach(b => btns.appendChild(b));
+  row.append(who, btns);
+  return row;
+}
+function fillList(el, rows, emptyText){
+  el.replaceChildren();
+  if (!rows.length) {
+    const p = document.createElement("p");
+    p.className = "hint"; p.textContent = emptyText;
+    el.appendChild(p);
+    return;
+  }
+  rows.forEach(r => el.appendChild(r));
+}
+
+async function loadFriends(){
+  if (!sb || !session) { renderFriends(); return; }
+  const [f, b] = await Promise.all([
+    sb.from("friendships").select("id,requester,addressee,status,created_at").order("created_at", { ascending: false }),
+    sb.from("blocks").select("blocked,created_at").order("created_at", { ascending: false })
+  ]);
+  if (f.error || b.error) { say($("friendsMsg"), friendlyError(f.error || b.error)); return; }
+  friendRows = f.data || [];
+  blockedRows = b.data || [];
+  await fetchAuthors([...friendRows.map(otherId), ...blockedRows.map(x => x.blocked)]);
+  renderFriends();
+  renderSearch();
+}
+function renderFriends(){
+  const loggedIn = !!session;
+  $("friendsOut").classList.toggle("hidden", loggedIn);
+  $("friendsIn").classList.toggle("hidden", !loggedIn);
+  if (!loggedIn) return;
+  const me = myId();
+  fillList($("incomingList"),
+    friendRows.filter(f => f.status === "pending" && f.addressee === me).map(f =>
+      personRow(f.requester, [mkBtn("Принять", "primary", () => acceptFriend(f.id)), mkBtn("Отклонить", "danger", () => removeFriendship(f.id))])),
+    "Входящих заявок нет.");
+  fillList($("friendsList"),
+    friendRows.filter(f => f.status === "accepted").map(f => {
+      const id = otherId(f);
+      return personRow(id, [mkBtn("Написать", "primary", () => openDm(id)), mkBtn("Удалить", "", () => unfriend(f.id, id)), mkBtn("Пожаловаться", "", () => openReport({ source: "user", target_user: id })), mkBtn("Заблокировать", "danger", () => blockUser(id))]);
+    }),
+    "Пока нет друзей. Найди людей по username.");
+  fillList($("outgoingList"),
+    friendRows.filter(f => f.status === "pending" && f.requester === me).map(f =>
+      personRow(f.addressee, [mkBtn("Отменить", "", () => removeFriendship(f.id))], "ждёт ответа")),
+    "Отправленных заявок нет.");
+  fillList($("blockedList"),
+    blockedRows.map(b => personRow(b.blocked, [mkBtn("Разблокировать", "", () => unblockUser(b.blocked))])),
+    "Ты никого не блокировал.");
+  updateUnread();
+}
+
+/* Поиск людей по username */
+async function searchUsers(){
+  const q = $("searchInput").value.trim(), msg = $("friendsMsg");
+  say(msg, "");
+  lastSearch = []; renderSearch();
+  if (!sb || !session) return;
+  if (!/^[A-Za-z0-9_]{1,24}$/.test(q)) return say(msg, "Введи username: латиница, цифры и _.");
+  const pattern = q.replace(/_/g, "\\_") + "%"; // _ в LIKE — это «любой символ», поэтому экранируем
+  const { data, error } = await sb.from("profiles").select("id,username,display_name")
+    .ilike("username", pattern).neq("id", myId()).limit(10);
+  if (error) return say(msg, friendlyError(error));
+  lastSearch = data || [];
+  if (!lastSearch.length) say(msg, "Никого не нашли.");
+  renderSearch();
+}
+function renderSearch(){
+  const list = $("searchResults");
+  list.replaceChildren();
+  if (!session) return;
+  const me = myId();
+  lastSearch.forEach(p => {
+    authorCache.set(p.id, p);
+    const f = friendRows.find(x => otherId(x) === p.id);
+    const blocked = blockedRows.some(b => b.blocked === p.id);
+    let btns = [], note = "";
+    if (blocked) note = "заблокирован";
+    else if (f && f.status === "accepted") note = "уже друг";
+    else if (f && f.requester === me) note = "заявка отправлена";
+    else if (f) note = "ждёт твоего ответа";
+    else btns = [mkBtn("Добавить в друзья", "primary", () => sendRequest(p.id))];
+    list.appendChild(personRow(p.id, btns, note));
+  });
+}
+$("searchForm").addEventListener("submit", e => { e.preventDefault(); searchUsers(); });
+
+/* Действия с друзьями: ошибки показываем понятным текстом, после действия обновляем списки */
+async function friendAction(fn, okText){
+  const msg = $("friendsMsg");
+  say(msg, "");
+  try {
+    const r = await fn();
+    if (r && r.error) throw r.error;
+    if (okText) say(msg, okText, "ok");
+    await loadFriends();
+  } catch (err) { say(msg, friendlyError(err)); }
+}
+const sendRequest = userId => friendAction(() => sb.from("friendships").insert({ addressee: userId }), "Заявка отправлена.");
+const acceptFriend = id => friendAction(() => sb.from("friendships").update({ status: "accepted" }).eq("id", id), "Теперь вы друзья.");
+const removeFriendship = id => friendAction(() => sb.from("friendships").delete().eq("id", id));
+function unfriend(fid, userId){
+  if (!confirm("Удалить " + authorName(userId) + " из друзей?")) return;
+  return friendAction(() => sb.from("friendships").delete().eq("id", fid), "Удалён из друзей.");
+}
+function blockUser(userId){
+  if (!confirm("Заблокировать " + authorName(userId) + "? Дружба закончится, и вы не сможете писать друг другу.")) return;
+  return friendAction(() => sb.from("blocks").insert({ blocked: userId }), "Пользователь заблокирован.");
+}
+const unblockUser = userId => friendAction(() => sb.from("blocks").delete().eq("blocked", userId), "Пользователь разблокирован.");
+
+/* ---------- Личные сообщения ---------- */
+const DM_LIMIT = 100;
+let dmPeer = null;       // с кем открыт чат
+let dmMessages = [];
+let dmChannel = null;
+
+function openDm(peerId){
+  dmPeer = peerId;
+  unreadFrom.delete(peerId);
+  updateUnread();
+  go("dm");
+}
+function renderDmArea(forceScroll){
+  const area = $("dmMessages");
+  const nearBottom = area.scrollHeight - area.scrollTop - area.clientHeight < 80;
+  area.replaceChildren();
+  if (!dmMessages.length) {
+    const p = document.createElement("p");
+    p.className = "chat-empty"; p.textContent = "Сообщений пока нет. Напиши первым!";
+    area.appendChild(p);
+    return;
+  }
+  dmMessages.forEach(m => {
+    const mine = m.sender === myId();
+    const item = document.createElement("article");
+    item.className = "chat-message" + (mine ? " mine" : "");
+    const author = document.createElement("strong");
+    author.textContent = mine ? "Ты" : authorName(m.sender);
+    item.dataset.i = author.textContent.charAt(0).toUpperCase();
+    const body = document.createElement("p");
+    body.textContent = m.content;
+    const time = document.createElement("time");
+    time.textContent = new Date(m.created_at).toLocaleString("ru-RU", { dateStyle: "short", timeStyle: "short" });
+    if (mine) item.append(author, body, time);
+    else {
+      const head = document.createElement("div");
+      head.className = "row";
+      head.append(author, reportLink(() => openReport({ source: "dm", source_id: m.id, target_user: m.sender, quote: m.content })));
+      item.append(head, body, time);
+    }
+    area.appendChild(item);
+  });
+  if (forceScroll || nearBottom) area.scrollTop = area.scrollHeight;
+}
+async function renderDm(){
+  const peer = dmPeer;
+  if (!sb || !session || !peer || !/^[0-9a-f-]{36}$/i.test(peer)) return;
+  await fetchAuthors([peer]);
+  $("dmTitle").textContent = "Чат с " + authorName(peer);
+  dmMessages = [];
+  renderDmArea(true);
+  say($("dmStatus"), "Загружаю…", "ok");
+  const me = myId();
+  const { data, error } = await sb.from("direct_messages")
+    .select("id,sender,recipient,content,created_at")
+    .or("and(sender.eq." + me + ",recipient.eq." + peer + "),and(sender.eq." + peer + ",recipient.eq." + me + ")")
+    .order("created_at", { ascending: false }).limit(DM_LIMIT);
+  if (peer !== dmPeer) return; // пока грузили, открыли другой чат
+  if (error) { say($("dmStatus"), "Не удалось загрузить сообщения."); return; }
+  say($("dmStatus"), "");
+  dmMessages = (data || []).reverse();
+  renderDmArea(true);
+}
+function startDmChannel(){
+  if (!sb || !session || dmChannel) return;
+  dmChannel = sb.channel("direct-messages")
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "direct_messages" }, async payload => {
+      const m = payload.new;
+      if (!m || !session) return;
+      const me = myId();
+      const peer = m.sender === me ? m.recipient : m.sender;
+      if (peer === dmPeer && $("dm").classList.contains("active")) {
+        if (dmMessages.some(x => x.id === m.id)) return;
+        dmMessages.push(m);
+        dmMessages = dmMessages.slice(-DM_LIMIT);
+        renderDmArea(false);
+      } else if (m.sender !== me) {
+        await fetchAuthors([m.sender]);
+        unreadFrom.add(m.sender);
+        updateUnread();
+        if ($("friends").classList.contains("active")) renderFriends();
+      }
+    })
+    .subscribe();
+}
+function stopDm(){
+  if (dmChannel && sb) sb.removeChannel(dmChannel);
+  dmChannel = null; dmPeer = null; dmMessages = [];
+  friendRows = []; blockedRows = []; lastSearch = [];
+  unreadFrom.clear();
+  updateUnread();
+}
+async function sendDm(){
+  const input = $("dmInput"), msg = $("dmMsg"), btn = $("dmSendBtn");
+  if (btn.disabled) return;
+  const text = input.value.trim();
+  if (!sb || !session || !dmPeer) return say(msg, "Выбери друга на странице «Друзья».");
+  const mutedNow = activeMute();
+  if (mutedNow) return say(msg, muteText(mutedNow));
+  if (!text) return say(msg, "Напиши сообщение перед отправкой.");
+  if (text.length > 500) return say(msg, "Сообщение — не длиннее 500 символов.");
+  btn.disabled = true; say(msg, "");
+  try {
+    // Отправителя подставляет база, а писать можно только друзьям, которых ты не блокировал
+    const { data, error } = await sb.from("direct_messages").insert({ recipient: dmPeer, content: text })
+      .select("id,sender,recipient,content,created_at").single();
+    if (error) throw error;
+    input.value = "";
+    if (!dmMessages.some(x => x.id === data.id)) {
+      dmMessages.push(data);
+      dmMessages = dmMessages.slice(-DM_LIMIT);
+    }
+    renderDmArea(true);
+  } catch (err) { say(msg, friendlyError(err)); }
+  finally { btn.disabled = false; }
+}
+$("dmForm").addEventListener("submit", e => { e.preventDefault(); sendDm(); });
+$("dmInput").addEventListener("keydown", e => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); sendDm(); }
+});
+
+/* ---------- Архив удалённых сообщений (только владелец) ---------- */
+async function loadArchive(){
+  const msg = $("archiveMsg"), list = $("archiveList");
+  if (!sb || !session || staffRole !== "owner") return;
+  say(msg, "Загружаю…", "ok");
+  const { data, error } = await sb.from("deleted_messages")
+    .select("id,user_id,content,created_at,deleted_at,deleted_by")
+    .order("deleted_at", { ascending: false }).limit(200);
+  if (error) { say(msg, friendlyError(error)); return; }
+  const rows = data || [];
+  await fetchAuthors(rows.flatMap(m => [m.user_id, m.deleted_by]));
+  say(msg, "");
+  list.replaceChildren();
+  if (rows.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "chat-empty";
+    empty.textContent = "Архив пуст.";
+    list.appendChild(empty);
+    return;
+  }
+  const fmt = d => new Date(d).toLocaleString("ru-RU", { dateStyle: "short", timeStyle: "short" });
+  rows.forEach(m => {
+    const item = document.createElement("article");
+    item.className = "chat-message";
+    const author = document.createElement("strong");
+    author.textContent = authorName(m.user_id);
+    item.dataset.i = author.textContent.charAt(0).toUpperCase();
+    const body = document.createElement("p");
+    body.textContent = m.content;
+    const time = document.createElement("time");
+    let info = "Написано: " + fmt(m.created_at) + " · Удалено: " + fmt(m.deleted_at);
+    if (m.deleted_by && m.deleted_by !== m.user_id) info += " · удалил: " + authorName(m.deleted_by);
+    time.textContent = info;
+    item.append(author, body, time);
+    list.appendChild(item);
+  });
+}
+$("archiveRefresh").addEventListener("click", loadArchive);
+
+/* ---------- Жалобы ---------- */
+const REASON_LABELS = { spam: "Спам", abuse: "Оскорбления или травля", inappropriate: "Неприемлемое содержимое", scam: "Обман или мошенничество", other: "Другое" };
+const SOURCE_LABELS = { chat: "сообщение в общем чате", dm: "личное сообщение", server: "сообщение на сервере", user: "пользователь" };
+const STATUS_LABELS = { open: "новая", in_progress: "в работе", resolved: "решена", dismissed: "отклонена" };
+let reportCtx = null;
+let reportOpener = null;
+
+function reportLink(onClick){
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "rep"; b.textContent = "Пожаловаться";
+  b.addEventListener("click", onClick);
+  return b;
+}
+function openReport(ctx){
+  if (!sb || !session) return;
+  reportCtx = ctx;
+  reportOpener = document.activeElement;
+  $("reportTitle").textContent = "Пожаловаться: " + authorName(ctx.target_user);
+  const q = $("reportQuote");
+  q.classList.toggle("hidden", !ctx.quote);
+  q.textContent = ctx.quote ? "«" + ctx.quote + "»" : "";
+  $("reportReason").value = "spam";
+  $("reportDetails").value = "";
+  say($("reportMsg"), "");
+  $("reportSubmit").classList.remove("hidden");
+  $("reportSubmit").disabled = false;
+  $("reportModal").classList.remove("hidden");
+  $("reportReason").focus();
+}
+function closeReport(){
+  $("reportModal").classList.add("hidden");
+  reportCtx = null;
+  if (reportOpener && reportOpener.focus && document.contains(reportOpener)) reportOpener.focus();
+  reportOpener = null;
+}
+$("reportCancel").addEventListener("click", closeReport);
+$("reportModal").addEventListener("click", e => { if (e.target === $("reportModal")) closeReport(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && reportCtx) closeReport(); });
+$("reportForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = $("reportMsg");
+  run(e.target, msg, async () => {
+    const ctx = reportCtx;
+    if (!ctx || !session) return;
+    const details = $("reportDetails").value.trim();
+    if (details.length > 300) return say(msg, "Описание — не длиннее 300 символов.");
+    const row = { source: ctx.source, reason: $("reportReason").value, details: details || null };
+    if (ctx.source === "user") row.target_user = ctx.target_user; else row.source_id = ctx.source_id;
+    const { error } = await sb.from("reports").insert(row);
+    if (error) throw error;
+    say(msg, "Жалоба отправлена. Спасибо!", "ok");
+    $("reportSubmit").classList.add("hidden");
+  });
+});
+
+/* Страница жалоб для персонала */
+async function loadReports(){
+  const msg = $("reportsMsg"), list = $("reportsList");
+  if (!sb || !session || !REPORT_ROLES.includes(staffRole)) return;
+  say(msg, "Загружаю…", "ok");
+  loadSanctionsList();
+  let q = sb.from("reports")
+    .select("id,reporter,target_user,target_username,source,content_snapshot,reason,details,status,created_at,handled_by,handled_at,context")
+    .order("created_at", { ascending: false }).limit(100);
+  const f = $("reportFilter").value;
+  if (f === "open" || f === "in_progress") q = q.eq("status", f);
+  else if (f === "closed") q = q.in("status", ["resolved", "dismissed"]);
+  const { data, error } = await q;
+  if (error) { say(msg, friendlyError(error)); return; }
+  const rows = data || [];
+  await fetchAuthors(rows.flatMap(r => [r.reporter, r.handled_by]));
+  say(msg, "");
+  list.replaceChildren();
+  if (!rows.length) {
+    const p = document.createElement("p");
+    p.className = "chat-empty"; p.textContent = "Жалоб нет.";
+    list.appendChild(p);
+    return;
+  }
+  const fmt = d => new Date(d).toLocaleString("ru-RU", { dateStyle: "short", timeStyle: "short" });
+  rows.forEach(r => {
+    const item = document.createElement("article");
+    item.className = "report";
+    const head = document.createElement("strong");
+    head.textContent = "Жалоба №" + r.id + " · " + (REASON_LABELS[r.reason] || r.reason);
+    const badge = document.createElement("span");
+    badge.className = "badge"; badge.textContent = STATUS_LABELS[r.status] || r.status;
+    head.appendChild(badge);
+    const who = document.createElement("div");
+    who.className = "meta";
+    who.textContent = "На: @" + (r.target_username || "?") + (r.target_user ? "" : " (аккаунт удалён)") +
+      " · Тип: " + (SOURCE_LABELS[r.source] || r.source) + (r.context ? " (" + r.context + ")" : "") +
+      " · От: " + (r.reporter ? authorName(r.reporter) : "удалённый аккаунт") +
+      " · " + fmt(r.created_at);
+    item.append(head, who);
+    if (r.content_snapshot) {
+      const quote = document.createElement("p");
+      quote.className = "quote"; quote.textContent = r.content_snapshot;
+      item.appendChild(quote);
+    }
+    if (r.details) {
+      const d = document.createElement("p");
+      d.style.margin = "0"; d.textContent = "Комментарий: " + r.details;
+      item.appendChild(d);
+    }
+    if (r.handled_at) {
+      const h = document.createElement("div");
+      h.className = "meta";
+      h.textContent = "Обработал: " + (r.handled_by ? authorName(r.handled_by) : "удалённый аккаунт") + " · " + fmt(r.handled_at);
+      item.appendChild(h);
+    }
+    const btns = document.createElement("div");
+    btns.className = "btns";
+    if (r.status === "open") btns.appendChild(mkBtn("В работу", "", () => setReportStatus(r.id, "in_progress")));
+    if (r.status === "open" || r.status === "in_progress") {
+      btns.appendChild(mkBtn("Решено", "primary", () => setReportStatus(r.id, "resolved")));
+      btns.appendChild(mkBtn("Отклонить", "danger", () => setReportStatus(r.id, "dismissed")));
+    } else btns.appendChild(mkBtn("Открыть снова", "", () => setReportStatus(r.id, "open")));
+    if (r.target_user) btns.appendChild(mkBtn("Наказать…", "danger", () => openSanction({ target_user: r.target_user, report_id: r.id, reason: REASON_LABELS[r.reason] || "" })));
+    item.appendChild(btns);
+    list.appendChild(item);
+  });
+}
+async function setReportStatus(id, status){
+  const msg = $("reportsMsg");
+  say(msg, "");
+  const { data, error } = await sb.from("reports").update({ status }).eq("id", id).select("id");
+  if (error) { say(msg, friendlyError(error)); return; }
+  if (!data || !data.length) { say(msg, "Не удалось изменить статус: нет прав."); return; }
+  loadReports();
+}
+$("reportFilter").addEventListener("change", loadReports);
+$("reportsRefresh").addEventListener("click", loadReports);
+
+/* ---------- Санкции ---------- */
+const SANCTION_LABELS = { warning: "Предупреждение", mute: "Мут", ban: "Бан" };
+const DURATIONS = [["1 час", 1], ["1 день", 24], ["7 дней", 168], ["30 дней", 720], ["Навсегда", 0]];
+const fmtDT = d => new Date(d).toLocaleString("ru-RU", { dateStyle: "short", timeStyle: "short" });
+const isActive = s => !s.revoked_at && (!s.expires_at || new Date(s.expires_at) > new Date());
+let mySanctions = [];
+let sanctionCtx = null;
+let sanctionOpener = null;
+
+/* Что видит сам игрок: действующий мут и ещё не прочитанные предупреждения */
+function activeMute(){
+  const list = mySanctions.filter(s => s.kind === "mute" && isActive(s));
+  list.sort((a, b) => new Date(b.expires_at) - new Date(a.expires_at));
+  return list[0] || null;
+}
+function muteText(s){ return "Модерация заглушила тебя до " + fmtDT(s.expires_at) + ". Причина: " + s.reason; }
+async function loadMySanctions(){
+  if (!sb || !session) return;
+  const { data, error } = await sb.from("sanctions")
+    .select("id,kind,reason,expires_at,created_at,seen_at,revoked_at")
+    .eq("user_id", session.user.id).order("created_at", { ascending: false }).limit(50);
+  if (error || !session) return;
+  mySanctions = data || [];
+  renderSanctionBar();
+}
+function renderSanctionBar(){
+  const bar = $("sanctionBar");
+  bar.replaceChildren();
+  const items = [];
+  const mute = activeMute();
+  if (mute) {
+    const el = document.createElement("div");
+    el.className = "sanction-item mute";
+    const t = document.createElement("span");
+    t.textContent = "🔇 " + muteText(mute);
+    el.append(t, mkBtn("Обжаловать", "", () => go("appeal")));
+    items.push(el);
+  }
+  mySanctions.filter(s => s.kind === "warning" && !s.revoked_at && !s.seen_at).forEach(s => {
+    const el = document.createElement("div");
+    el.className = "sanction-item";
+    const t = document.createElement("span");
+    t.textContent = "⚠️ Предупреждение от модерации: " + s.reason;
+    el.append(t, mkBtn("Понятно", "", () => ackWarning(s.id)));
+    items.push(el);
+  });
+  items.forEach(i => bar.appendChild(i));
+  bar.classList.toggle("hidden", items.length === 0);
+}
+async function ackWarning(id){
+  if (!sb || !session) return;
+  const { data, error } = await sb.from("sanctions").update({ seen_at: new Date().toISOString() }).eq("id", id).select("id");
+  if (error || !data || !data.length) return;
+  const s = mySanctions.find(x => x.id === id);
+  if (s) s.seen_at = new Date().toISOString();
+  renderSanctionBar();
+}
+
+/* Окно «Наказать» (персонал) */
+function syncSanctionDuration(){
+  const kind = $("sanctionKind").value, sel = $("sanctionDuration"), mod = staffRole === "moderator";
+  let opts;
+  if (kind === "warning") opts = [];
+  else if (kind === "mute") opts = DURATIONS.filter(d => d[1] > 0 && (!mod || d[1] <= 168));
+  else opts = DURATIONS.filter(d => d[1] === 0 || d[1] >= 24);
+  sel.replaceChildren(...opts.map(([t, h]) => {
+    const o = document.createElement("option");
+    o.value = String(h); o.textContent = t;
+    return o;
+  }));
+  sel.disabled = kind === "warning";
+  $("sanctionDurationLabel").classList.toggle("hidden", kind === "warning");
+}
+function openSanction(ctx){
+  if (!sb || !session || !REPORT_ROLES.includes(staffRole)) return;
+  sanctionCtx = ctx;
+  sanctionOpener = document.activeElement;
+  $("sanctionTitle").textContent = "Наказать: " + authorName(ctx.target_user);
+  const kinds = staffRole === "moderator" ? ["warning", "mute"] : ["warning", "mute", "ban"];
+  $("sanctionKind").replaceChildren(...kinds.map(k => {
+    const o = document.createElement("option");
+    o.value = k; o.textContent = SANCTION_LABELS[k];
+    return o;
+  }));
+  $("sanctionKind").value = "warning";
+  syncSanctionDuration();
+  $("sanctionReason").value = ctx.reason ? ("Жалоба: " + ctx.reason).slice(0, 200) : "";
+  $("sanctionResolve").checked = !!ctx.report_id;
+  $("sanctionResolveLabel").classList.toggle("hidden", !ctx.report_id);
+  say($("sanctionMsg"), "");
+  $("sanctionModal").classList.remove("hidden");
+  $("sanctionKind").focus();
+}
+function closeSanction(){
+  $("sanctionModal").classList.add("hidden");
+  sanctionCtx = null;
+  if (sanctionOpener && sanctionOpener.focus && document.contains(sanctionOpener)) sanctionOpener.focus();
+  sanctionOpener = null;
+}
+$("sanctionKind").addEventListener("change", syncSanctionDuration);
+$("sanctionCancel").addEventListener("click", closeSanction);
+$("sanctionModal").addEventListener("click", e => { if (e.target === $("sanctionModal")) closeSanction(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && sanctionCtx) closeSanction(); });
+$("sanctionForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = $("sanctionMsg");
+  run(e.target, msg, async () => {
+    const ctx = sanctionCtx;
+    if (!ctx || !session) return;
+    const kind = $("sanctionKind").value;
+    const reason = $("sanctionReason").value.trim();
+    if (reason.length < 3 || reason.length > 200) return say(msg, "Причина — от 3 до 200 символов.");
+    const row = { user_id: ctx.target_user, kind, reason };
+    if (ctx.report_id) row.report_id = ctx.report_id;
+    if (kind !== "warning") {
+      const h = Number($("sanctionDuration").value);
+      if (h > 0) row.expires_at = new Date(Date.now() + h * 3600 * 1000).toISOString();
+    }
+    const { error } = await sb.from("sanctions").insert(row);
+    if (error) throw error;
+    if (ctx.report_id && $("sanctionResolve").checked) {
+      await sb.from("reports").update({ status: "resolved" }).eq("id", ctx.report_id);
+    }
+    closeSanction();
+    loadReports();
+  });
+});
+
+/* Список действующих санкций (персонал) */
+async function loadSanctionsList(){
+  const list = $("sanctionsList"), msg = $("sanctionsMsg");
+  if (!sb || !session || !REPORT_ROLES.includes(staffRole)) return;
+  const { data, error } = await sb.from("sanctions")
+    .select("id,user_id,kind,reason,expires_at,created_at,issued_by,revoked_at")
+    .is("revoked_at", null).order("created_at", { ascending: false }).limit(100);
+  if (error) { say(msg, friendlyError(error)); return; }
+  const rows = (data || []).filter(isActive);
+  await fetchAuthors(rows.flatMap(s => [s.user_id, s.issued_by]));
+  say(msg, "");
+  list.replaceChildren();
+  if (!rows.length) {
+    const p = document.createElement("p");
+    p.className = "hint"; p.textContent = "Действующих санкций нет.";
+    list.appendChild(p);
+    return;
+  }
+  rows.forEach(s => {
+    const note = SANCTION_LABELS[s.kind] + (s.kind === "warning" ? "" : (s.expires_at ? " до " + fmtDT(s.expires_at) : " навсегда")) +
+      " · " + s.reason + " · выдал: " + (s.issued_by ? authorName(s.issued_by) : "удалённый аккаунт");
+    const btns = (s.kind === "ban" && staffRole === "moderator") ? [] : [mkBtn("Снять", "", () => revokeSanction(s.id))];
+    list.appendChild(personRow(s.user_id, btns, note));
+  });
+}
+async function revokeSanction(id){
+  const msg = $("sanctionsMsg");
+  say(msg, "");
+  const { data, error } = await sb.from("sanctions").update({ revoked_at: new Date().toISOString() }).eq("id", id).select("id");
+  if (error) { say(msg, friendlyError(error)); return; }
+  if (!data || !data.length) { say(msg, "Не удалось снять: нет прав."); return; }
+  loadSanctionsList();
+}
+
+/* ---------- Серверы и каналы ---------- */
+const SRV_LIMIT = 100;
+const ROLE_LABELS = { owner: "владелец", admin: "админ", member: "участник" };
+let myServers = [];       // мои серверы вместе с моей ролью
+let curServer = null;     // открытый сервер
+let curChannel = null;    // открытый канал
+let serverChannels = [];
+let serverMembers = [];
+let srvMessages = [];
+let srvRt = null;         // Realtime-канал сообщений серверов
+let srvSeen = {};         // когда я последний раз заходил на сервер (хранится только в этом браузере)
+const srvUnread = new Set();
+
+function seenKey(){ return "ps_srv_seen_" + myId(); }
+function loadSeen(){
+  try { srvSeen = JSON.parse(localStorage.getItem(seenKey()) || "{}") || {}; } catch (e) { srvSeen = {}; }
+}
+function saveSeen(){ try { localStorage.setItem(seenKey(), JSON.stringify(srvSeen)); } catch (e) { /* хранилище недоступно: просто не запоминаем */ } }
+function markServerRead(id){
+  srvSeen[id] = new Date().toISOString();
+  saveSeen();
+  srvUnread.delete(id);
+  renderRail();
+}
+function renderRail(){
+  const rail = $("rail");
+  if (!rail) return;
+  rail.classList.toggle("hidden", !session);
+  rail.replaceChildren();
+  if (!session) return;
+  const onServer = currentPage() === "server";
+  myServers.forEach(s => {
+    const active = onServer && curServer && curServer.id === s.id;
+    const b = mkBtn(s.name.charAt(0).toUpperCase(), "", () => openServer(s.id));
+    b.className = "rail-btn" + (active ? " active" : "") + (srvUnread.has(s.id) ? " unread" : "");
+    b.title = s.name + (srvUnread.has(s.id) ? " — есть новые сообщения" : "");
+    rail.appendChild(b);
+  });
+  const add = mkBtn("+", "", () => go("servers"));
+  add.className = "rail-btn add";
+  add.title = "Создать сервер или вступить";
+  rail.appendChild(add);
+}
+async function loadServerUnread(){
+  if (!sb || !session) return;
+  loadSeen();
+  let changed = false;
+  myServers.forEach(s => { if (!srvSeen[s.id]) { srvSeen[s.id] = new Date().toISOString(); changed = true; } });
+  if (changed) saveSeen();
+  const { data, error } = await sb.from("server_messages")
+    .select("server_id,user_id,created_at").order("created_at", { ascending: false }).limit(300);
+  if (error || !session) return;
+  srvUnread.clear();
+  const me = myId();
+  (data || []).forEach(m => {
+    if (m.user_id !== me && srvSeen[m.server_id] && m.created_at > srvSeen[m.server_id]) srvUnread.add(m.server_id);
+  });
+  if (curServer && currentPage() === "server") srvUnread.delete(curServer.id);
+  renderRail();
+}
+function noteServerMessage(m){
+  if (!m || m.user_id === myId()) return;
+  const viewing = curServer && curServer.id === m.server_id && $("server").classList.contains("active");
+  if (viewing) { markServerRead(m.server_id); return; }
+  srvUnread.add(m.server_id);
+  renderRail();
+}
+
+function isSrvAdmin(){ return !!curServer && (curServer.role === "owner" || curServer.role === "admin"); }
+function randomCode(){
+  const cs = "abcdefghijklmnopqrstuvwxyz0123456789";
+  const a = new Uint8Array(8);
+  crypto.getRandomValues(a);
+  return Array.from(a, x => cs[x % 36]).join("");
+}
+
+async function loadServers(){
+  if (!sb || !session) return;
+  const { data, error } = await sb.from("server_members")
+    .select("role,servers(id,name,description,owner_id,invite_code)").eq("user_id", myId());
+  if (error) { say($("serversMsg"), friendlyError(error)); return; }
+  myServers = (data || []).filter(r => r.servers).map(r => Object.assign({}, r.servers, { role: r.role }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  if (curServer) { const f = myServers.find(s => s.id === curServer.id); if (f) curServer = f; }
+  renderServers();
+  renderRail();
+}
+function renderServers(){
+  const list = $("serversList");
+  list.replaceChildren();
+  if (!myServers.length) {
+    const p = document.createElement("p");
+    p.className = "hint"; p.textContent = "Ты пока не состоишь ни в одном сервере. Создай свой или вступи по коду.";
+    list.appendChild(p);
+    return;
+  }
+  myServers.forEach(s => {
+    const row = document.createElement("div");
+    row.className = "person";
+    const who = document.createElement("div");
+    who.className = "who";
+    const name = document.createElement("strong");
+    name.textContent = s.name;
+    const sub = document.createElement("span");
+    sub.textContent = ROLE_LABELS[s.role] + (s.description ? " · " + s.description : "");
+    who.append(name, sub);
+    const btns = document.createElement("div");
+    btns.className = "btns";
+    btns.appendChild(mkBtn("Открыть", "primary", () => openServer(s.id)));
+    row.append(who, btns);
+    list.appendChild(row);
+  });
+}
+function openServer(id){
+  const s = myServers.find(x => x.id === id);
+  if (!s) return;
+  if (!curServer || curServer.id !== id) { curChannel = null; srvMessages = []; serverChannels = []; serverMembers = []; }
+  curServer = s;
+  markServerRead(s.id);
+  go("server");
+}
+
+$("createServerForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = $("createServerMsg");
+  run(e.target, msg, async () => {
+    const name = $("serverName").value.trim(), description = $("serverDesc").value.trim();
+    if (name.length < 3 || name.length > 32) return say(msg, "Название сервера — от 3 до 32 символов.");
+    if (description.length > 120) return say(msg, "Описание — не длиннее 120 символов.");
+    const { data, error } = await sb.from("servers").insert({ name, description }).select("id").single();
+    if (error) throw error;
+    $("serverName").value = ""; $("serverDesc").value = "";
+    await loadServers();
+    openServer(data.id);
+  });
+});
+$("joinForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = $("joinMsg");
+  run(e.target, msg, async () => {
+    const code = $("joinCode").value.trim();
+    if (!/^[A-Za-z0-9]{8}$/.test(code)) return say(msg, "Код приглашения — 8 символов: латиница и цифры.");
+    const { data, error } = await sb.rpc("join_server", { p_code: code });
+    if (error) throw error;
+    $("joinCode").value = "";
+    await loadServers();
+    openServer(Number(data));
+  });
+});
+
+async function loadServerData(){
+  if (!sb || !session || !curServer) return;
+  const sid = curServer.id;
+  renderServerHead();
+  const [ch, mm] = await Promise.all([
+    sb.from("channels").select("id,name,topic").eq("server_id", sid).order("name"),
+    sb.from("server_members").select("user_id,role,joined_at").eq("server_id", sid).order("joined_at")
+  ]);
+  if (!curServer || curServer.id !== sid) return;
+  if (ch.error || mm.error) { say($("srvMsg"), friendlyError(ch.error || mm.error)); return; }
+  serverChannels = ch.data || [];
+  serverMembers = mm.data || [];
+  await fetchAuthors(serverMembers.map(m => m.user_id));
+  if (!curServer || curServer.id !== sid) return;
+  const me = serverMembers.find(m => m.user_id === myId());
+  if (!me) { // выгнали или сервер удалили
+    curServer = null; curChannel = null;
+    say($("serversMsg"), "Ты больше не на этом сервере.");
+    go("servers");
+    return;
+  }
+  curServer.role = me.role;
+  const keep = curChannel && serverChannels.find(c => c.id === curChannel.id);
+  curChannel = keep || serverChannels.find(c => c.name === "general") || serverChannels[0] || null;
+  say($("srvMsg"), "");
+  renderServerHead();
+  renderChannels();
+  renderMembers();
+  await loadChannelMessages();
+}
+
+function renderServerHead(){
+  if (!curServer) return;
+  $("srvTitle").textContent = curServer.name;
+  $("srvDesc").textContent = curServer.description || "";
+  $("srvInvite").textContent = curServer.invite_code;
+  const tools = $("srvInviteTools");
+  tools.replaceChildren();
+  if (isSrvAdmin()) tools.appendChild(mkBtn("Новый код", "", regenInvite));
+  const act = $("srvActions");
+  act.replaceChildren();
+  act.appendChild(curServer.role === "owner" ? mkBtn("Удалить сервер", "danger", deleteServer) : mkBtn("Покинуть сервер", "danger", leaveServer));
+  $("channelForm").classList.toggle("hidden", !isSrvAdmin());
+}
+async function regenInvite(){
+  if (!curServer || !isSrvAdmin()) return;
+  if (!confirm("Старый код перестанет работать. Создать новый?")) return;
+  const code = randomCode();
+  const { data, error } = await sb.from("servers").update({ invite_code: code }).eq("id", curServer.id).select("id");
+  if (error) { say($("srvMsg"), friendlyError(error)); return; }
+  if (!data || !data.length) { say($("srvMsg"), "Не удалось: нет прав."); return; }
+  curServer.invite_code = code;
+  renderServerHead();
+}
+async function leaveServer(){
+  if (!curServer || curServer.role === "owner") return;
+  if (!confirm("Выйти с сервера «" + curServer.name + "»?")) return;
+  const { data, error } = await sb.from("server_members").delete().eq("server_id", curServer.id).eq("user_id", myId()).select("user_id");
+  if (error) { say($("srvMsg"), friendlyError(error)); return; }
+  if (!data || !data.length) { say($("srvMsg"), "Не удалось выйти."); return; }
+  curServer = null; curChannel = null;
+  go("servers");
+}
+async function deleteServer(){
+  if (!curServer || curServer.role !== "owner") return;
+  if (!confirm("Удалить сервер «" + curServer.name + "» со всеми каналами и сообщениями? Это нельзя отменить.")) return;
+  const { data, error } = await sb.from("servers").delete().eq("id", curServer.id).select("id");
+  if (error) { say($("srvMsg"), friendlyError(error)); return; }
+  if (!data || !data.length) { say($("srvMsg"), "Не удалось удалить сервер."); return; }
+  curServer = null; curChannel = null;
+  go("servers");
+}
+
+/* Каналы */
+function renderChannels(){
+  const list = $("channelList");
+  list.replaceChildren();
+  serverChannels.forEach(c => {
+    list.appendChild(mkBtn("# " + c.name, curChannel && curChannel.id === c.id ? "primary" : "", () => selectChannel(c)));
+  });
+  const bar = $("channelAdminBar");
+  bar.replaceChildren();
+  if (isSrvAdmin() && curChannel) bar.appendChild(mkBtn("Удалить этот канал", "danger", deleteChannel));
+}
+function selectChannel(c){
+  curChannel = c;
+  renderChannels();
+  loadChannelMessages();
+}
+$("channelForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = $("channelMsg");
+  run(e.target, msg, async () => {
+    if (!curServer || !isSrvAdmin()) return;
+    const name = $("channelName").value.trim().toLowerCase(), topic = $("channelTopic").value.trim();
+    if (!/^[a-z0-9-]{2,24}$/.test(name)) return say(msg, "Название канала: 2–24 символа, латиница, цифры и дефис.");
+    if (topic.length > 100) return say(msg, "Тема — не длиннее 100 символов.");
+    const { data, error } = await sb.from("channels").insert({ server_id: curServer.id, name, topic }).select("id,name,topic").single();
+    if (error) throw error;
+    $("channelName").value = ""; $("channelTopic").value = "";
+    curChannel = data;
+    await loadServerData();
+  });
+});
+async function deleteChannel(){
+  if (!curServer || !curChannel || !isSrvAdmin()) return;
+  if (!confirm("Удалить канал #" + curChannel.name + " со всеми сообщениями?")) return;
+  const { data, error } = await sb.from("channels").delete().eq("id", curChannel.id).select("id");
+  if (error) { say($("srvMsg"), friendlyError(error)); return; }
+  if (!data || !data.length) { say($("srvMsg"), "Не удалось удалить канал."); return; }
+  curChannel = null;
+  await loadServerData();
+}
+
+/* Сообщения канала */
+async function loadChannelMessages(){
+  const ch = curChannel;
+  srvMessages = [];
+  $("channelTitle").textContent = ch ? "# " + ch.name + (ch.topic ? " — " + ch.topic : "") : "";
+  if (!ch) { renderSrvMessages(true); return; }
+  say($("srvChatStatus"), "Загружаю…", "ok");
+  const { data, error } = await sb.from("server_messages")
+    .select("id,channel_id,user_id,content,created_at").eq("channel_id", ch.id)
+    .order("created_at", { ascending: false }).limit(SRV_LIMIT);
+  if (!curChannel || curChannel.id !== ch.id) return;
+  if (error) { say($("srvChatStatus"), "Не удалось загрузить сообщения."); return; }
+  srvMessages = (data || []).reverse();
+  await fetchAuthors(srvMessages.map(m => m.user_id));
+  if (!curChannel || curChannel.id !== ch.id) return;
+  say($("srvChatStatus"), "");
+  renderSrvMessages(true);
+}
+function renderSrvMessages(forceScroll){
+  const area = $("srvMessages");
+  const nearBottom = area.scrollHeight - area.scrollTop - area.clientHeight < 80;
+  area.replaceChildren();
+  if (!srvMessages.length) {
+    const p = document.createElement("p");
+    p.className = "chat-empty"; p.textContent = curChannel ? "Пока сообщений нет. Начни разговор!" : "Выбери канал.";
+    area.appendChild(p);
+    return;
+  }
+  const me = myId();
+  srvMessages.forEach(m => {
+    const mine = m.user_id === me;
+    const item = document.createElement("article");
+    item.className = "chat-message" + (mine ? " mine" : "");
+    const head = document.createElement("div");
+    head.className = "row";
+    const author = document.createElement("strong");
+    author.textContent = authorName(m.user_id);
+    item.dataset.i = author.textContent.charAt(0).toUpperCase();
+    const tools = document.createElement("span");
+    tools.className = "msg-tools";
+    if (!mine) tools.appendChild(reportLink(() => openReport({ source: "server", source_id: m.id, target_user: m.user_id, quote: m.content })));
+    if (mine || isSrvAdmin()) {
+      const del = document.createElement("button");
+      del.type = "button"; del.className = "del"; del.textContent = "Удалить";
+      del.addEventListener("click", () => deleteSrvMessage(m.id));
+      tools.appendChild(del);
+    }
+    head.append(author, tools);
+    const body = document.createElement("p");
+    body.textContent = m.content;
+    const time = document.createElement("time");
+    time.textContent = new Date(m.created_at).toLocaleString("ru-RU", { dateStyle: "short", timeStyle: "short" });
+    item.append(head, body, time);
+    area.appendChild(item);
+  });
+  if (forceScroll || nearBottom) area.scrollTop = area.scrollHeight;
+}
+async function sendSrvMessage(){
+  const input = $("srvInput"), msg = $("srvChatMsg"), btn = $("srvSendBtn");
+  if (btn.disabled) return;
+  const text = input.value.trim();
+  if (!sb || !session || !curChannel) return say(msg, "Выбери канал.");
+  const mutedNow = activeMute();
+  if (mutedNow) return say(msg, muteText(mutedNow));
+  if (!text) return say(msg, "Напиши сообщение перед отправкой.");
+  if (text.length > 500) return say(msg, "Сообщение — не длиннее 500 символов.");
+  btn.disabled = true; say(msg, "");
+  const ch = curChannel;
+  try {
+    const { data, error } = await sb.from("server_messages").insert({ channel_id: ch.id, content: text })
+      .select("id,channel_id,user_id,content,created_at").single();
+    if (error) throw error;
+    input.value = "";
+    if (curChannel && curChannel.id === ch.id && !srvMessages.some(x => x.id === data.id)) {
+      srvMessages.push(data);
+      srvMessages = srvMessages.slice(-SRV_LIMIT);
+      renderSrvMessages(true);
+    }
+  } catch (err) { say(msg, friendlyError(err)); }
+  finally { btn.disabled = false; }
+}
+async function deleteSrvMessage(id){
+  if (!sb || !session) return;
+  const { data, error } = await sb.from("server_messages").delete().eq("id", id).select("id");
+  if (error) { say($("srvChatMsg"), friendlyError(error)); return; }
+  if (!data || !data.length) { say($("srvChatMsg"), "Не удалось удалить сообщение."); return; }
+  srvMessages = srvMessages.filter(x => x.id !== id);
+  renderSrvMessages(false);
+}
+$("srvForm").addEventListener("submit", e => { e.preventDefault(); sendSrvMessage(); });
+$("srvInput").addEventListener("keydown", e => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); sendSrvMessage(); }
+});
+
+/* Участники */
+function renderMembers(){
+  const list = $("memberList");
+  list.replaceChildren();
+  const me = myId();
+  serverMembers.forEach(m => {
+    const btns = [];
+    if (m.user_id !== me) {
+      if (curServer.role === "owner" && m.role === "member") btns.push(mkBtn("Сделать админом", "", () => setMemberRole(m.user_id, "admin")));
+      if (curServer.role === "owner" && m.role === "admin") btns.push(mkBtn("Снять админа", "", () => setMemberRole(m.user_id, "member")));
+      const canKick = (curServer.role === "owner" && m.role !== "owner") || (curServer.role === "admin" && m.role === "member");
+      if (canKick) btns.push(mkBtn("Выгнать", "danger", () => kickMember(m.user_id)));
+      btns.push(mkBtn("Пожаловаться", "", () => openReport({ source: "user", target_user: m.user_id })));
+    }
+    list.appendChild(personRow(m.user_id, btns, ROLE_LABELS[m.role] + (m.user_id === me ? " · это ты" : "")));
+  });
+}
+async function setMemberRole(userId, role){
+  if (!curServer) return;
+  const { data, error } = await sb.from("server_members").update({ role }).eq("server_id", curServer.id).eq("user_id", userId).select("user_id");
+  if (error) { say($("srvMsg"), friendlyError(error)); return; }
+  if (!data || !data.length) { say($("srvMsg"), "Не удалось изменить роль."); return; }
+  loadServerData();
+}
+async function kickMember(userId){
+  if (!curServer) return;
+  if (!confirm("Выгнать " + authorName(userId) + " с сервера?")) return;
+  const { data, error } = await sb.from("server_members").delete().eq("server_id", curServer.id).eq("user_id", userId).select("user_id");
+  if (error) { say($("srvMsg"), friendlyError(error)); return; }
+  if (!data || !data.length) { say($("srvMsg"), "Не удалось выгнать участника."); return; }
+  loadServerData();
+}
+
+/* Realtime для сообщений серверов (видны только те, к которым есть доступ) */
+function startServerRt(){
+  if (!sb || !session || srvRt) return;
+  srvRt = sb.channel("server-messages")
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "server_messages" }, async payload => {
+      const m = payload.new;
+      noteServerMessage(m);
+      if (!m || !curChannel || m.channel_id !== curChannel.id || srvMessages.some(x => x.id === m.id)) return;
+      await fetchAuthors([m.user_id]);
+      if (!curChannel || m.channel_id !== curChannel.id || srvMessages.some(x => x.id === m.id)) return;
+      srvMessages.push(m);
+      srvMessages = srvMessages.slice(-SRV_LIMIT);
+      renderSrvMessages(false);
+    })
+    .on("postgres_changes", { event: "DELETE", schema: "public", table: "server_messages" }, payload => {
+      const id = payload.old && payload.old.id;
+      if (id == null) return;
+      srvMessages = srvMessages.filter(x => x.id !== id);
+      renderSrvMessages(false);
+    })
+    .subscribe();
+}
+function stopServers(){
+  if (srvRt && sb) sb.removeChannel(srvRt);
+  srvRt = null; myServers = []; curServer = null; curChannel = null; serverChannels = []; serverMembers = []; srvMessages = [];
+  srvUnread.clear(); srvSeen = {}; renderRail();
+}
+
+/* Архив удалённых сообщений серверов (только владелец платформы) */
+async function loadServerArchive(){
+  const msg = $("archiveServerMsg"), list = $("archiveServerList");
+  if (!sb || !session || staffRole !== "owner") return;
+  const { data, error } = await sb.from("deleted_server_messages")
+    .select("id,server_id,channel_id,user_id,content,created_at,deleted_at,deleted_by")
+    .order("deleted_at", { ascending: false }).limit(200);
+  if (error) { say(msg, friendlyError(error)); return; }
+  const rows = data || [];
+  await fetchAuthors(rows.flatMap(m => [m.user_id, m.deleted_by]));
+  say(msg, "");
+  list.replaceChildren();
+  if (!rows.length) {
+    const p = document.createElement("p");
+    p.className = "chat-empty"; p.textContent = "Архив серверов пуст.";
+    list.appendChild(p);
+    return;
+  }
+  rows.forEach(m => {
+    const item = document.createElement("article");
+    item.className = "chat-message";
+    const author = document.createElement("strong");
+    author.textContent = authorName(m.user_id);
+    item.dataset.i = author.textContent.charAt(0).toUpperCase();
+    const body = document.createElement("p");
+    body.textContent = m.content;
+    const time = document.createElement("time");
+    let info = "Сервер №" + m.server_id + " · написано: " + fmtDT(m.created_at) + " · удалено: " + fmtDT(m.deleted_at);
+    if (m.deleted_by && m.deleted_by !== m.user_id) info += " · удалил: " + authorName(m.deleted_by);
+    time.textContent = info;
+    item.append(author, body, time);
+    list.appendChild(item);
+  });
+}
+$("archiveRefresh").addEventListener("click", loadServerArchive);
+
+/* ---------- Апелляции (для всех) ---------- */
+const APPEAL_STATUS = { open: "на рассмотрении", accepted: "принята, наказание снято", rejected: "отклонена" };
+$("appealForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = $("appealMsg");
+  run(e.target, msg, async () => {
+    const username = $("appealUsername").value.trim();
+    const text = $("appealText").value.trim();
+    if (!USERNAME_RE.test(username)) return say(msg, "Введи свой username: 3–24 символа, латиница, цифры и _.");
+    if (text.length < 20 || text.length > 1000) return say(msg, "Опиши ситуацию: от 20 до 1000 символов.");
+    const { data, error } = await sb.rpc("submit_appeal", { p_username: username, p_message: text });
+    if (error) throw error;
+    $("appealText").value = "";
+    $("appealCode").textContent = data;
+    $("appealResult").classList.remove("hidden");
+    $("checkUsername").value = username;
+    $("checkCode").value = data;
+    say(msg, "Апелляция отправлена.", "ok");
+  });
+});
+$("checkForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = $("checkMsg"), box = $("checkReply");
+  box.classList.add("hidden");
+  run(e.target, msg, async () => {
+    const username = $("checkUsername").value.trim();
+    const code = $("checkCode").value.trim();
+    if (!USERNAME_RE.test(username) || !code) return say(msg, "Введи username и код апелляции.");
+    const { data, error } = await sb.rpc("appeal_status", { p_username: username, p_code: code });
+    if (error) throw error;
+    if (!data) return say(msg, "Апелляция не найдена. Проверь username и код.");
+    say(msg, "Статус: " + (APPEAL_STATUS[data.status] || data.status), "ok");
+    if (data.staff_reply) { box.textContent = "Ответ модерации: " + data.staff_reply; box.classList.remove("hidden"); }
+  });
+});
+
+/* ---------- Апелляции (персонал) ---------- */
+let appealCtx = null;
+let appealOpener = null;
+let appealBusy = false;
+
+async function loadAppeals(){
+  const msg = $("appealsMsg"), list = $("appealsList");
+  if (!sb || !session || !REPORT_ROLES.includes(staffRole)) return;
+  say(msg, "Загружаю…", "ok");
+  let q = sb.from("appeals")
+    .select("id,user_id,sanction_id,message,status,staff_reply,created_at,handled_by,handled_at,sanctions(kind,reason,expires_at)")
+    .order("created_at", { ascending: false }).limit(100);
+  const f = $("appealFilter").value;
+  if (f === "open") q = q.eq("status", "open");
+  else if (f === "closed") q = q.in("status", ["accepted", "rejected"]);
+  const { data, error } = await q;
+  if (error) { say(msg, friendlyError(error)); return; }
+  const rows = data || [];
+  await fetchAuthors(rows.flatMap(a => [a.user_id, a.handled_by]));
+  say(msg, "");
+  list.replaceChildren();
+  if (!rows.length) {
+    const p = document.createElement("p");
+    p.className = "chat-empty"; p.textContent = "Апелляций нет.";
+    list.appendChild(p);
+    return;
+  }
+  rows.forEach(a => {
+    const s = a.sanctions;
+    const item = document.createElement("article");
+    item.className = "report";
+    const head = document.createElement("strong");
+    head.textContent = "Апелляция №" + a.id + " · " + authorName(a.user_id);
+    const badge = document.createElement("span");
+    badge.className = "badge"; badge.textContent = APPEAL_STATUS[a.status] || a.status;
+    head.appendChild(badge);
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = (s
+      ? "Наказание: " + SANCTION_LABELS[s.kind] + (s.expires_at ? " до " + fmtDT(s.expires_at) : " навсегда") + " · причина: " + s.reason
+      : "Наказание уже снято или удалено") + " · подана " + fmtDT(a.created_at);
+    const quote = document.createElement("p");
+    quote.className = "quote"; quote.textContent = a.message;
+    item.append(head, meta, quote);
+    if (a.staff_reply) {
+      const r = document.createElement("div");
+      r.className = "meta";
+      r.textContent = "Ответ: " + a.staff_reply + " · " + (a.handled_by ? authorName(a.handled_by) : "удалённый аккаунт") + (a.handled_at ? " · " + fmtDT(a.handled_at) : "");
+      item.appendChild(r);
+    }
+    if (a.status === "open") {
+      const btns = document.createElement("div");
+      btns.className = "btns";
+      if (s && s.kind === "ban" && staffRole === "moderator") {
+        const n = document.createElement("span");
+        n.className = "hint"; n.textContent = "Апелляцию на бан решают владелец и админы.";
+        btns.appendChild(n);
+      } else btns.appendChild(mkBtn("Рассмотреть…", "primary", () => openAppeal(a)));
+      item.appendChild(btns);
+    }
+    list.appendChild(item);
+  });
+}
+function openAppeal(a){
+  appealCtx = a;
+  appealOpener = document.activeElement;
+  $("appealTitle").textContent = "Апелляция: " + authorName(a.user_id);
+  $("appealQuote").textContent = a.message;
+  $("appealReply").value = "";
+  say($("appealDecisionMsg"), "");
+  $("appealModal").classList.remove("hidden");
+  $("appealReply").focus();
+}
+function closeAppeal(){
+  $("appealModal").classList.add("hidden");
+  appealCtx = null;
+  if (appealOpener && appealOpener.focus && document.contains(appealOpener)) appealOpener.focus();
+  appealOpener = null;
+}
+async function decideAppeal(status){
+  if (appealBusy || !appealCtx || !sb || !session) return;
+  const msg = $("appealDecisionMsg");
+  const reply = $("appealReply").value.trim();
+  if (reply.length < 3 || reply.length > 500) return say(msg, "Ответ игроку — от 3 до 500 символов.");
+  appealBusy = true; say(msg, "");
+  try {
+    const { data, error } = await sb.from("appeals").update({ status, staff_reply: reply }).eq("id", appealCtx.id).select("id");
+    if (error) throw error;
+    if (!data || !data.length) return say(msg, "Не удалось: нет прав или апелляция уже решена.");
+    closeAppeal();
+    loadAppeals();
+  } catch (err) { say(msg, friendlyError(err)); }
+  finally { appealBusy = false; }
+}
+$("appealAccept").addEventListener("click", () => decideAppeal("accepted"));
+$("appealReject").addEventListener("click", () => decideAppeal("rejected"));
+$("appealClose").addEventListener("click", closeAppeal);
+$("appealModal").addEventListener("click", e => { if (e.target === $("appealModal")) closeAppeal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && appealCtx) closeAppeal(); });
+$("appealFilter").addEventListener("change", loadAppeals);
+$("appealsRefresh").addEventListener("click", loadAppeals);
+
+/* ---------- Удаление аккаунта ---------- */
+$("deleteForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = $("deleteMsg");
+  run(e.target, msg, async () => {
+    if (!session || !profile) return;
+    const typed = $("deleteConfirm").value.trim();
+    if (typed.toLowerCase() !== profile.username.toLowerCase()) return say(msg, "Введи свой username точно так, как он написан в профиле.");
+    if (!confirm("Удалить аккаунт навсегда? Это нельзя отменить.")) return;
+    // Аватар удаляем, пока ещё есть права; если не получилось — не страшно
+    try { await sb.storage.from("avatars").remove([session.user.id + "/avatar.jpg"]); } catch (_) {}
+    const { error } = await sb.rpc("delete_my_account");
+    if (error) throw error;
+    $("deleteConfirm").value = "";
+    // Пользователя на сервере уже нет, поэтому выходим только на этом устройстве
+    await sb.auth.signOut({ scope: "local" });
+  });
+});
+
+/* ---------- Старт ---------- */
+updateNav();
+show(currentPage());
+/* ---------- Админ-панель ---------- */
+const STAT_LABELS = [
+  ["users","Игроков всего"], ["users_24h","Новых за сутки"], ["messages_24h","Сообщений за сутки"],
+  ["servers","Серверов"], ["reports_open","Открытых жалоб"], ["appeals_open","Апелляций ждут"],
+  ["sanctions_active","Действующих мутов и банов"]
+];
+const STAFF_LABELS = { owner: "владелец", admin: "админ", moderator: "модератор" };
+function statRow(label, value){
+  const row = document.createElement("div");
+  row.className = "person";
+  const who = document.createElement("div");
+  who.className = "who";
+  const n = document.createElement("strong");
+  n.textContent = label;
+  const v = document.createElement("span");
+  v.textContent = String(value);
+  who.append(n, v);
+  row.appendChild(who);
+  return row;
+}
+async function loadAdmin(){
+  if (!sb || !session || !ADMIN_ROLES.includes(staffRole)) return;
+  const msg = $("adminMsg");
+  const { data, error } = await sb.rpc("admin_stats");
+  if (error) { say(msg, friendlyError(error)); return; }
+  say(msg, "");
+  const tabCount = (id, base, n) => { const t = document.querySelector('.tab[data-go="' + id + '"]'); if (t) t.textContent = base + (n > 0 ? " (" + n + ")" : ""); };
+  tabCount("reports", "Жалобы", data && data.reports_open);
+  tabCount("appeals", "Апелляции", data && data.appeals_open);
+  $("adminStats").replaceChildren(...STAT_LABELS.map(([k, l]) => statRow(l, data && data[k] != null ? data[k] : 0)));
+  if (staffRole === "owner") loadStaffList();
+}
+async function loadStaffList(){
+  const box = $("adminStaffList");
+  const { data, error } = await sb.rpc("admin_staff_list");
+  if (error) { say($("adminRoleMsg"), friendlyError(error)); return; }
+  box.replaceChildren(...(data || []).map(s => statRow(s.username || "?", STAFF_LABELS[s.role] || s.role)));
+}
+function renderFoundUser(u){
+  const box = $("adminUser");
+  box.replaceChildren();
+  if (!u) { say($("adminFindMsg"), "Игрок не найден."); return; }
+  say($("adminFindMsg"), "");
+  const rows = [
+    ["Username", u.username], ["Имя", u.display_name || "—"],
+    ["Регистрация", new Date(u.created_at).toLocaleString("ru-RU")],
+    ["Роль", u.role ? (STAFF_LABELS[u.role] || u.role) : "игрок"],
+    ["Сообщений в чате", u.messages], ["Жалоб на него", u.reports_against],
+    ["Действующие санкции", (u.sanctions && u.sanctions.length) ? u.sanctions.map(x => x.kind + (x.expires_at ? " до " + new Date(x.expires_at).toLocaleString("ru-RU") : " навсегда")).join("; ") : "нет"]
+  ];
+  if (u.email) rows.splice(2, 0, ["Почта", u.email]);
+  rows.forEach(([l, v]) => box.appendChild(statRow(l, v)));
+  if (!u.role) {
+    const act = document.createElement("div");
+    act.className = "actions";
+    act.style.justifyContent = "flex-start";
+    act.appendChild(mkBtn("Наказать…", "danger", async () => {
+      await fetchAuthors([u.id]);
+      openSanction({ target_user: u.id, reason: "" });
+    }));
+    box.appendChild(act);
+  }
+}
+$("adminFindForm").addEventListener("submit", e => {
+  e.preventDefault();
+  run(e.target, $("adminFindMsg"), async () => {
+    const name = $("adminFindInput").value.trim();
+    if (!USERNAME_RE.test(name)) return say($("adminFindMsg"), "Введи username: 3–24 символа, латиница, цифры и _.");
+    const { data, error } = await sb.rpc("admin_find_user", { p_username: name });
+    if (error) throw error;
+    renderFoundUser(data);
+  });
+});
+$("adminRoleForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = $("adminRoleMsg");
+  run(e.target, msg, async () => {
+    const name = $("adminRoleUser").value.trim();
+    if (!USERNAME_RE.test(name)) return say(msg, "Введи username: 3–24 символа, латиница, цифры и _.");
+    const { error } = await sb.rpc("set_staff_role", { p_username: name, p_role: $("adminRoleSel").value });
+    if (error) throw error;
+    say(msg, "Готово. Человеку нужно обновить страницу, чтобы увидеть новую роль.", "ok");
+    $("adminRoleUser").value = "";
+    loadStaffList();
+  });
+});
+document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
+
+</script>
+</body>
+</html>
