@@ -2,7 +2,7 @@
 const AUDIT_LABELS = {
   sanction_warning: _t("выдал предупреждение"), sanction_mute: _t("выдал мут"), sanction_ban: _t("выдал бан"), sanction_revoked: _t("снял наказание"),
   report_open: _t("вернул жалобу в очередь"), report_in_progress: _t("взял жалобу в работу"), report_resolved: _t("рассмотрел жалобу"), report_dismissed: _t("отклонил жалобу"),
-  appeal_accepted: _t("принял апелляцию"), appeal_rejected: _t("отклонил апелляцию"), role_set: _t("назначил роль"), role_removed: _t("снял роль"), coins_grant: _t("выдал монеты"), post_deleted: _t("удалил пост")
+  appeal_accepted: _t("принял апелляцию"), appeal_rejected: _t("отклонил апелляцию"), role_set: _t("назначил роль"), role_removed: _t("снял роль"), content_removed: _t("удалил сообщение"), announce_add: _t("опубликовал объявление"), announce_end: _t("убрал объявление"), feature_on: _t("включил функцию"), feature_off: _t("выключил функцию"), coins_grant: _t("выдал монеты"), post_deleted: _t("удалил пост")
 };
 async function loadAudit(){
   const msg = $("auditMsg"), list = $("auditList");
@@ -190,6 +190,7 @@ async function loadReports(){
       btns.appendChild(mkBtn(_t("Отклонить"), "danger", () => setReportStatus(r.id, "dismissed")));
     } else btns.appendChild(mkBtn(_t("Открыть снова"), "", () => setReportStatus(r.id, "open")));
     if (r.target_user) btns.appendChild(mkBtn(_t("Наказать…"), "danger", () => openSanction({ target_user: r.target_user, report_id: r.id, reason: REASON_LABELS[r.reason] || "" })));
+    btns.append(...quickButtons(r, loadReports));
     item.appendChild(btns);
     list.appendChild(item);
   });

@@ -37,13 +37,14 @@ function friendlyError(err){
   if (m.includes("invalid login credentials")) return _t("Неверная почта или пароль.");
   if (m.includes("email not confirmed")) return _t("Сначала подтверди почту: перейди по ссылке из письма.");
   if (m.includes("already registered") || code === "user_already_exists") return _t("Эта почта уже зарегистрирована.");
-  if (m.includes("database error saving new user")) return _t("Не удалось создать аккаунт. Имя может быть занято, или регистрация с этой почтой ограничена.");
+  if (m.includes("database error saving new user")) return _t("Не удалось создать аккаунт. Имя может быть занято, регистрация с этой почтой ограничена или временно закрыта.");
   if (m.includes("too_many_lfg")) return _t("У тебя уже 3 активных объявления. Закрой одно.");
   if (m.includes("too_fast_lfg")) return _t("Слишком много объявлений за час. Подожди немного.");
   if (m.includes("event_in_past")) return _t("Время события уже прошло.");
   if (m.includes("too_many_events")) return _t("На сервере уже 20 будущих событий.");
   if (m.includes("too_many_polls")) return _t("Слишком много опросов за час. Подожди немного.");
   if (m.includes("bad_poll_option")) return _t("Вариант опроса: от 1 до 40 символов.");
+  if (m.includes("feature_off")) return _t("Эта функция временно выключена.");
   if (m.includes("game_played")) return _t("Сегодня уже играл. Приходи завтра!");
   if (m.includes("quest_not_done")) return _t("Задание ещё не выполнено.");
   if (m.includes("quest_claimed")) return _t("Награда уже получена.");

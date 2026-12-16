@@ -18,13 +18,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b3fd0'/%3E%3Cpath d='M32 12l6 14 14 6-14 6-6 14-6-14-14-6 14-6z' fill='white'/%3E%3C/svg%3E">
 <title>PixelSpace</title>
 <script>try{var __p=JSON.parse(localStorage.getItem("ps_prefs")||"{}"),__t=__p.theme;if(!__p.v47&&__t==="violet")__t="night";document.documentElement.dataset.theme=["night","dark","violet","light"].indexOf(__t)>=0?__t:"night"}catch(e){document.documentElement.dataset.theme="night"}</script>
-<link rel="stylesheet" href="css/01-base.css?v=47">
-<link rel="stylesheet" href="css/02-theme.css?v=47">
-<link rel="stylesheet" href="css/03-mobile.css?v=47">
-<link rel="stylesheet" href="css/04-calls-voice.css?v=47">
-<link rel="stylesheet" href="css/05-community.css?v=47">
-<link rel="stylesheet" href="css/06-games-clips.css?v=47">
-<link rel="stylesheet" href="css/07-night.css?v=47">
+<link rel="stylesheet" href="css/01-base.css?v=48">
+<link rel="stylesheet" href="css/02-theme.css?v=48">
+<link rel="stylesheet" href="css/03-mobile.css?v=48">
+<link rel="stylesheet" href="css/04-calls-voice.css?v=48">
+<link rel="stylesheet" href="css/05-community.css?v=48">
+<link rel="stylesheet" href="css/06-games-clips.css?v=48">
+<link rel="stylesheet" href="css/07-night.css?v=48">
+<link rel="stylesheet" href="css/08-admin.css?v=48">
 </head>
 <body>
 <noscript><p style="padding:16px;color:#fff">JavaScript is required · Wymagany JavaScript · Нужен включённый JavaScript.</p></noscript>
@@ -62,6 +63,7 @@
 </div></header>
 <main>
   <div id="phoneTop" class="phone-top hidden" data-auth="in"><button type="button" id="moreBtn" class="more-btn" aria-label="Все разделы" title="Все разделы" aria-expanded="false">☰</button><strong><i>✦</i>PixelSpace</strong><button type="button" class="pill" id="phoneCoins" title="Кошелёк"><i class="coin-dot" aria-hidden="true"></i><span class="js-bal">—</span></button></div>
+  <div id="announceBar" aria-live="polite"></div>
   <div id="topbar" class="topbar hidden">
     <form id="topSearch" class="top-search" novalidate role="search"><span class="ts-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><input id="topSearchInput" type="search" maxlength="24" autocomplete="off" autocapitalize="off" placeholder="Поиск в PixelSpace…" aria-label="Поиск"></form>
     <div class="top-actions"><div class="bell-wrap"><button type="button" id="topBell" class="icon-btn" title="Уведомления" aria-label="Уведомления"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bell-badge hidden" id="bellBadge"></span></button><div id="bellMenu" class="bell-menu hidden"></div></div>
@@ -913,10 +915,31 @@
       <h1>Сводка</h1>
       <div class="msg" id="adminMsg" aria-live="polite"></div>
       <div id="adminStats" class="people"></div>
+      <h2 class="section-title">Требует внимания</h2>
+      <div id="adminQueue" class="reports-list"></div>
+      <h2 class="section-title">Антиспам-тревоги</h2>
+      <div id="adminAlerts" class="reports-list"></div>
+      <h2 class="section-title">Графики</h2>
+      <div id="chartTabs" class="tabs"><button type="button" class="tab on" data-days="7">7 дней</button><button type="button" class="tab" data-days="30">30 дней</button></div>
+      <div id="adminChart" class="admin-grid"></div>
+      <div id="annBox" class="hidden">
+        <h2 class="section-title">Объявление всем</h2>
+        <form id="annForm" novalidate>
+          <label>Текст<input id="annText" type="text" maxlength="200" autocomplete="off"></label>
+          <label>Сколько показывать<select id="annDays"><option value="1">1 день</option><option value="3">3 дня</option><option value="7">7 дней</option><option value="30">30 дней</option></select></label>
+          <button class="btn" type="submit">Опубликовать</button>
+        </form>
+        <div class="msg" id="annMsg" aria-live="polite"></div>
+        <div id="annList" class="reports-list"></div>
+      </div>
+      <div id="flagBox" class="hidden">
+        <h2 class="section-title">Выключатели функций</h2>
+        <div id="flagList" class="people"></div>
+      </div>
       <h2 class="section-title">Найти игрока</h2>
       <form id="adminFindForm" class="actions" style="justify-content:flex-start">
         <label style="max-width:260px">Username
-          <input id="adminFindInput" type="text" maxlength="24" autocomplete="off">
+          <input id="adminFindInput" type="text" maxlength="24" autocomplete="off" placeholder="Часть ника или имени">
         </label>
         <button class="btn" type="submit">Найти</button>
       </form>
@@ -1175,35 +1198,36 @@
     </form>
   </div>
 </div>
-<footer>PixelSpace v47 · Your world. Your space.</footer>
+<footer>PixelSpace v48 · Your world. Your space.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="i18n/pl.js?v=47"></script>
-<script src="i18n/en.js?v=47"></script>
-<script src="js/00-i18n.js?v=47"></script>
-<script src="js/01-core.js?v=47"></script>
-<script src="js/02-shell.js?v=47"></script>
-<script src="js/03-calls.js?v=47"></script>
-<script src="js/04-voice.js?v=47"></script>
-<script src="js/05-status-lfg-events.js?v=47"></script>
-<script src="js/06-chat-media.js?v=47"></script>
-<script src="js/07-rewards.js?v=47"></script>
-<script src="js/08-security-pwa.js?v=47"></script>
-<script src="js/09-server-tools.js?v=47"></script>
-<script src="js/10-groups.js?v=47"></script>
-<script src="js/11-profile-games.js?v=47"></script>
-<script src="js/12-tournaments-season.js?v=47"></script>
-<script src="js/13-search-clips.js?v=47"></script>
-<script src="js/14-watch-minigames.js?v=47"></script>
-<script src="js/15-server-extras.js?v=47"></script>
-<script src="js/16-support-auth-profile.js?v=47"></script>
-<script src="js/17-chat.js?v=47"></script>
-<script src="js/18-friends-dm.js?v=47"></script>
-<script src="js/19-archive-market-feed.js?v=47"></script>
-<script src="js/20-wallet-bots.js?v=47"></script>
-<script src="js/21-moderation.js?v=47"></script>
-<script src="js/22-servers.js?v=47"></script>
-<script src="js/23-appeals-account.js?v=47"></script>
-<script src="js/24-start-admin.js?v=47"></script>
+<script src="i18n/pl.js?v=48"></script>
+<script src="i18n/en.js?v=48"></script>
+<script src="js/00-i18n.js?v=48"></script>
+<script src="js/01-core.js?v=48"></script>
+<script src="js/02-shell.js?v=48"></script>
+<script src="js/03-calls.js?v=48"></script>
+<script src="js/04-voice.js?v=48"></script>
+<script src="js/05-status-lfg-events.js?v=48"></script>
+<script src="js/06-chat-media.js?v=48"></script>
+<script src="js/07-rewards.js?v=48"></script>
+<script src="js/08-security-pwa.js?v=48"></script>
+<script src="js/09-server-tools.js?v=48"></script>
+<script src="js/10-groups.js?v=48"></script>
+<script src="js/11-profile-games.js?v=48"></script>
+<script src="js/12-tournaments-season.js?v=48"></script>
+<script src="js/13-search-clips.js?v=48"></script>
+<script src="js/14-watch-minigames.js?v=48"></script>
+<script src="js/15-server-extras.js?v=48"></script>
+<script src="js/16-support-auth-profile.js?v=48"></script>
+<script src="js/17-chat.js?v=48"></script>
+<script src="js/18-friends-dm.js?v=48"></script>
+<script src="js/19-archive-market-feed.js?v=48"></script>
+<script src="js/20-wallet-bots.js?v=48"></script>
+<script src="js/21-moderation.js?v=48"></script>
+<script src="js/22-servers.js?v=48"></script>
+<script src="js/23-appeals-account.js?v=48"></script>
+<script src="js/23a-admin-tools.js?v=48"></script>
+<script src="js/24-start-admin.js?v=48"></script>
 </body>
 </html>

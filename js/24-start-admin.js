@@ -68,6 +68,7 @@ async function loadAdmin(){
   tabCount("appeals", _t("Апелляции"), data && data.appeals_open);
   $("adminStats").replaceChildren(...STAT_LABELS.map(([k, l]) => statRow(l, data && data[k] != null ? data[k] : 0)));
   if (staffRole === "owner") loadStaffList();
+  loadAdminExtras();
 }
 async function loadStaffList(){
   const box = $("adminStaffList");
@@ -75,39 +76,12 @@ async function loadStaffList(){
   if (error) { say($("adminRoleMsg"), friendlyError(error)); return; }
   box.replaceChildren(...(data || []).map(s => statRow(s.username || "?", STAFF_LABELS[s.role] || s.role)));
 }
-function renderFoundUser(u){
-  const box = $("adminUser");
-  box.replaceChildren();
-  if (!u) { say($("adminFindMsg"), _t("Игрок не найден.")); return; }
-  say($("adminFindMsg"), "");
-  const rows = [
-    ["Username", u.username], [_t("Имя"), u.display_name || "—"],
-    [_t("Регистрация"), new Date(u.created_at).toLocaleString(LOCALE)],
-    [_t("Роль"), u.role ? (STAFF_LABELS[u.role] || u.role) : _t("игрок")],
-    [_t("Сообщений в чате"), u.messages], [_t("Жалоб на него"), u.reports_against],
-    [_t("Действующие санкции"), (u.sanctions && u.sanctions.length) ? u.sanctions.map(x => x.kind + (x.expires_at ? _t(" до ") + new Date(x.expires_at).toLocaleString(LOCALE) : _t(" навсегда"))).join("; ") : _t("нет")]
-  ];
-  if (u.email) rows.splice(2, 0, [_t("Почта"), u.email]);
-  rows.forEach(([l, v]) => box.appendChild(statRow(l, v)));
-  if (!u.role) {
-    const act = document.createElement("div");
-    act.className = "actions";
-    act.style.justifyContent = "flex-start";
-    act.appendChild(mkBtn(_t("Наказать…"), "danger", async () => {
-      await fetchAuthors([u.id]);
-      openSanction({ target_user: u.id, reason: "" });
-    }));
-    box.appendChild(act);
-  }
-}
 $("adminFindForm").addEventListener("submit", e => {
   e.preventDefault();
   run(e.target, $("adminFindMsg"), async () => {
-    const name = $("adminFindInput").value.trim();
-    if (!USERNAME_RE.test(name)) return say($("adminFindMsg"), _t("Введи username: 3–24 символа, латиница, цифры и _."));
-    const { data, error } = await sb.rpc("admin_find_user", { p_username: name });
-    if (error) throw error;
-    renderFoundUser(data);
+    const q = $("adminFindInput").value.trim();
+    if (q.length < 2) return say($("adminFindMsg"), _t("Введи хотя бы 2 символа."));
+    await searchPlayers(q);
   });
 });
 $("adminRoleForm").addEventListener("submit", e => {
