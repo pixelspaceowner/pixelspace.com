@@ -206,7 +206,7 @@ async function renderDm(){
   const peer = dmPeer;
   if (!sb || !session || !peer || !/^[0-9a-f-]{36}$/i.test(peer)) return;
   await fetchAuthors([peer]);
-  $("dmTitle").textContent = _t("Чат с ") + (badgeOf(peer) ? badgeOf(peer) + " " : "") + authorName(peer);
+  $("dmTitle").textContent = (badgeOf(peer) ? badgeOf(peer) + " " : "") + authorName(peer);
   dmMessages = []; dmReactions = new Map(); editing = null; clearReply("dm");
   renderDmArea(true);
   openDmTyping(peer);
@@ -452,7 +452,7 @@ document.addEventListener("click", e => { const m = $("bellMenu"); if (m && !m.c
 function refreshOnlineUi(){
   if ($("friends").classList.contains("active")) renderFriends();
   renderOnlineList();
-  if (dmPeer) $("dmTitle").textContent = _t("Чат с ") + authorName(dmPeer) + (isOnline(dmPeer) ? " · " + statusLine(dmPeer) : "");
+  if (dmPeer) $("dmTitle").textContent = authorName(dmPeer) + (isOnline(dmPeer) ? " · " + statusLine(dmPeer) : "");
 }
 $("chatInput").addEventListener("input", () => { if (typingChat) typingChat.ping(); });
 $("srvInput").addEventListener("input", () => { if (typingSrv && curChannel) typingSrv.ping({ ch: curChannel.id }); });

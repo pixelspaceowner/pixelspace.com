@@ -9,9 +9,8 @@
   .chat-main{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
   .chan-sub,.topbar{display:none!important}
   .chan-head{margin:0;border:0}
-  #chatIn .chan-head h1,#dmTitle{margin:0!important;padding:12px 14px;border-bottom:1px solid #0a061899;font-weight:700;flex:0 0 auto;box-shadow:0 1px 0 #0002}
+  #chatIn .chan-head h1{margin:0!important;padding:12px 14px;border-bottom:1px solid #0a061899;font-weight:700;flex:0 0 auto;box-shadow:0 1px 0 #0002}
   .chan-head h1::before{color:#a79fd0;margin-right:6px;font-weight:400}
-  #dm>.card>.link-btn{padding:10px 14px 0;text-align:left;flex:0 0 auto}
   #chatIn .chat-main>.msg,#dm>.card>.msg,.typing{flex:0 0 auto}
   #chatMessages,#dmMessages,#srvMessages{flex:1 1 auto;height:auto;min-height:0;border-radius:0;margin:0;padding:6px 0}
   #srvMessages{height:calc(100dvh - 330px);min-height:240px}
@@ -64,7 +63,7 @@
   header nav button{padding:6px!important}
   .chan-title::before{display:none}
   .chan-title h1::before{content:"#";color:var(--muted);margin-right:6px;font-weight:400}
-  #chatIn .chan-head h1,#dmTitle{background:var(--bg0);font-size:16px}
+  #chatIn .chan-head h1{background:var(--bg0);font-size:16px}
   #chatMessages,#dmMessages,#srvMessages{background:transparent}
   #chatForm,#dmForm,#srvForm{margin:0 8px 8px;background:var(--raise);border-radius:24px;padding:4px 6px;gap:0 2px}
   #chatForm>label,#dmForm>label,#srvForm>label{background:none;margin:0;border-radius:0}

@@ -1,6 +1,11 @@
 /* V22: звонки */
-#dm .card{position:relative}
-.dm-call-btn{position:absolute;top:46px;right:20px;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;font-size:20px;background:var(--btn-grad);box-shadow:0 4px 14px var(--glow1);color:#fff}
+.dm-head{display:flex;align-items:center;gap:10px;flex:0 0 auto;margin-bottom:8px}
+.dm-head h1{flex:1;min-width:0;margin:0;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-back,.dm-call-btn{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;font-size:20px;color:#fff}
+.dm-back{background:none}
+.dm-call-btn{background:var(--btn-grad);box-shadow:0 4px 14px var(--glow1)}
+[data-theme=light] .dm-back{color:var(--text)}
+#dmSearch input{flex:1;min-width:0;text-overflow:ellipsis}
 .call-bar{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;background:var(--panel2);border:1px solid var(--line);box-shadow:0 10px 40px #000a;min-width:260px;max-width:calc(100vw - 24px)}
 .call-bar.hidden{display:none}
 .call-info{display:grid;gap:2px;flex:1;min-width:0}
@@ -10,7 +15,10 @@
 .call-b{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;font-size:18px;background:var(--raise2);color:#fff}
 .call-b.hidden{display:none}
 .call-ok{background:#16a34a}.call-end{background:#dc2626}
-@media(max-width:760px){.call-bar{left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:none}.dm-call-btn{top:8px;right:12px}}
+@media(max-width:760px){.call-bar{left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:none}.dm-head{padding:6px 8px;margin:0;border-bottom:1px solid var(--line)}
+  body:has(#dm.active) :is(.phone-top,footer){display:none!important}
+  body:has(#dm.active) #dm>.card{height:calc(100dvh - 104px - env(safe-area-inset-bottom))}
+  #dmMessages{display:flex;flex-direction:column}#dmMessages>:first-child{margin-top:auto}}
 
 /* V23: голосовые сообщения */
 #chatForm,#dmForm,#srvForm{grid-template-columns:auto minmax(0,1fr) auto auto auto auto!important}

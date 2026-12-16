@@ -18,14 +18,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b3fd0'/%3E%3Cpath d='M32 12l6 14 14 6-14 6-6 14-6-14-14-6 14-6z' fill='white'/%3E%3C/svg%3E">
 <title>PixelSpace</title>
 <script>try{var __p=JSON.parse(localStorage.getItem("ps_prefs")||"{}"),__t=__p.theme;if(!__p.v47&&__t==="violet")__t="night";document.documentElement.dataset.theme=["night","dark","violet","light"].indexOf(__t)>=0?__t:"night"}catch(e){document.documentElement.dataset.theme="night"}</script>
-<link rel="stylesheet" href="css/01-base.css?v=50">
-<link rel="stylesheet" href="css/02-theme.css?v=50">
-<link rel="stylesheet" href="css/03-mobile.css?v=50">
-<link rel="stylesheet" href="css/04-calls-voice.css?v=50">
-<link rel="stylesheet" href="css/05-community.css?v=50">
-<link rel="stylesheet" href="css/06-games-clips.css?v=50">
-<link rel="stylesheet" href="css/07-night.css?v=50">
-<link rel="stylesheet" href="css/08-admin.css?v=50">
+<link rel="stylesheet" href="css/01-base.css?v=51">
+<link rel="stylesheet" href="css/02-theme.css?v=51">
+<link rel="stylesheet" href="css/03-mobile.css?v=51">
+<link rel="stylesheet" href="css/04-calls-voice.css?v=51">
+<link rel="stylesheet" href="css/05-community.css?v=51">
+<link rel="stylesheet" href="css/06-games-clips.css?v=51">
+<link rel="stylesheet" href="css/07-night.css?v=51">
+<link rel="stylesheet" href="css/08-admin.css?v=51">
 </head>
 <body>
 <noscript><p style="padding:16px;color:#fff">JavaScript is required · Wymagany JavaScript · Нужен включённый JavaScript.</p></noscript>
@@ -316,8 +316,10 @@
   <!-- Личные сообщения -->
   <section id="dm" class="page">
     <div class="card">
-      <button class="link-btn" type="button" onclick="go('friends')">← К друзьям</button>
-      <h1 id="dmTitle" style="margin-top:12px">Личные сообщения</h1>
+      <div class="dm-head">
+        <button class="dm-back" type="button" onclick="go('friends')" aria-label="К друзьям" title="К друзьям">←</button>
+        <h1 id="dmTitle">Личные сообщения</h1>
+      </div>
       <div class="msg" id="dmStatus" aria-live="polite"></div>
       <div id="dmMessages" class="chat-messages" aria-live="polite"></div>
       <div id="dmTyping" class="typing" aria-live="polite"></div>
@@ -1208,36 +1210,36 @@
     </form>
   </div>
 </div>
-<footer>PixelSpace v50 · Your world. Your space.</footer>
+<footer>PixelSpace v51 · Your world. Your space.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="i18n/pl.js?v=50"></script>
-<script src="i18n/en.js?v=50"></script>
-<script src="js/00-i18n.js?v=50"></script>
-<script src="js/01-core.js?v=50"></script>
-<script src="js/02-shell.js?v=50"></script>
-<script src="js/03-calls.js?v=50"></script>
-<script src="js/04-voice.js?v=50"></script>
-<script src="js/05-status-lfg-events.js?v=50"></script>
-<script src="js/06-chat-media.js?v=50"></script>
-<script src="js/07-rewards.js?v=50"></script>
-<script src="js/08-security-pwa.js?v=50"></script>
-<script src="js/09-server-tools.js?v=50"></script>
-<script src="js/10-groups.js?v=50"></script>
-<script src="js/11-profile-games.js?v=50"></script>
-<script src="js/12-tournaments-season.js?v=50"></script>
-<script src="js/13-search-clips.js?v=50"></script>
-<script src="js/14-watch-minigames.js?v=50"></script>
-<script src="js/15-server-extras.js?v=50"></script>
-<script src="js/16-support-auth-profile.js?v=50"></script>
-<script src="js/17-chat.js?v=50"></script>
-<script src="js/18-friends-dm.js?v=50"></script>
-<script src="js/19-archive-market-feed.js?v=50"></script>
-<script src="js/20-wallet-bots.js?v=50"></script>
-<script src="js/21-moderation.js?v=50"></script>
-<script src="js/22-servers.js?v=50"></script>
-<script src="js/23-appeals-account.js?v=50"></script>
-<script src="js/23a-admin-tools.js?v=50"></script>
-<script src="js/24-start-admin.js?v=50"></script>
+<script src="i18n/pl.js?v=51"></script>
+<script src="i18n/en.js?v=51"></script>
+<script src="js/00-i18n.js?v=51"></script>
+<script src="js/01-core.js?v=51"></script>
+<script src="js/02-shell.js?v=51"></script>
+<script src="js/03-calls.js?v=51"></script>
+<script src="js/04-voice.js?v=51"></script>
+<script src="js/05-status-lfg-events.js?v=51"></script>
+<script src="js/06-chat-media.js?v=51"></script>
+<script src="js/07-rewards.js?v=51"></script>
+<script src="js/08-security-pwa.js?v=51"></script>
+<script src="js/09-server-tools.js?v=51"></script>
+<script src="js/10-groups.js?v=51"></script>
+<script src="js/11-profile-games.js?v=51"></script>
+<script src="js/12-tournaments-season.js?v=51"></script>
+<script src="js/13-search-clips.js?v=51"></script>
+<script src="js/14-watch-minigames.js?v=51"></script>
+<script src="js/15-server-extras.js?v=51"></script>
+<script src="js/16-support-auth-profile.js?v=51"></script>
+<script src="js/17-chat.js?v=51"></script>
+<script src="js/18-friends-dm.js?v=51"></script>
+<script src="js/19-archive-market-feed.js?v=51"></script>
+<script src="js/20-wallet-bots.js?v=51"></script>
+<script src="js/21-moderation.js?v=51"></script>
+<script src="js/22-servers.js?v=51"></script>
+<script src="js/23-appeals-account.js?v=51"></script>
+<script src="js/23a-admin-tools.js?v=51"></script>
+<script src="js/24-start-admin.js?v=51"></script>
 </body>
 </html>
