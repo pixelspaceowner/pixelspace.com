@@ -117,7 +117,7 @@ async function loadMissions(){
 }
 function setMore(open){ document.body.classList.toggle("more-open", open); $("moreBtn").setAttribute("aria-expanded", String(open)); }
 $("moreBtn").addEventListener("click", () => setMore(!document.body.classList.contains("more-open")));
-$("starBtn").addEventListener("click", () => go("rewards"));
+$("meBtn").addEventListener("click", () => { setMore(false); go("profile"); });
 $("phoneCoins").addEventListener("click", () => go("wallet"));
 $("balShop").addEventListener("click", () => go("shop"));
 $("inviteCopy").addEventListener("click", () => { if (profile) copyText(siteBase() + "#ref=" + profile.username); });

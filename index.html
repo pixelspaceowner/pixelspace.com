@@ -18,14 +18,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b3fd0'/%3E%3Cpath d='M32 12l6 14 14 6-14 6-6 14-6-14-14-6 14-6z' fill='white'/%3E%3C/svg%3E">
 <title>PixelSpace</title>
 <script>try{var __p=JSON.parse(localStorage.getItem("ps_prefs")||"{}"),__t=__p.theme;if(!__p.v47&&__t==="violet")__t="night";document.documentElement.dataset.theme=["night","dark","violet","light"].indexOf(__t)>=0?__t:"night"}catch(e){document.documentElement.dataset.theme="night"}</script>
-<link rel="stylesheet" href="css/01-base.css?v=481">
-<link rel="stylesheet" href="css/02-theme.css?v=481">
-<link rel="stylesheet" href="css/03-mobile.css?v=481">
-<link rel="stylesheet" href="css/04-calls-voice.css?v=481">
-<link rel="stylesheet" href="css/05-community.css?v=481">
-<link rel="stylesheet" href="css/06-games-clips.css?v=481">
-<link rel="stylesheet" href="css/07-night.css?v=481">
-<link rel="stylesheet" href="css/08-admin.css?v=481">
+<link rel="stylesheet" href="css/01-base.css?v=49">
+<link rel="stylesheet" href="css/02-theme.css?v=49">
+<link rel="stylesheet" href="css/03-mobile.css?v=49">
+<link rel="stylesheet" href="css/04-calls-voice.css?v=49">
+<link rel="stylesheet" href="css/05-community.css?v=49">
+<link rel="stylesheet" href="css/06-games-clips.css?v=49">
+<link rel="stylesheet" href="css/07-night.css?v=49">
+<link rel="stylesheet" href="css/08-admin.css?v=49">
 </head>
 <body>
 <noscript><p style="padding:16px;color:#fff">JavaScript is required · Wymagany JavaScript · Нужен включённый JavaScript.</p></noscript>
@@ -40,7 +40,7 @@
     <button data-page="lfg" data-auth="in" class="hidden"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg><span class="nl">Тиммейты</span></button>
     <button data-page="rewards" data-auth="in" class="hidden"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg><span class="nl">Награды</span></button>
     <button data-page="wallet" data-auth="in" class="hidden"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><path d="M16 14.5h.01"/></svg><span class="nl">Кошелёк</span></button>
-    <button type="button" id="starBtn" class="star-btn hidden" data-auth="in" aria-label="Награды">★</button>
+    <button type="button" id="meBtn" class="me-btn hidden" data-auth="in" aria-label="Профиль"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="nl">Профиль</span></button>
     <button data-page="home" class="active" aria-current="page"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span class="nl">Главная</span></button>
     <button data-page="login" data-auth="out"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span class="nl">Вход</span></button>
     <button data-page="register" data-auth="out"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M19 8v6M16 11h6"/></svg><span class="nl">Регистрация</span></button>
@@ -546,7 +546,6 @@
           <button type="button" class="st hidden" data-auth="in" data-tab="privacy">Конфиденциальность</button>
           <button type="button" class="st hidden" data-auth="in" data-tab="account">Аккаунт</button>
           <button type="button" class="st hidden" data-auth="in" data-tab="support">Поддержка</button>
-          <button type="button" class="st hidden" data-auth="in" data-go="profile">Профиль</button>
         </div>
         <div class="set-body">
           <div class="set-panel on" data-tab="lang">
@@ -1198,36 +1197,36 @@
     </form>
   </div>
 </div>
-<footer>PixelSpace v48.1 · Your world. Your space.</footer>
+<footer>PixelSpace v49 · Your world. Your space.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="i18n/pl.js?v=481"></script>
-<script src="i18n/en.js?v=481"></script>
-<script src="js/00-i18n.js?v=481"></script>
-<script src="js/01-core.js?v=481"></script>
-<script src="js/02-shell.js?v=481"></script>
-<script src="js/03-calls.js?v=481"></script>
-<script src="js/04-voice.js?v=481"></script>
-<script src="js/05-status-lfg-events.js?v=481"></script>
-<script src="js/06-chat-media.js?v=481"></script>
-<script src="js/07-rewards.js?v=481"></script>
-<script src="js/08-security-pwa.js?v=481"></script>
-<script src="js/09-server-tools.js?v=481"></script>
-<script src="js/10-groups.js?v=481"></script>
-<script src="js/11-profile-games.js?v=481"></script>
-<script src="js/12-tournaments-season.js?v=481"></script>
-<script src="js/13-search-clips.js?v=481"></script>
-<script src="js/14-watch-minigames.js?v=481"></script>
-<script src="js/15-server-extras.js?v=481"></script>
-<script src="js/16-support-auth-profile.js?v=481"></script>
-<script src="js/17-chat.js?v=481"></script>
-<script src="js/18-friends-dm.js?v=481"></script>
-<script src="js/19-archive-market-feed.js?v=481"></script>
-<script src="js/20-wallet-bots.js?v=481"></script>
-<script src="js/21-moderation.js?v=481"></script>
-<script src="js/22-servers.js?v=481"></script>
-<script src="js/23-appeals-account.js?v=481"></script>
-<script src="js/23a-admin-tools.js?v=481"></script>
-<script src="js/24-start-admin.js?v=481"></script>
+<script src="i18n/pl.js?v=49"></script>
+<script src="i18n/en.js?v=49"></script>
+<script src="js/00-i18n.js?v=49"></script>
+<script src="js/01-core.js?v=49"></script>
+<script src="js/02-shell.js?v=49"></script>
+<script src="js/03-calls.js?v=49"></script>
+<script src="js/04-voice.js?v=49"></script>
+<script src="js/05-status-lfg-events.js?v=49"></script>
+<script src="js/06-chat-media.js?v=49"></script>
+<script src="js/07-rewards.js?v=49"></script>
+<script src="js/08-security-pwa.js?v=49"></script>
+<script src="js/09-server-tools.js?v=49"></script>
+<script src="js/10-groups.js?v=49"></script>
+<script src="js/11-profile-games.js?v=49"></script>
+<script src="js/12-tournaments-season.js?v=49"></script>
+<script src="js/13-search-clips.js?v=49"></script>
+<script src="js/14-watch-minigames.js?v=49"></script>
+<script src="js/15-server-extras.js?v=49"></script>
+<script src="js/16-support-auth-profile.js?v=49"></script>
+<script src="js/17-chat.js?v=49"></script>
+<script src="js/18-friends-dm.js?v=49"></script>
+<script src="js/19-archive-market-feed.js?v=49"></script>
+<script src="js/20-wallet-bots.js?v=49"></script>
+<script src="js/21-moderation.js?v=49"></script>
+<script src="js/22-servers.js?v=49"></script>
+<script src="js/23-appeals-account.js?v=49"></script>
+<script src="js/23a-admin-tools.js?v=49"></script>
+<script src="js/24-start-admin.js?v=49"></script>
 </body>
 </html>
