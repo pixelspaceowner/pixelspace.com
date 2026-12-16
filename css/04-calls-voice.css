@@ -1,0 +1,63 @@
+/* V22: звонки */
+#dm .card{position:relative}
+.dm-call-btn{position:absolute;top:46px;right:20px;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;font-size:20px;background:var(--btn-grad);box-shadow:0 4px 14px var(--glow1);color:#fff}
+.call-bar{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;background:var(--panel2);border:1px solid var(--line);box-shadow:0 10px 40px #000a;min-width:260px;max-width:calc(100vw - 24px)}
+.call-bar.hidden{display:none}
+.call-info{display:grid;gap:2px;flex:1;min-width:0}
+.call-info strong{color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.call-status{color:var(--muted);font-size:13px}
+.call-btns{display:flex;gap:8px}
+.call-b{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;font-size:18px;background:var(--raise2);color:#fff}
+.call-b.hidden{display:none}
+.call-ok{background:#16a34a}.call-end{background:#dc2626}
+@media(max-width:760px){.call-bar{left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:none}.dm-call-btn{top:8px;right:12px}}
+
+/* V23: голосовые сообщения */
+#chatForm,#dmForm,#srvForm{grid-template-columns:auto minmax(0,1fr) auto auto auto auto!important}
+#chatForm>.cmp-mic,#dmForm>.cmp-mic,#srvForm>.cmp-mic{grid-column:4;order:4;border-radius:0}
+#chatForm>.cmp-gift,#dmForm>.cmp-gift,#srvForm>.cmp-gift{grid-column:5;order:5}
+#chatForm>button[type=submit],#dmForm>button[type=submit],#srvForm>button[type=submit]{grid-column:6;order:6}
+.cmp-mic{background:var(--raise);font-size:17px}
+.cmp-mic.rec{background:#dc2626;color:#fff;font-size:13px;font-weight:700;min-width:74px;animation:recp 1s infinite}
+@keyframes recp{50%{opacity:.7}}
+.voice-msg{display:flex;align-items:center;gap:10px;min-width:210px;max-width:320px;padding:6px 8px;border-radius:14px;background:var(--raise2)}
+.voice-play{width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;color:#fff;background:var(--btn-grad);font-size:14px;flex:none}
+.voice-bar{flex:1;height:6px;border-radius:3px;background:#ffffff26;cursor:pointer;overflow:hidden}
+.voice-bar i{display:block;height:100%;width:0;background:var(--accent-hi)}
+.voice-time{font-size:12px;color:var(--muted);min-width:34px;text-align:right}
+@media(max-width:760px){#chatForm>button[type=submit],#dmForm>button[type=submit],#srvForm>button[type=submit]{grid-column:5!important;order:5}
+#chatForm>.cmp-mic,#dmForm>.cmp-mic,#srvForm>.cmp-mic{background:none;min-width:36px}.cmp-mic.rec{background:#dc2626;min-width:70px;border-radius:18px}}
+
+/* V24: голосовые комнаты */
+.vr-card{display:grid;gap:10px;margin:12px 0;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.vr-card.hidden{display:none}
+.vr-title{color:var(--text);font-size:16px}
+.vr-list{display:flex;flex-wrap:wrap;gap:8px}
+.vr-chip{padding:6px 12px;border-radius:999px;background:var(--raise2);color:var(--text);font-size:14px}
+.vr-chip.me{background:var(--btn-grad)}
+.vr-btns{display:flex;gap:8px;flex-wrap:wrap}
+.vr-bar{bottom:90px}
+@media(max-width:760px){.vr-bar{bottom:calc(150px + env(safe-area-inset-bottom))}}
+
+.mic-banner{position:fixed;top:12px;left:12px;right:12px;margin:0 auto;width:max-content;box-sizing:border-box;z-index:90;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:min(680px,calc(100vw - 24px));padding:12px 16px;border-radius:16px;background:var(--panel2);border:1px solid var(--line);box-shadow:0 10px 40px #000a;color:var(--text);font-size:14px}
+.mic-banner.hidden{display:none}.mic-banner .msg{flex-basis:100%;text-align:center}
+
+/* V25: видео и экран */
+.call-b.on,.vr-btns .btn.on{background:var(--btn-grad);color:#fff}
+.call-stage{position:fixed;right:18px;bottom:96px;z-index:79;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));width:min(560px,calc(100vw - 24px));max-height:60vh;overflow:auto}
+.call-stage.hidden,.vr-videos.hidden{display:none}
+.vr-videos{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.vtile{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9;border:1px solid var(--line)}
+.vtile video{width:100%;height:100%;object-fit:contain;background:#000}
+.vtile.mine video{transform:none}
+.vtile span{position:absolute;left:8px;bottom:6px;padding:2px 8px;border-radius:8px;background:#000a;color:#fff;font-size:12px}
+@media(max-width:760px){.call-stage{left:12px;right:12px;width:auto;bottom:calc(160px + env(safe-area-inset-bottom))}}
+
+/* V26: статусы и игры */
+.st-cards{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.st-card{padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font:inherit}
+.st-card.on{border-color:var(--accent-hi);background:var(--tabon)}
+.pf-games{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.pf-playing{flex-basis:100%;color:var(--text);font-weight:600}
+.pf-game{padding:5px 12px;border-radius:999px;background:var(--raise2);color:var(--text);font-size:13px}
+
