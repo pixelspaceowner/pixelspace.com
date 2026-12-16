@@ -130,6 +130,7 @@ let feedLimit = FEED_STEP, feedPosts = [], feedLikes = new Map(), feedComments =
 const canModerateFeed = () => REPORT_ROLES.includes(staffRole);
 async function loadFeed(){
   if (!sb || !session || feedBusy) return;
+  refreshTopBal(); loadMissions();
   feedBusy = true;
   try {
     const { data, error } = await sb.from("posts").select("id,user_id,content,created_at,media_path,media_kind,media_w,media_h").order("created_at", { ascending: false }).limit(feedLimit);
@@ -174,7 +175,9 @@ function renderFeed(){
     colorName(who, post.user_id); who.dataset.uidCard = post.user_id; who.classList.add("clickable");
     const time = document.createElement("time");
     time.textContent = fmtDT(post.created_at);
-    head.append(who, time);
+    const av = document.createElement("span");
+    av.className = "post-av"; av.setAttribute("aria-hidden", "true"); av.textContent = authorName(post.user_id).slice(0, 1).toUpperCase();
+    head.append(av, who, time);
     const body = document.createElement("p");
     body.textContent = post.content;
     const likes = feedLikes.get(post.id) || [], comments = feedComments.get(post.id) || [];

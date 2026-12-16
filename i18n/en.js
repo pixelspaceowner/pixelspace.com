@@ -1406,4 +1406,17 @@ I18N.en = {"Неверная почта или пароль.":"Incorrect email o
 "YouTube не загрузился. Проверь интернет или открой сайт по https.":"YouTube didn't load. Check your connection or open the site over https.",
 "Выбрать у себя файл «":"Pick your file “",
 "Друг включил свой файл. Открой такой же у себя — просмотр синхронизируется.":"Your friend opened their file. Open the same one on your side and playback will sync.",
-"Это видео не открывается по ссылке. Нужна прямая ссылка на файл mp4/webm.":"This video can't be opened from the link. Use a direct link to an mp4/webm file."};
+"Это видео не открывается по ссылке. Нужна прямая ссылка на файл mp4/webm.":"This video can't be opened from the link. Use a direct link to an mp4/webm file.",
+"Новый пост":"New post",
+"Все разделы":"All sections",
+"В магазин":"To the shop",
+"Пригласи друга":"Invite a friend",
+"Скопировать ссылку":"Copy link",
+"Пригласи 1 друга":"Invite 1 friend",
+"Пригласи 20 друзей":"Invite 20 friends",
+"Пригласи 50 друзей":"Invite 50 friends",
+"скоро":"soon",
+"Поздравляем!":"Congratulations!",
+"Ты получаешь":"You get",
+"Баланс PixelCoins":"PixelCoins balance"
+};

@@ -1406,4 +1406,17 @@ I18N.pl = {"Неверная почта или пароль.":"Nieprawidłowy e-
 "YouTube не загрузился. Проверь интернет или открой сайт по https.":"YouTube się nie załadował. Sprawdź internet lub otwórz stronę przez https.",
 "Выбрать у себя файл «":"Wybierz u siebie plik „",
 "Друг включил свой файл. Открой такой же у себя — просмотр синхронизируется.":"Znajomy włączył swój plik. Otwórz taki sam u siebie — oglądanie się zsynchronizuje.",
-"Это видео не открывается по ссылке. Нужна прямая ссылка на файл mp4/webm.":"Tego wideo nie da się otworzyć z linku. Potrzebny bezpośredni link do pliku mp4/webm."};
+"Это видео не открывается по ссылке. Нужна прямая ссылка на файл mp4/webm.":"Tego wideo nie da się otworzyć z linku. Potrzebny bezpośredni link do pliku mp4/webm.",
+"Новый пост":"Nowy post",
+"Все разделы":"Wszystkie działy",
+"В магазин":"Do sklepu",
+"Пригласи друга":"Zaproś znajomego",
+"Скопировать ссылку":"Skopiuj link",
+"Пригласи 1 друга":"Zaproś 1 znajomego",
+"Пригласи 20 друзей":"Zaproś 20 znajomych",
+"Пригласи 50 друзей":"Zaproś 50 znajomych",
+"скоро":"wkrótce",
+"Поздравляем!":"Gratulacje!",
+"Ты получаешь":"Otrzymujesz",
+"Баланс PixelCoins":"Saldo PixelCoins"
+};

@@ -1,0 +1,72 @@
+/* V47: тема «Pixel Night» по макету + новые блоки (лента, окно награды, меню телефона) */
+:root[data-theme=night]{--bg0:#07050e;--panel:#100b20;--panelA:#171030;--panel2:#0d0919;--card:#171030;--raise:#171030;--raise2:#221a3d;--inp:#0d0919;--bubble:#171030;--line:#a855f733;--text:#fff;--muted:#a69fc9;--nick:#c4a6ff;--white:#fff;--accent:#6d28d9;--accent-hi:#a855f7;--btn-grad:linear-gradient(180deg,#8b3cf0 0%,#7c2ee6 48%,#6d28d9 52%,#5b21b6 100%);--act-grad:linear-gradient(90deg,#8b3cf073,#8b3cf00d);--glow1:#2a1260;--glow2:#1d0b45;--tabon:#2a1260;--tabon2:#35187a;--linkc:#c4a6ff;--hov:#ffffff0a;--navtxt:#a69fc9;--logo-grad:linear-gradient(90deg,#fff,#fff)}
+[data-theme=night] body{font-family:Manrope,"Inter",sans-serif;background:radial-gradient(ellipse at 20% -10%,#2a1260 0%,transparent 45%),radial-gradient(ellipse at 100% 100%,#1d0b45 0%,transparent 40%),#07050e;background-attachment:fixed}
+[data-theme=night] header{background:none;border:0}
+[data-theme=night] nav button{font-size:14px;font-weight:700;border-radius:12px;min-height:44px}
+[data-theme=night] nav button.active{box-shadow:inset 3px 0 0 #a855f7}
+[data-theme=night] nav button.active::before{display:none}
+/* карточка со срезанными углами; рамку рисуют псевдоэлементы, чтобы не обрезать всплывающие меню */
+[data-theme=night] :is(.card,.hero,.post,.rw-box,.side-card){--cut:18px;--fill:linear-gradient(160deg,#171030,#0d0919);position:relative;isolation:isolate;background:none;border:0;border-radius:0;box-shadow:none}
+[data-theme=night] :is(.card,.hero,.post,.rw-box,.side-card)::before,[data-theme=night] :is(.card,.hero,.post,.rw-box,.side-card)::after{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+[data-theme=night] :is(.card,.hero,.post,.rw-box,.side-card)::before{background:linear-gradient(150deg,#a855f78c,#6d28d924 45%,#a855f752)}
+[data-theme=night] :is(.card,.hero,.post,.rw-box,.side-card)::after{inset:1px;background:var(--fill)}
+[data-theme=night] .hero{--fill:linear-gradient(135deg,#6d28d9,#3b1280 70%,#1c0b45)}
+[data-theme=night] .btn{font-weight:800;min-height:38px}
+[data-theme=night] .btn.primary{min-height:44px;padding-inline:28px;border-radius:0;box-shadow:none;background:var(--btn-grad);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+[data-theme=night] .btn.primary.small{min-height:34px;padding-inline:18px}
+[data-theme=night] .btn.gold{min-height:44px;padding-inline:28px;border-radius:0;color:#1c0b45;background:linear-gradient(180deg,#fde68a,#fbbf24 50%,#f59e0b);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+[data-theme=night] .q-bar{height:10px;border-radius:9px;background:#221a3d;overflow:hidden}
+[data-theme=night] .q-bar i{display:block;height:100%;background:repeating-linear-gradient(135deg,#a855f7 0 7px,#7c3aed 7px 14px)}
+/* лента */
+.feed-layout{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.feed-main{flex:999 1 460px;min-width:0;display:grid;gap:18px}
+.feed-side{flex:1 1 300px;max-width:340px;display:grid;gap:18px}
+.feed-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.feed-head h1{margin:0}
+#postForm:not(.open){display:none}
+.post-av{width:42px;height:42px;border-radius:14px;background:linear-gradient(140deg,#a855f7,#4c1d95);color:#fff;display:grid;place-items:center;font-weight:800}
+.post .row{justify-content:flex-start}.post .row time{margin-left:auto}
+[data-theme=night] .feed-main>.card{padding:0}
+[data-theme=night] .feed-main>.card::before,[data-theme=night] .feed-main>.card::after{display:none}
+[data-theme=night] .post{padding:22px}
+.coin-dot{display:inline-block;width:18px;height:18px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b 70%);box-shadow:0 0 10px #fbbf2480}
+.bal-card p{margin:0;font-size:13px}.bal-card strong{display:flex;align-items:center;gap:10px;font-size:38px;margin:6px 0 14px}
+[data-theme=night] .bal-card{--fill:linear-gradient(135deg,#6d28d9,#3b1280 70%,#1c0b45);color:#fff}
+[data-theme=night] .bal-card p{color:#e4d8ff}
+.invite-card{display:grid;gap:18px}.invite-card h2{margin:0;font-size:18px}
+#missions{display:grid;gap:18px}.mission{display:grid;gap:8px}
+.mission>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}
+.mission b{color:#fbbf24;white-space:nowrap}.mission small{color:var(--muted);font-size:12px}
+.mission .q-bar{height:10px;border-radius:9px;background:#221a3d;overflow:hidden}.mission .q-bar i{display:block;height:100%;background:repeating-linear-gradient(135deg,#a855f7 0 7px,#7c3aed 7px 14px)}
+/* окно награды */
+.reward-pop{position:fixed;inset:0;z-index:80;background:#07050ef2;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:32px;overflow:hidden}
+.reward-pop>*{position:relative}.reward-pop h2{margin:0;font-size:30px;color:#fff}.reward-pop p{margin:0}
+.reward-pop .rays{position:absolute;width:900px;height:900px;left:calc(50% - 450px);top:calc(50% - 560px);border-radius:50%;background:repeating-conic-gradient(rgba(168,85,247,.22) 0 8deg,transparent 8deg 20deg);-webkit-mask-image:radial-gradient(circle,#000 10%,transparent 62%);mask-image:radial-gradient(circle,#000 10%,transparent 62%)}
+.reward-pop .cup{width:190px;height:190px;filter:drop-shadow(0 0 30px #fbbf2473);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M28 14h44v24c0 14-10 24-22 24S28 52 28 38z' fill='%23fbbf24'/%3E%3Cpath d='M28 22H14c0 14 7 22 17 23M72 22h14c0 14-7 22-17 23' stroke='%23f59e0b' stroke-width='6' fill='none'/%3E%3Cpath d='M44 60h12v16H44zM30 76h40v10H30z' fill='%23f59e0b'/%3E%3Cpath d='M38 18h8v28c-5-3-8-9-8-15z' fill='%23fde68a'/%3E%3C/svg%3E") center/contain no-repeat}
+.reward-pop .sum{display:flex;gap:10px;align-items:center;font-size:56px;font-weight:800;color:#fbbf24}
+.reward-pop .btn{width:240px;min-height:52px;margin-top:22px;background:linear-gradient(180deg,#8b3cf0,#7c2ee6 48%,#6d28d9 52%,#5b21b6);color:#fff;border-radius:0;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+/* телефон */
+.phone-top,.star-btn{display:none!important}
+@media(max-width:760px){
+  .feed-side{order:-1;max-width:none;flex-basis:100%}
+  .feed-main{flex-basis:100%}
+  [data-theme=night] :is(.bal-card,.invite-card){padding:24px}
+  [data-theme=night] :is(.card,.hero){padding:18px}
+  [data-theme=night] :is(#chat,#dm) .card{padding:0}
+  [data-theme=night] :is(#chat,#dm) .card::before,[data-theme=night] :is(#chat,#dm) .card::after{display:none}
+  [data-theme=night] .phone-top:not(.hidden){display:flex!important;justify-content:space-between;align-items:center;gap:10px;padding:6px 4px 14px}
+  .phone-top strong{font-size:21px;margin-right:auto}.phone-top i:not(.coin-dot){color:#a855f7;font-style:normal;margin-right:8px}
+  .phone-top button{font:inherit;color:#fff;background:none;border:0;cursor:pointer;min-height:44px;min-width:44px}
+  .phone-top .pill{display:flex;align-items:center;gap:8px;border:1px solid #4c2a92;border-radius:99px;padding:6px 14px;font-weight:800;min-height:36px}
+  [data-theme=night] header{background:#100b20!important;border-top:1px solid #3a2170;overflow:visible!important;max-height:none!important}
+  [data-theme=night] header nav{overflow:visible!important;justify-content:space-around;align-items:center}
+  [data-theme=night] header nav button.active{background:none;color:#c4a6ff;box-shadow:none}
+  [data-theme=night] header:has([data-page=feed]:not(.hidden)) nav button{order:9;flex:1 1 0!important;min-width:0!important;font-size:11px;padding:4px 0!important}
+  [data-theme=night] body:not(.more-open) header:has([data-page=feed]:not(.hidden)) nav button:not([data-page=feed],[data-page=friends],[data-page=servers],[data-page=rewards],#starBtn){display:none!important}
+  [data-theme=night] nav [data-page=feed]{order:1!important}[data-theme=night] nav [data-page=friends]{order:2!important}[data-theme=night] nav [data-page=servers]{order:4!important}[data-theme=night] nav [data-page=rewards]{order:5!important}
+  [data-theme=night] header nav #starBtn:not(.hidden){display:flex!important;order:3!important;flex:0 0 62px!important;width:62px!important;height:62px!important;margin:-30px 4px 0!important;padding:0!important;border-radius:50%;background:linear-gradient(180deg,#a855f7,#5b21b6);box-shadow:0 0 28px #8b3cf0;border:4px solid #07050e;color:#fff;font-size:28px}
+  [data-theme=night] body.more-open header nav{display:grid!important;grid-template-columns:repeat(4,1fr);max-height:70dvh;overflow-y:auto!important}
+  [data-theme=night] body.more-open header nav #starBtn,[data-theme=night] body.more-open header nav .nav-sep{display:none!important}
+}
+@media(max-width:760px){[data-theme=night] header .nav,[data-theme=night] header{overflow:visible!important}}
+@media(max-width:760px){[data-theme=night] header nav{-webkit-mask-image:none!important;mask-image:none!important}}

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
 <meta name="description" content="PixelSpace — социальная сеть для геймеров: чат, друзья, серверы, боты, лента и PixelCoins. Your world. Your space.">
 <meta name="theme-color" content="#14152e">
 <link rel="manifest" href="manifest.webmanifest">
@@ -17,13 +17,14 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b3fd0'/%3E%3Cpath d='M32 12l6 14 14 6-14 6-6 14-6-14-14-6 14-6z' fill='white'/%3E%3C/svg%3E">
 <title>PixelSpace</title>
-<script>try{var __p=JSON.parse(localStorage.getItem("ps_prefs")||"{}");document.documentElement.dataset.theme=["dark","violet","light"].indexOf(__p.theme)>=0?__p.theme:"violet"}catch(e){document.documentElement.dataset.theme="violet"}</script>
-<link rel="stylesheet" href="css/01-base.css?v=46">
-<link rel="stylesheet" href="css/02-theme.css?v=46">
-<link rel="stylesheet" href="css/03-mobile.css?v=46">
-<link rel="stylesheet" href="css/04-calls-voice.css?v=46">
-<link rel="stylesheet" href="css/05-community.css?v=46">
-<link rel="stylesheet" href="css/06-games-clips.css?v=46">
+<script>try{var __p=JSON.parse(localStorage.getItem("ps_prefs")||"{}"),__t=__p.theme;if(!__p.v47&&__t==="violet")__t="night";document.documentElement.dataset.theme=["night","dark","violet","light"].indexOf(__t)>=0?__t:"night"}catch(e){document.documentElement.dataset.theme="night"}</script>
+<link rel="stylesheet" href="css/01-base.css?v=47">
+<link rel="stylesheet" href="css/02-theme.css?v=47">
+<link rel="stylesheet" href="css/03-mobile.css?v=47">
+<link rel="stylesheet" href="css/04-calls-voice.css?v=47">
+<link rel="stylesheet" href="css/05-community.css?v=47">
+<link rel="stylesheet" href="css/06-games-clips.css?v=47">
+<link rel="stylesheet" href="css/07-night.css?v=47">
 </head>
 <body>
 <noscript><p style="padding:16px;color:#fff">JavaScript is required · Wymagany JavaScript · Нужен включённый JavaScript.</p></noscript>
@@ -32,23 +33,24 @@
 <header><div id="rail" class="rail hidden" aria-label="Мои серверы"></div><div class="nav">
   <div class="logo"><svg class="logo-ic" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b78cff"/><stop offset="1" stop-color="#5a1fd6"/></linearGradient></defs><ellipse cx="24" cy="26" rx="21" ry="7" transform="rotate(-18 24 26)" fill="none" stroke="#a97bff" stroke-width="3" opacity=".9"/><circle cx="24" cy="24" r="12" fill="url(#pg)"/><path d="M8 33c10 5 26-1 33-12" fill="none" stroke="#e6d6ff" stroke-width="3" stroke-linecap="round"/></svg><span class="logo-t">PixelSpace</span><button type="button" id="navCollapse" class="nav-collapse" aria-label="Свернуть меню" title="Свернуть меню">«</button></div>
   <nav aria-label="Главное меню">
+    <button data-page="feed" data-auth="in" class="hidden"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h12a2 2 0 0 1 2 2v13H6a2 2 0 0 1-2-2zM18 9h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2M8 9h6M8 13h6M8 17h4"/></svg><span class="nl">Лента</span></button>
+    <button data-page="friends" id="friendsNav" data-auth="in" class="hidden"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.7 3.5 2.6 3.5 5.7"/></svg><span class="nl">Друзья</span><span class="nbadge hidden" id="friendsBadge"></span></button>
+    <button data-page="servers" data-auth="in" class="hidden"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><span class="nl">Серверы</span></button>
+    <button data-page="lfg" data-auth="in" class="hidden"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg><span class="nl">Тиммейты</span></button>
+    <button data-page="rewards" data-auth="in" class="hidden"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg><span class="nl">Награды</span></button>
+    <button data-page="wallet" data-auth="in" class="hidden"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><path d="M16 14.5h.01"/></svg><span class="nl">Кошелёк</span></button>
+    <button type="button" id="starBtn" class="star-btn hidden" data-auth="in" aria-label="Награды">★</button>
     <button data-page="home" class="active" aria-current="page"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span class="nl">Главная</span></button>
     <button data-page="login" data-auth="out"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span class="nl">Вход</span></button>
     <button data-page="register" data-auth="out"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M19 8v6M16 11h6"/></svg><span class="nl">Регистрация</span></button>
     <button data-page="chat"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1.1-4.2A8 8 0 1 1 21 12z"/></svg><span class="nl">Чаты</span></button>
-    <button data-page="servers" data-auth="in" class="hidden"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><span class="nl">Серверы</span></button>
-    <button data-page="friends" id="friendsNav" data-auth="in" class="hidden"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.7 3.5 2.6 3.5 5.7"/></svg><span class="nl">Друзья</span><span class="nbadge hidden" id="friendsBadge"></span></button>
     <button data-page="groups" data-auth="in" class="hidden"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20a6 6 0 0 1 12 0M10 20a6 6 0 0 1 12 0"/></svg><span class="nl">Группы</span></button>
-    <button data-page="feed" data-auth="in" class="hidden"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h12a2 2 0 0 1 2 2v13H6a2 2 0 0 1-2-2zM18 9h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2M8 9h6M8 13h6M8 17h4"/></svg><span class="nl">Лента</span></button>
-    <button data-page="lfg" data-auth="in" class="hidden"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg><span class="nl">Тиммейты</span></button>
     <button data-page="games" data-auth="in" class="hidden"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg><span class="nl">Игры</span></button>
     <button data-page="tournaments" data-auth="in" class="hidden"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v6H4zM4 14h4v6H4zM8 7h4v10H8M12 12h4M16 9h4v6h-4z"/></svg><span class="nl">Турниры</span></button>
     <button data-page="clips" data-auth="in" class="hidden"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/><circle cx="8" cy="9" r="1.5" fill="currentColor"/></svg><span class="nl">Клипы</span></button>
     <button data-page="shop" data-auth="in" class="hidden"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h9.4a1 1 0 0 0 1-.8L21 7H6"/></svg><span class="nl">Магазин</span><span class="ndot" aria-hidden="true"></span></button>
-    <button data-page="rewards" data-auth="in" class="hidden"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg><span class="nl">Награды</span></button>
     <button data-page="bots" data-auth="in" class="hidden"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 5v3M9 13h.01M15 13h.01M9 17h6"/><circle cx="12" cy="4" r="1"/></svg><span class="nl">Боты</span></button>
     <div data-auth="in" class="nav-sep hidden"><span>Ещё</span></div>
-    <button data-page="wallet" data-auth="in" class="hidden"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><path d="M16 14.5h.01"/></svg><span class="nl">Кошелёк</span></button>
     <button data-page="market" data-auth="in" class="hidden"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><path d="M7.5 7.5h.01"/></svg><span class="nl">Рынок ников</span></button>
     <button data-page="dev"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg><span class="nl">Разработчикам</span></button>
     <button data-page="settings"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="nl">Настройки</span></button>
@@ -59,6 +61,7 @@
   <div id="navPromo" class="nav-promo hidden"><svg class="crown" viewBox="0 0 64 48" aria-hidden="true"><defs><linearGradient id="cr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c99bff"/><stop offset="1" stop-color="#6c2be0"/></linearGradient></defs><path d="M4 40L8 10l15 15L32 4l9 21L56 10l4 30z" fill="url(#cr)"/><rect x="5" y="40" width="54" height="6" rx="2" fill="#8d4bff"/></svg><h4>Premium ★</h4><p>Больше возможностей в PixelSpace!</p><button type="button" class="btn primary wide" id="navPromoBtn">Улучшить</button></div>
 </div></header>
 <main>
+  <div id="phoneTop" class="phone-top hidden" data-auth="in"><button type="button" id="moreBtn" class="more-btn" aria-label="Все разделы" title="Все разделы" aria-expanded="false">☰</button><strong><i>✦</i>PixelSpace</strong><button type="button" class="pill" id="phoneCoins" title="Кошелёк"><i class="coin-dot" aria-hidden="true"></i><span class="js-bal">—</span></button></div>
   <div id="topbar" class="topbar hidden">
     <form id="topSearch" class="top-search" novalidate role="search"><span class="ts-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><input id="topSearchInput" type="search" maxlength="24" autocomplete="off" autocapitalize="off" placeholder="Поиск в PixelSpace…" aria-label="Поиск"></form>
     <div class="top-actions"><div class="bell-wrap"><button type="button" id="topBell" class="icon-btn" title="Уведомления" aria-label="Уведомления"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bell-badge hidden" id="bellBadge"></span></button><div id="bellMenu" class="bell-menu hidden"></div></div>
@@ -552,7 +555,7 @@
           </div>
           <div class="set-panel" data-tab="look">
             <h2 class="section-title">Тема</h2>
-            <div class="theme-cards"><button type="button" class="theme-card" data-theme-pick="dark"><span class="th-prev th-dark"></span><span class="th-lab">🌙 Тёмная</span></button><button type="button" class="theme-card" data-theme-pick="violet"><span class="th-prev th-violet"></span><span class="th-lab">🟣 Фиолетовая</span></button><button type="button" class="theme-card" data-theme-pick="light"><span class="th-prev th-light"></span><span class="th-lab">☀️ Светлая</span></button></div>
+            <div class="theme-cards"><button type="button" class="theme-card" data-theme-pick="night"><span class="th-prev th-night"></span><span class="th-lab">✦ Pixel Night</span></button><button type="button" class="theme-card" data-theme-pick="dark"><span class="th-prev th-dark"></span><span class="th-lab">🌙 Тёмная</span></button><button type="button" class="theme-card" data-theme-pick="violet"><span class="th-prev th-violet"></span><span class="th-lab">🟣 Фиолетовая</span></button><button type="button" class="theme-card" data-theme-pick="light"><span class="th-prev th-light"></span><span class="th-lab">☀️ Светлая</span></button></div>
             <h2 class="section-title">Оформление</h2>
       <div class="set-row"><label for="prefFont">Размер текста</label>
         <select id="prefFont" class="set-sel"><option value="small">Мелкий</option><option value="normal">Обычный</option><option value="large">Крупный</option></select></div>
@@ -635,8 +638,10 @@
 
   <!-- Лента сообщества (V16) -->
   <section id="feed" class="page">
+    <div class="feed-layout">
+    <div class="feed-main">
+      <div class="feed-head"><h1>Лента сообщества</h1><button type="button" class="btn primary" id="newPostBtn" aria-controls="postForm">Новый пост</button></div>
     <div class="card">
-      <h1>Лента сообщества 📰</h1>
       <form id="postForm" novalidate>
         <label>Что нового?
           <textarea id="postInput" maxlength="500" placeholder="Поделись новостью, скрином или идеей…"></textarea>
@@ -650,6 +655,12 @@
         <button class="btn" type="button" id="feedMore">Показать ещё</button>
         <button class="btn" type="button" id="feedRefresh">Обновить</button>
       </div>
+    </div>
+    </div>
+    <aside class="feed-side">
+      <div class="card bal-card"><p>Баланс PixelCoins</p><strong><i class="coin-dot" aria-hidden="true"></i><span class="js-bal">—</span></strong><button type="button" class="btn gold" id="balShop">В магазин</button></div>
+      <div class="card invite-card"><h2>Пригласи друга</h2><div id="missions"></div><button type="button" class="btn primary" id="inviteCopy">Скопировать ссылку</button></div>
+    </aside>
     </div>
   </section>
 
@@ -1164,35 +1175,35 @@
     </form>
   </div>
 </div>
-<footer>PixelSpace v46 · Your world. Your space.</footer>
+<footer>PixelSpace v47 · Your world. Your space.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="i18n/pl.js?v=46"></script>
-<script src="i18n/en.js?v=46"></script>
-<script src="js/00-i18n.js?v=46"></script>
-<script src="js/01-core.js?v=46"></script>
-<script src="js/02-shell.js?v=46"></script>
-<script src="js/03-calls.js?v=46"></script>
-<script src="js/04-voice.js?v=46"></script>
-<script src="js/05-status-lfg-events.js?v=46"></script>
-<script src="js/06-chat-media.js?v=46"></script>
-<script src="js/07-rewards.js?v=46"></script>
-<script src="js/08-security-pwa.js?v=46"></script>
-<script src="js/09-server-tools.js?v=46"></script>
-<script src="js/10-groups.js?v=46"></script>
-<script src="js/11-profile-games.js?v=46"></script>
-<script src="js/12-tournaments-season.js?v=46"></script>
-<script src="js/13-search-clips.js?v=46"></script>
-<script src="js/14-watch-minigames.js?v=46"></script>
-<script src="js/15-server-extras.js?v=46"></script>
-<script src="js/16-support-auth-profile.js?v=46"></script>
-<script src="js/17-chat.js?v=46"></script>
-<script src="js/18-friends-dm.js?v=46"></script>
-<script src="js/19-archive-market-feed.js?v=46"></script>
-<script src="js/20-wallet-bots.js?v=46"></script>
-<script src="js/21-moderation.js?v=46"></script>
-<script src="js/22-servers.js?v=46"></script>
-<script src="js/23-appeals-account.js?v=46"></script>
-<script src="js/24-start-admin.js?v=46"></script>
+<script src="i18n/pl.js?v=47"></script>
+<script src="i18n/en.js?v=47"></script>
+<script src="js/00-i18n.js?v=47"></script>
+<script src="js/01-core.js?v=47"></script>
+<script src="js/02-shell.js?v=47"></script>
+<script src="js/03-calls.js?v=47"></script>
+<script src="js/04-voice.js?v=47"></script>
+<script src="js/05-status-lfg-events.js?v=47"></script>
+<script src="js/06-chat-media.js?v=47"></script>
+<script src="js/07-rewards.js?v=47"></script>
+<script src="js/08-security-pwa.js?v=47"></script>
+<script src="js/09-server-tools.js?v=47"></script>
+<script src="js/10-groups.js?v=47"></script>
+<script src="js/11-profile-games.js?v=47"></script>
+<script src="js/12-tournaments-season.js?v=47"></script>
+<script src="js/13-search-clips.js?v=47"></script>
+<script src="js/14-watch-minigames.js?v=47"></script>
+<script src="js/15-server-extras.js?v=47"></script>
+<script src="js/16-support-auth-profile.js?v=47"></script>
+<script src="js/17-chat.js?v=47"></script>
+<script src="js/18-friends-dm.js?v=47"></script>
+<script src="js/19-archive-market-feed.js?v=47"></script>
+<script src="js/20-wallet-bots.js?v=47"></script>
+<script src="js/21-moderation.js?v=47"></script>
+<script src="js/22-servers.js?v=47"></script>
+<script src="js/23-appeals-account.js?v=47"></script>
+<script src="js/24-start-admin.js?v=47"></script>
 </body>
 </html>

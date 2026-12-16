@@ -190,7 +190,7 @@ async function loadReferrals(){
   (data || []).forEach(r => { const x = document.createElement("div"); x.className = "lb-row"; x.append(Object.assign(document.createElement("span"), { className: "lb-name", textContent: (r.display_name || r.username) }), Object.assign(document.createElement("small"), { textContent: _t("Ур.") + " " + r.level + (r.rewarded ? " · ✓" : r.ready ? " · 🎁" : "") })); list.appendChild(x); });
   if (!(data || []).length) { const e = document.createElement("small"); e.className = "hint"; e.textContent = _t("Пока никого не пригласил."); list.appendChild(e); }
   box.appendChild(list);
-  if ((data || []).some(r => r.ready && !r.rewarded)) box.appendChild(mkBtn("🎁 " + _t("Забрать награды"), "primary", async () => { const { data: n, error } = await sb.rpc("claim_referrals"); if (error) return toast(friendlyError(error)); toast(_t("Получено наград: ") + n); refreshTopBal(); loadReferrals(); }));
+  if ((data || []).some(r => r.ready && !r.rewarded)) box.appendChild(mkBtn("🎁 " + _t("Забрать награды"), "primary", async () => { const { data: n, error } = await sb.rpc("claim_referrals"); if (error) return toast(friendlyError(error)); if (n) rewardPop(n * 200); refreshTopBal(); loadReferrals(); }));
 }
 
 

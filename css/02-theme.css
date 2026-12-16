@@ -186,7 +186,7 @@ input,textarea,select{background:var(--inp);border:1px solid var(--line);color:v
 :root[data-theme=light] .lang-card.on{background:linear-gradient(90deg,#d9c8ff,#e9deff);color:#1d1342}
 .flag{width:56px;height:38px;border-radius:6px;flex:0 0 auto;box-shadow:0 0 0 1px #ffffff22}
 .lc-t{display:grid}.lc-t small{color:var(--muted)}
-.theme-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:520px;margin:10px 0 16px}
+.theme-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:520px;margin:10px 0 16px}
 .theme-card{display:grid;gap:8px;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--raise);color:var(--text);cursor:pointer;font:inherit}
 .theme-card.on{border-color:#9b6cff;background:var(--tabon);box-shadow:0 0 0 1px #9b6cff88}
 .th-prev{height:58px;border-radius:10px;border:1px solid #ffffff22}
@@ -321,3 +321,4 @@ body.nav-collapsed .nav{flex-basis:96px;width:96px}
 .logo{padding:16px 12px 10px;font-size:23px;white-space:nowrap}
 .logo-ic{width:42px;height:42px}
 
+.th-night{background:linear-gradient(135deg,#07050e,#8b3cf0)}

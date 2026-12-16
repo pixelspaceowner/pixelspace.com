@@ -14,7 +14,7 @@ async function loadWallet(){
   try { renderStreakUi(); } catch (e) {}
   if (w.error) { say(msg, friendlyError(w.error)); return; }
   walletData = Array.isArray(w.data) ? w.data[0] : w.data;
-  if (walletData && walletData.balance !== undefined) $("topBal").textContent = String(Number(walletData.balance));
+  if (walletData && walletData.balance !== undefined) setBal(walletData.balance);
   const [shop, items, tx] = await Promise.all([
     sb.from("shop_items").select("id,name,description,price,badge,kind,value").eq("hidden", false).order("sort"),
     sb.from("user_items").select("item_id"),

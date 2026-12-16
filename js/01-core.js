@@ -271,14 +271,16 @@ function updateNav(){
 
 /* ---------- Настройки (V18.3) ---------- */
 const PREF_KEY = "ps_prefs";
-const PREF_DEFAULT = { font: "normal", compact: false, calm: false, sound: false, theme: "violet", notify: false };
+const PREF_DEFAULT = { font: "normal", compact: false, calm: false, sound: false, theme: "night", notify: false, v47: true };
 let prefs = Object.assign({}, PREF_DEFAULT);
 let mySettings = { show_online: true, allow_friend_requests: true };
 function loadPrefs(){
   try { prefs = Object.assign({}, PREF_DEFAULT, JSON.parse(localStorage.getItem(PREF_KEY) || "{}")); }
   catch (e) { prefs = Object.assign({}, PREF_DEFAULT); }
   if (!["small","normal","large"].includes(prefs.font)) prefs.font = "normal";
-  if (!["dark","violet","light"].includes(prefs.theme)) prefs.theme = "violet";
+  let old = null; try { old = JSON.parse(localStorage.getItem(PREF_KEY) || "null"); } catch (e) {}
+  if (old && !old.v47 && prefs.theme === "violet") prefs.theme = "night";
+  if (!["night","dark","violet","light"].includes(prefs.theme)) prefs.theme = "night";
 }
 function savePrefs(){ try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (e) {} }
 function applyPrefs(){

@@ -382,12 +382,17 @@ function stopPresence(){
   if (typingSrv) { typingSrv.close(); typingSrv = null; }
 }
 /* ---------- V20: верхняя панель, онлайн-список ---------- */
+function setBal(v){
+  const n = String(Number(v));
+  $("topBal").textContent = n;
+  document.querySelectorAll(".js-bal").forEach(x => { x.textContent = Number(v).toLocaleString("ru-RU"); });
+}
 async function refreshTopBal(){
   if (!sb || !session) return;
   try {
     const r = await sb.rpc("my_wallet");
     const w = r && (Array.isArray(r.data) ? r.data[0] : r.data);
-    if (w && w.balance !== undefined) $("topBal").textContent = String(Number(w.balance));
+    if (w && w.balance !== undefined) setBal(w.balance);
   } catch (e) { /* баланс не критичен */ }
 }
 let onlineAll = false;
