@@ -274,7 +274,32 @@ function updateNav(){
 
 /* ---------- Настройки (V18.3) ---------- */
 const PREF_KEY = "ps_prefs";
-const PREF_DEFAULT = { font: "normal", compact: false, calm: false, sound: false, theme: "night", notify: false, v47: true };
+const PREF_DEFAULT = { font: "normal", compact: false, calm: false, sound: false, theme: "night", notify: false, v47: true, dock: ["feed","friends","servers","rewards"] };
+/* Нижнее меню на телефоне: 4 кнопки на выбор вокруг профиля */
+const DOCK_IDS = ["feed","friends","servers","rewards","chat","groups","lfg","games","tournaments","clips","shop","wallet","home","settings"];
+function dockList(){
+  const d = prefs.dock;
+  return Array.isArray(d) && d.length === 4 && new Set(d).size === 4 && d.every(x => DOCK_IDS.includes(x)) ? d : PREF_DEFAULT.dock;
+}
+function setDock(i, id){
+  const d = dockList().slice(), j = d.indexOf(id);
+  if (j >= 0) d[j] = d[i];
+  d[i] = id; prefs.dock = d; savePrefs(); applyDock();
+}
+function applyDock(){
+  const d = dockList(), label = id => { const s = document.querySelector('header nav button[data-page="' + id + '"] .nl'); return s ? s.textContent : id; };
+  DOCK_IDS.forEach(id => {
+    const b = document.querySelector('header nav button[data-page="' + id + '"]');
+    if (!b || !b.classList) return;
+    const i = d.indexOf(id);
+    b.classList.toggle("dock", i >= 0);
+    if (i >= 0) b.setAttribute("data-dock", String(i + 1)); else b.removeAttribute("data-dock");
+  });
+  document.querySelectorAll("select.dock-sel").forEach((sel, i) => {
+    sel.replaceChildren(...DOCK_IDS.map(id => { const o = document.createElement("option"); o.value = id; o.textContent = label(id); return o; }));
+    sel.value = d[i];
+  });
+}
 let prefs = Object.assign({}, PREF_DEFAULT);
 let mySettings = { show_online: true, allow_friend_requests: true };
 function loadPrefs(){
@@ -287,6 +312,7 @@ function loadPrefs(){
 }
 function savePrefs(){ try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (e) {} }
 function applyPrefs(){
+  try { applyDock(); } catch (e) {}
   try { if (typeof applyAccent === "function") applyAccent(); } catch (e) {}
   const b = document.body;
   if (!b || !b.classList) return;
@@ -339,6 +365,9 @@ function loadSettingsPage(){
   }
 }
 function setupSettings(){
+  document.querySelectorAll("select.dock-sel").forEach((sel, i) => sel.addEventListener("change", () => setDock(i, sel.value)));
+  $("dockReset").addEventListener("click", () => { prefs.dock = PREF_DEFAULT.dock.slice(); savePrefs(); applyDock(); });
+  window.addEventListener("hashchange", applyDock);
   $("prefFont").addEventListener("change", () => { prefs.font = $("prefFont").value; savePrefs(); applyPrefs(); });
   $("prefCompact").addEventListener("change", () => { prefs.compact = $("prefCompact").checked; savePrefs(); applyPrefs(); });
   $("prefCalm").addEventListener("change", () => { prefs.calm = $("prefCalm").checked; savePrefs(); applyPrefs(); });

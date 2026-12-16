@@ -62,8 +62,9 @@
   [data-theme=night] header nav{overflow:visible!important;justify-content:space-around;align-items:center}
   [data-theme=night] header nav button.active{background:none;color:#c4a6ff;box-shadow:none}
   [data-theme=night] header:has([data-page=feed]:not(.hidden)) nav button{order:9;flex:1 1 0!important;min-width:0!important;font-size:11px;padding:4px 0!important}
-  [data-theme=night] body:not(.more-open) header:has([data-page=feed]:not(.hidden)) nav button:not([data-page=feed],[data-page=friends],[data-page=servers],[data-page=rewards],#meBtn){display:none!important}
-  [data-theme=night] nav [data-page=feed]{order:1!important}[data-theme=night] nav [data-page=friends]{order:2!important}[data-theme=night] nav [data-page=servers]{order:4!important}[data-theme=night] nav [data-page=rewards]{order:5!important}
+  [data-theme=night] body:not(.more-open) header:has([data-page=feed]:not(.hidden)) nav button:not(.dock,#meBtn){display:none!important}
+  [data-theme=night] header nav button.dock[data-dock="1"]{order:1!important}[data-theme=night] header nav button.dock[data-dock="2"]{order:2!important}[data-theme=night] header nav button.dock[data-dock="3"]{order:4!important}[data-theme=night] header nav button.dock[data-dock="4"]{order:5!important}
+  :root:not([data-theme=night]) header nav button.dock[data-dock="1"]{order:-5}:root:not([data-theme=night]) header nav button.dock[data-dock="2"]{order:-4}:root:not([data-theme=night]) header nav #meBtn{order:-3}:root:not([data-theme=night]) header nav button.dock[data-dock="3"]{order:-2}:root:not([data-theme=night]) header nav button.dock[data-dock="4"]{order:-1}
   header nav #meBtn:not(.hidden){display:flex!important}
   body:has(#profile.active) header nav #meBtn{color:#c4a6ff}[data-theme=night] body:has(#profile.active) header nav #meBtn{color:#fff;box-shadow:0 0 28px #c4a6ff;border-color:#c4a6ff}
   [data-theme=night] header nav #meBtn:not(.hidden){order:3!important;flex:0 0 62px!important;width:62px!important;height:62px!important;margin:-30px 4px 0!important;padding:0!important;justify-content:center;border-radius:50%;background:linear-gradient(180deg,#a855f7,#5b21b6);box-shadow:0 0 28px #8b3cf0;border:4px solid #07050e;color:#fff}

@@ -1471,5 +1471,12 @@ I18N.pl = {"Неверная почта или пароль.":"Nieprawidłowy e-
 "опубликовал объявление":"opublikował ogłoszenie",
 "убрал объявление":"usunął ogłoszenie",
 "включил функцию":"włączył funkcję",
-"выключил функцию":"wyłączył funkcję"
+"выключил функцию":"wyłączył funkcję",
+"Нижнее меню на телефоне":"Dolne menu na telefonie",
+"Выбери 4 кнопки. Профиль всегда в центре.":"Wybierz 4 przyciski. Profil jest zawsze na środku.",
+"Кнопка слева, 1":"Przycisk po lewej, 1",
+"Кнопка слева, 2":"Przycisk po lewej, 2",
+"Кнопка справа, 1":"Przycisk po prawej, 1",
+"Кнопка справа, 2":"Przycisk po prawej, 2",
+"Вернуть как было":"Przywróć domyślne"
 };

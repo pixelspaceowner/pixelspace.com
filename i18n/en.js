@@ -1471,5 +1471,12 @@ I18N.en = {"Неверная почта или пароль.":"Incorrect email o
 "опубликовал объявление":"published an announcement",
 "убрал объявление":"removed an announcement",
 "включил функцию":"enabled a feature",
-"выключил функцию":"disabled a feature"
+"выключил функцию":"disabled a feature",
+"Нижнее меню на телефоне":"Bottom menu on phone",
+"Выбери 4 кнопки. Профиль всегда в центре.":"Pick 4 buttons. Profile is always in the middle.",
+"Кнопка слева, 1":"Left button 1",
+"Кнопка слева, 2":"Left button 2",
+"Кнопка справа, 1":"Right button 1",
+"Кнопка справа, 2":"Right button 2",
+"Вернуть как было":"Restore default"
 };
