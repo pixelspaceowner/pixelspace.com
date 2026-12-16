@@ -47,6 +47,7 @@ function friendlyError(err){
   if (m.includes("too_many_polls")) return _t("Слишком много опросов за час. Подожди немного.");
   if (m.includes("bad_poll_option")) return _t("Вариант опроса: от 1 до 40 символов.");
   if (m.includes("feature_off")) return _t("Эта функция временно выключена.");
+  if (m.includes("games_limit")) return _t("В библиотеке может быть до 30 игр.");
   if (m.includes("game_played")) return _t("Сегодня уже играл. Приходи завтра!");
   if (m.includes("quest_not_done")) return _t("Задание ещё не выполнено.");
   if (m.includes("quest_claimed")) return _t("Награда уже получена.");

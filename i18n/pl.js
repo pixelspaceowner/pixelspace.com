@@ -1478,5 +1478,15 @@ I18N.pl = {"Неверная почта или пароль.":"Nieprawidłowy e-
 "Кнопка слева, 2":"Przycisk po lewej, 2",
 "Кнопка справа, 1":"Przycisk po prawej, 1",
 "Кнопка справа, 2":"Przycisk po prawej, 2",
-"Вернуть как было":"Przywróć domyślne"
+"Вернуть как было":"Przywróć domyślne",
+"Играю":"Gram",
+"Прошёл":"Ukończone",
+"Хочу":"Chcę zagrać",
+"Здесь пока пусто. Добавь первую игру.":"Na razie pusto. Dodaj pierwszą grę.",
+"Убрать игру из библиотеки: ":"Usunąć grę z biblioteki: ",
+"Название: от 2 до 40 символов, без запятых.":"Nazwa: od 2 do 40 znaków, bez przecinków.",
+"Эта игра уже есть в библиотеке.":"Ta gra jest już w bibliotece.",
+"В библиотеке может быть до 30 игр.":"W bibliotece może być do 30 gier.",
+"Название игры":"Nazwa gry",
+"Пока никто не указал игры. Добавь свои в «Профиль → Игры».":"Nikt jeszcze nie podał gier. Dodaj swoje w „Profil → Gry”."
 };

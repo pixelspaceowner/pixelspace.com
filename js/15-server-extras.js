@@ -149,12 +149,15 @@ async function copyText(t){ try { await navigator.clipboard.writeText(t); toast(
     if (m) { sessionStorage.setItem("ps_join", m[1].toLowerCase()); history.replaceState(null, "", "#servers"); }
   } catch (e) {}
 })();
-let inviteBusy = false;
+let inviteBusy = false, refTried = null;
 async function processInvites(){
   if (!sb || !session || !profile || inviteBusy) return;
   inviteBusy = true;
   try {
     let ref = null; try { ref = localStorage.getItem("ps_ref"); } catch (e) {}
+    const u = session.user, meta = u && u.user_metadata;
+    if (!ref && meta && meta.ref && refTried !== u.id && Date.now() - new Date(u.created_at).getTime() < 3 * 86400000) ref = meta.ref;
+    if (ref) refTried = u.id;
     if (ref) { try { localStorage.removeItem("ps_ref"); } catch (e) {} const { data } = await sb.rpc("set_referrer", { p_username: ref }); if (data === true) toast("🤝 " + _t("Ты пришёл по приглашению ") + ref + _t(". Набери 3 уровень — вы оба получите монеты!")); }
     let code = null; try { code = sessionStorage.getItem("ps_join"); } catch (e) {}
     if (code) {

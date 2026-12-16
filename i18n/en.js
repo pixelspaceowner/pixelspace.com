@@ -1478,5 +1478,15 @@ I18N.en = {"Неверная почта или пароль.":"Incorrect email o
 "Кнопка слева, 2":"Left button 2",
 "Кнопка справа, 1":"Right button 1",
 "Кнопка справа, 2":"Right button 2",
-"Вернуть как было":"Restore default"
+"Вернуть как было":"Restore default",
+"Играю":"Playing",
+"Прошёл":"Finished",
+"Хочу":"Want to play",
+"Здесь пока пусто. Добавь первую игру.":"Nothing here yet. Add your first game.",
+"Убрать игру из библиотеки: ":"Remove the game from your library: ",
+"Название: от 2 до 40 символов, без запятых.":"Name: 2 to 40 characters, no commas.",
+"Эта игра уже есть в библиотеке.":"This game is already in your library.",
+"В библиотеке может быть до 30 игр.":"Your library can hold up to 30 games.",
+"Название игры":"Game name",
+"Пока никто не указал игры. Добавь свои в «Профиль → Игры».":"Nobody has added games yet. Add yours in “Profile → Games”."
 };

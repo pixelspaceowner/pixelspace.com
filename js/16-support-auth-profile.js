@@ -155,7 +155,7 @@ $("registerForm").addEventListener("submit", e => {
     if (password.length < 8) return say(msg, _t("Пароль — минимум 8 символов."));
     const { data, error } = await sb.auth.signUp({
       email, password,
-      options: { data: { username, display_name: display || username }, emailRedirectTo: REDIRECT_URL }
+      options: { data: { username, display_name: display || username, ref: localStorage.getItem("ps_ref") || undefined }, emailRedirectTo: REDIRECT_URL }
     });
     if (error) throw error;
     // Если почта уже занята, Supabase не выдаёт ошибку, а возвращает пользователя без identities

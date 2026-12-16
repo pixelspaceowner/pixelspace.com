@@ -112,7 +112,7 @@ async function loadGames(){
   const { data } = await sb.rpc("top_games");
   box.replaceChildren();
   (data || []).forEach(g => { const b = document.createElement("button"); b.type = "button"; b.className = "game-chip" + (gameSel && gameSel.toLowerCase() === g.game.toLowerCase() ? " on" : ""); b.textContent = "🎮 " + g.game + " · " + g.players; b.addEventListener("click", () => openGame(g.game)); box.appendChild(b); });
-  if (!(data || []).length) { const p = document.createElement("p"); p.className = "hint"; p.textContent = _t("Пока никто не указал игры. Добавь свои в «Настройки → Игры и статус»."); box.appendChild(p); }
+  if (!(data || []).length) { const p = document.createElement("p"); p.className = "hint"; p.textContent = _t("Пока никто не указал игры. Добавь свои в «Профиль → Игры»."); box.appendChild(p); }
 }
 function safeQ(q){ return String(q || "").replace(/[%,()*\\:."']/g, " ").trim().slice(0, 40); }
 async function openGame(name){
@@ -162,7 +162,7 @@ async function openUserCard(uid){
   if (p.listening) { const x = document.createElement("div"); x.className = "pf-playing"; x.textContent = "🎵 " + _t("Слушает") + ": " + p.listening; d.appendChild(x); }
   if (p.bio) { const x = document.createElement("p"); x.className = "uc-bio"; x.textContent = p.bio; d.appendChild(x); }
   const gm = String(p.games || "").split(",").map(x => x.trim()).filter(Boolean);
-  if (gm.length) { const g = document.createElement("div"); g.className = "pf-games"; gm.forEach(x => { const c = document.createElement("button"); c.type = "button"; c.className = "pf-game"; c.textContent = x; c.addEventListener("click", () => { back.remove(); go("games"); setTimeout(() => openGame(x), 200); }); g.appendChild(c); }); d.appendChild(g); }
+  const libBox = document.createElement("div"); libBox.className = "pf-games"; gm.forEach(x => libBox.appendChild(libChip(x, () => back.remove()))); d.appendChild(libBox);
   const ln = p.links || {};
   const lk = LINKS.filter(([k]) => ln[k]);
   if (lk.length) { const g = document.createElement("div"); g.className = "uc-links"; lk.forEach(([k, n]) => { const c = document.createElement("span"); c.className = "pf-game"; c.textContent = LINK_IC[k] + " " + n + ": " + ln[k]; g.appendChild(c); }); d.appendChild(g); }
@@ -176,6 +176,7 @@ async function openUserCard(uid){
   btns.appendChild(mkBtn(_t("Закрыть"), "", () => back.remove()));
   d.appendChild(btns); back.appendChild(d); document.body.appendChild(back);
   back.addEventListener("click", e => { if (e.target === back) back.remove(); });
+  fillCardLib(p.id, libBox);
 }
 document.addEventListener("click", e => {
   const t = e.target && e.target.closest && e.target.closest("[data-uid-card]");

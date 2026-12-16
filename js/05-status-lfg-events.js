@@ -31,21 +31,16 @@ function initGamesTab(){
   });
   const h2 = document.createElement("h2"); h2.className = "section-title"; h2.textContent = _t("Играет в …");
   const pl = document.createElement("input"); pl.id = "playingInput"; pl.maxLength = 40; pl.placeholder = _t("Например: Minecraft"); pl.autocomplete = "off";
-  const h3 = document.createElement("h2"); h3.className = "section-title"; h3.textContent = _t("Любимые игры");
-  const gm = document.createElement("input"); gm.id = "gamesInput"; gm.maxLength = 200; gm.placeholder = _t("Через запятую: CS2, Minecraft, Dota 2"); gm.autocomplete = "off";
   const sv = document.createElement("button"); sv.type = "button"; sv.className = "btn primary"; sv.textContent = _t("Сохранить");
   const msg = document.createElement("div"); msg.id = "gamesMsg"; msg.className = "msg"; msg.setAttribute("aria-live", "polite");
-  sv.addEventListener("click", () => {
-    const games = gm.value.split(",").map(x => x.trim()).filter(Boolean).slice(0, 8).join(", ");
-    saveGamesProfile({ playing: pl.value.trim() || null, games: games || null });
-  });
-  panel.append(h, cards, h2, pl, h3, gm, sv, msg);
+  sv.addEventListener("click", () => saveGamesProfile({ playing: pl.value.trim() || null }));
+  panel.append(h, cards, h2, pl, sv, msg);
   body.appendChild(panel);
   fillGamesTab();
 }
 function fillGamesTab(){
   if (!profile || !$("gamesSetPanel")) return;
-  $("playingInput").value = profile.playing || ""; $("gamesInput").value = profile.games || "";
+  $("playingInput").value = profile.playing || "";
   document.querySelectorAll("#stCards .st-card").forEach(c => c.classList.toggle("on", c.dataset.st === (profile.status || "online")));
 }
 async function saveGamesProfile(patch){

@@ -8,3 +8,10 @@
 .announce .btn{flex:none}
 body.no-clips [data-page="clips"],body.no-clips header nav button[data-page="clips"],body.no-clips #clipFloat{display:none!important}
 body.no-wheel .wheel-wrap,body.no-wheel #wheelBtn{opacity:.35;pointer-events:none}
+/* V52: библиотека игр */
+.lib-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.lib-row .pf-game{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lib-row .set-sel{flex:none;width:auto}
+#libForm{display:grid;gap:8px}
+.ucard .pf-games .lib-head{flex-basis:100%}
+button.pf-game{border:1px solid var(--line);color:var(--text);font:inherit;font-size:13px;cursor:pointer}
