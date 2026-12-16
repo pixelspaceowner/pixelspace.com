@@ -18,8 +18,10 @@ let session = null;     // текущая сессия
 let profile = null;     // строка из таблицы profiles
 let profileState = "idle"; // idle | loading | ready | error
 let staffRole = null;      // роль сотрудника (например, owner); настоящая защита — RLS в базе
-// Сотрудник обновил страницу на закрытой странице: роль ещё не загружена, вернёмся туда после загрузки
-let pendingStaffPage = ["#archive","#reports","#appeals","#admin","#audit"].includes(location.hash) ? location.hash.slice(1) : null;
+// Обновили закрытую страницу: вход и роль ещё не загружены, show() временно уводит — вернёмся после загрузки
+const STAFF_PAGES = ["archive","reports","appeals","admin","audit"];
+const AUTH_PAGES = ["friends","dm","servers","server","wallet","bots","feed","market","shop","lfg","rewards","groups","games","tournaments","clips"];
+let pendingPage = [...STAFF_PAGES, ...AUTH_PAGES].includes(location.hash.slice(1)) ? location.hash.slice(1) : null;
 
 try { if (window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (e) { sb = null; }
 if (!sb) document.getElementById("fatal").classList.remove("hidden");
@@ -197,7 +199,7 @@ function show(id){
   if (id === "appeals" && !REPORT_ROLES.includes(staffRole)) { id = "home"; history.replaceState(null, "", "#home"); }
   if (id === "admin" && !ADMIN_ROLES.includes(staffRole)) { id = "home"; history.replaceState(null, "", "#home"); }
   if (id === "audit" && !["owner","admin"].includes(staffRole)) { id = "home"; history.replaceState(null, "", "#home"); }
-  if (!session && ["friends","dm","servers","server","wallet","bots","feed","market","shop","lfg","rewards","groups","games","tournaments","clips"].includes(id)) { id = "login"; history.replaceState(null, "", "#login"); }
+  if (!session && AUTH_PAGES.includes(id)) { id = "login"; history.replaceState(null, "", "#login"); }
   if (id === "dm" && !dmPeer) { id = "friends"; history.replaceState(null, "", "#friends"); }
   if (id === "server" && !curServer) { id = "servers"; history.replaceState(null, "", "#servers"); }
   pages.forEach(p => $(p).classList.toggle("active", p === id));

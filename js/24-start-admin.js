@@ -25,9 +25,10 @@ if (sb) {
       await loadProfile();
       await loadMySettings();
       if (session) { startChat(); startDmChannel(); startServerRt(); startPresence(); startFeedRt(); startCallChannel(); await loadOwners(); await loadStaffBadges(); updateNav(); mfaGate(); loadServers().then(loadServerUnread); loadMySanctions(); } else { stopChat(); stopDm(); stopServers(); stopPresence(); stopFeedRt(); stopCallChannel(); if (vr) { vrLeave(); vrCloseCh(); } mySanctions = []; renderSanctionBar(); }
-      if (pendingStaffPage) {
-        const p = pendingStaffPage; pendingStaffPage = null;
-        if (p === "archive" ? staffRole === "owner" : REPORT_ROLES.includes(staffRole)) { go(p); return; }
+      if (pendingPage) {
+        const p = pendingPage; pendingPage = null;
+        const allowed = p === "archive" ? staffRole === "owner" : STAFF_PAGES.includes(p) ? REPORT_ROLES.includes(staffRole) : !!session;
+        if (allowed) { go(p); return; }
       }
       const cur = currentPage();
       if (event === "SIGNED_OUT") { const t = logoutTarget || "home"; logoutTarget = null; go(t); return; }
