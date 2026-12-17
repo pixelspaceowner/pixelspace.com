@@ -15,3 +15,14 @@ body.no-wheel .wheel-wrap,body.no-wheel #wheelBtn{opacity:.35;pointer-events:non
 #libForm{display:grid;gap:8px}
 .ucard .pf-games .lib-head{flex-basis:100%}
 button.pf-game{border:1px solid var(--line);color:var(--text);font:inherit;font-size:13px;cursor:pointer}
+/* V53: копилка, репутация, отзывы, клип недели */
+.pot-sum{font-size:28px;font-weight:800;overflow-wrap:anywhere}
+.rep-line{display:inline-flex;gap:6px;flex-wrap:wrap}
+.rep-chip{padding:2px 10px;font-size:13px;min-height:30px;width:auto;margin:0}
+.rep-chip.on{outline:2px solid #a855f7}
+.lfg-member{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.lfg-member .link-btn{margin:0;width:auto;text-align:left}
+.lfg-member .btn{width:auto;margin:0}
+.review{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#reviewForm{display:grid;gap:8px;margin-top:10px}
+.clip-card{display:grid;gap:6px;align-content:start;min-width:0;overflow-wrap:anywhere}

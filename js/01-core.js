@@ -47,6 +47,16 @@ function friendlyError(err){
   if (m.includes("too_many_polls")) return _t("Слишком много опросов за час. Подожди немного.");
   if (m.includes("bad_poll_option")) return _t("Вариант опроса: от 1 до 40 символов.");
   if (m.includes("feature_off")) return _t("Эта функция временно выключена.");
+  if (m.includes("lfg_full")) return _t("В лобби уже нет мест.");
+  if (m.includes("lfg_closed")) return _t("Это объявление уже закрыто.");
+  if (m.includes("not_teammates")) return _t("Оценить можно того, с кем был в одном лобби (через 10 минут после вступления).");
+  if (m.includes("raffle_empty")) return _t("Копилка пока пуста.");
+  if (m.includes("raffle_nobody")) return _t("В розыгрыше пока никто не участвует.");
+  if (m.includes("raffle_owner")) return _t("Владелец не участвует в розыгрыше.");
+  if (m.includes("clip_old")) return _t("Голосовать можно только за клипы этой недели.");
+  if (m.includes("clip_own")) return _t("За свой клип голосовать нельзя.");
+  if (m.includes("no_winner")) return _t("На прошлой неделе голосов не было.");
+  if (m.includes("already_awarded")) return _t("Награда за эту неделю уже выдана.");
   if (m.includes("games_limit")) return _t("В библиотеке может быть до 30 игр.");
   if (m.includes("game_played")) return _t("Сегодня уже играл. Приходи завтра!");
   if (m.includes("quest_not_done")) return _t("Задание ещё не выполнено.");
@@ -227,11 +237,11 @@ function show(id){
   if (id === "lfg") { initLfg(); loadLfg(); }
   if (id === "games") { initGamesPage(); loadGames(); }
   if (id === "tournaments") { initTourns(); loadTourns(); }
-  if (id === "clips") { initClips(); }
+  if (id === "clips") { initClips(); loadClipWeek(); }
   if (id === "profile") { initProfileClips(); }
   if (id === "groups") { initGroups(); loadGroups(); loadSaved(); loadFriends().then(renderGroupFriendPicker).catch(() => {}); }
   if (id === "servers") { initCatalog(); loadCatalog(); }
-  if (id === "rewards") { initRewards(); loadRewards(); }
+  if (id === "rewards") { initRewards(); loadRewards(); loadPot(); }
   if (id === "bots") { initBotCatalog(); loadBots().then(loadBotCatalog); }
   if (id === "appeal" && profile) $("appealUsername").value = profile.username;
   if (id === "friends") loadFriends();

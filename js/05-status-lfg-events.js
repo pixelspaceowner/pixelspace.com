@@ -84,6 +84,7 @@ async function loadLfg(){
     await fetchAuthors(resp.map(x => x.user_id));
     resp.filter(x => x.user_id === myId()).forEach(x => myResp.add(x.post_id));
   }
+  const reps = await fetchRep([...new Set(rows.map(r => r.user_id).concat(resp.map(x => x.user_id)))].filter(id => id !== myId()));
   list.replaceChildren();
   const f = lfgGameFilter.trim().toLowerCase();
   const shown = rows.filter(r => !f || r.game.toLowerCase().includes(f));
@@ -94,36 +95,42 @@ async function loadLfg(){
     const top = document.createElement("div"); top.className = "lfg-top";
     const g = document.createElement("strong"); g.className = "lfg-game"; g.textContent = "🎮 " + r.game;
     const meta = document.createElement("span"); meta.className = "lfg-meta";
-    meta.textContent = (r.rank ? r.rank + " · " : "") + r.slots + " " + _t("мест") + " · " + (dead ? _t("закрыто") : timeLeft(r.expires_at));
+    meta.textContent = (r.rank ? r.rank + " · " : "") + resp.filter(x => x.post_id === r.id).length + "/" + r.slots + " " + _t("мест") + " · " + (dead ? _t("закрыто") : timeLeft(r.expires_at));
     top.append(g, meta);
     const msg = document.createElement("p"); msg.className = "lfg-msg"; msg.textContent = r.message;
+    const rs = resp.filter(x => x.post_id === r.id), full = rs.length >= r.slots;
+    const person = (id, extra) => {
+      const row = document.createElement("div"); row.className = "lfg-member";
+      const name = document.createElement("button"); name.type = "button"; name.className = "link-btn"; name.dataset.uidCard = id;
+      name.textContent = (id === myId() ? _t("Ты") : (badgeOf(id) ? badgeOf(id) + " " : "") + authorName(id)) + (isOnline(id) ? " · 🟢" : "");
+      row.appendChild(name);
+      if (id !== myId()) row.appendChild(repLine(reps.get(id), loadLfg));
+      if (extra) row.appendChild(extra);
+      return row;
+    };
     const who = document.createElement("div"); who.className = "lfg-who";
-    who.textContent = (mine ? _t("Ты") : (badgeOf(r.user_id) ? badgeOf(r.user_id) + " " : "") + authorName(r.user_id)) + (isOnline(r.user_id) ? " · 🟢" : "");
+    who.appendChild(person(r.user_id));
+    rs.forEach(x => who.appendChild(person(x.user_id, mine ? mkBtn(_t("Убрать"), "", () => lfgLeave(x.id)) : null)));
+    if (full && !dead) { const done = document.createElement("p"); done.className = "msg ok"; done.textContent = _t("Лобби собрано"); who.appendChild(done); }
     const btns = document.createElement("div"); btns.className = "btns";
-    const rs = resp.filter(x => x.post_id === r.id);
     if (mine) {
       if (!dead) btns.appendChild(mkBtn(_t("Закрыть"), "", () => lfgClose(r.id)));
       btns.appendChild(mkBtn(_t("Удалить"), "danger", () => lfgDelete(r.id)));
     } else if (!dead) {
-      if (myResp.has(r.id)) btns.appendChild(mkBtn(_t("Отклик отправлен ✓"), "", () => {}));
-      else btns.appendChild(mkBtn(_t("Откликнуться"), "primary", () => lfgRespond(r.id)));
+      if (myResp.has(r.id)) btns.appendChild(mkBtn(_t("Выйти из лобби"), "", () => lfgLeave(rs.find(x => x.user_id === myId()).id)));
+      else if (!full) btns.appendChild(mkBtn(_t("Вступить"), "primary", () => lfgRespond(r.id)));
       btns.appendChild(mkBtn(_t("В друзья"), "", () => sendRequest(r.user_id)));
     }
     card.append(top, msg, who, btns);
-    if (mine && rs.length) {
-      const box = document.createElement("div"); box.className = "lfg-resp";
-      const t = document.createElement("small"); t.textContent = _t("Откликнулись") + " (" + rs.length + "):"; box.appendChild(t);
-      rs.forEach(x => { const row = document.createElement("div"); row.className = "lfg-resp-row"; const n = document.createElement("span"); n.textContent = authorName(x.user_id); row.appendChild(n); row.appendChild(mkBtn(_t("В друзья"), "", () => sendRequest(x.user_id))); box.appendChild(row); });
-      card.appendChild(box);
-    }
     list.appendChild(card);
   });
 }
 async function lfgRespond(id){
   const { error } = await sb.from("lfg_responses").insert({ post_id: id });
   if (error && error.code !== "23505") return say($("lfgMsg"), friendlyError(error));
-  say($("lfgMsg"), _t("Отклик отправлен. Автор увидит тебя в списке и сможет добавить в друзья."), "ok"); loadLfg();
+  say($("lfgMsg"), _t("Ты в лобби."), "ok"); loadLfg();
 }
+async function lfgLeave(id){ const { error } = await sb.from("lfg_responses").delete().eq("id", id); if (error) return say($("lfgMsg"), friendlyError(error)); loadLfg(); }
 async function lfgClose(id){ const { error } = await sb.from("lfg_posts").update({ closed: true }).eq("id", id); if (error) return say($("lfgMsg"), friendlyError(error)); loadLfg(); }
 async function lfgDelete(id){ const { error } = await sb.from("lfg_posts").delete().eq("id", id); if (error) return say($("lfgMsg"), friendlyError(error)); loadLfg(); }
 function initLfg(){

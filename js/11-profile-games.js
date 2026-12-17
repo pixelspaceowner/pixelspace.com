@@ -118,7 +118,7 @@ function safeQ(q){ return String(q || "").replace(/[%,()*\\:."']/g, " ").trim().
 async function openGame(name){
   gameSel = name; const q = safeQ(name); if (!q) return;
   const card = $("gameCard"); card.classList.remove("hidden"); $("gameTitle").textContent = "🎮 " + name;
-  loadGames();
+  loadGames(); loadReviews(name);
   const [pl, lf, sv] = await Promise.all([
     sb.from("profiles").select("id,username,display_name,playing,games").or("games.ilike.%" + q + "%,playing.ilike.%" + q + "%").limit(30),
     sb.from("lfg_posts").select("id,user_id,game,message,slots,expires_at").ilike("game", "%" + q + "%").order("created_at", { ascending: false }).limit(10),
@@ -177,6 +177,7 @@ async function openUserCard(uid){
   d.appendChild(btns); back.appendChild(d); document.body.appendChild(back);
   back.addEventListener("click", e => { if (e.target === back) back.remove(); });
   fillCardLib(p.id, libBox);
+  const repBox = document.createElement("div"); btns.before(repBox); fillCardRep(p.id, repBox);
 }
 document.addEventListener("click", e => {
   const t = e.target && e.target.closest && e.target.closest("[data-uid-card]");
